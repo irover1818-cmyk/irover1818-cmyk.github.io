@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://irover1818-cmyk.github.io/seller-frame-studio/sitemap.xml
