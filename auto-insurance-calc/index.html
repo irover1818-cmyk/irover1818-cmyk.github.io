@@ -227,8 +227,7 @@ footer a { color: var(--accent); text-decoration: none; }
     };
   }
 
-  function breakeven(total) {
-    if (total.ownCost > total.insCost) return null;
+  function breakeven() {
     for (var r = 1; r <= 5000; r++) {
       var c = computeAt(r, 0);
       if (c.insCost <= c.ownCost) return r;
@@ -259,7 +258,7 @@ footer a { color: var(--accent); text-decoration: none; }
     var mainVal = recommendIns
       ? '보험처리가 약 ' + fmtMan(-diff) + ' 저렴'
       : '자비처리가 약 ' + fmtMan(diff) + ' 저렴';
-    var be = breakeven(t);
+    var be = breakeven();
     var pointNote = t.points === 1 ? '1점 (기준금액 초과)' : '0.5점 (기준금액 이하)';
     var rateParts = [];
     if (t.surchargePct > 0) rateParts.push('등급 할증 +' + (Math.round(t.surchargePct * 10) / 10) + '%');
