@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 계산기 모음 (2026) — 전월세 전환율 · 주택 취득세 · 중개보수(복비)</title>
+<meta name="description" content="2026년 최신 법령 반영 무료 부동산 계산기. 한국은행 기준금리 3.25% 기준 법정 전월세 전환율(5.25%), 아파트 주택 취득세·생애최초 감면, 매매·전세·월세 중개보수(복비)를 한 번에 계산하세요.">
+<meta name="keywords" content="부동산 계산기, 전월세 전환율 계산기, 아파트 취득세 계산기, 생애최초 취득세 감면, 중개보수 계산기, 복비 계산기, 2026 기준금리 3.25">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --fill: #f0f2f6;
+  --text: #111827;
+  --muted: #5b6472;
+  --line: #e5e8ef;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --green: #0f766e;
+  --red: #dc2626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --card: #181b22;
+    --fill: #232732;
+    --text: #f3f4f6;
+    --muted: #a1a8b5;
+    --line: #2a2f3b;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96,165,250,.14);
+    --green: #2dd4bf;
+    --red: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+@media (max-width: 520px) {
+  .tabs { grid-template-columns: repeat(2, 1fr); }
+}
+.tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 150ms ease;
+}
+.tab:active { transform: scale(.98); }
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.input, select {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--text);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+.input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.seg button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--text);
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--text);
+  color: var(--card);
+  border-color: var(--text);
+}
+.result-box {
+  margin-top: 16px;
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 16px;
+}
+.res-main-lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.res-main {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin: 4px 0 8px;
+}
+.res-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.res-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 12px;
+}
+.res-row strong { font-weight: 700; }
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.info h2 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+.info h3 {
+  font-size: 15px;
+  margin: 16px 0 6px;
+}
+.info p, .info li {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0 12px;
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: left;
+}
+th { font-weight: 700; color: var(--text); }
+td:last-child, th:last-child { text-align: right; }
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>2026 부동산 계산기 모음</h1>
+    <p class="lead">전월세 전환율 · 주택 취득세 · 중개보수(복비)를 최신 법정 요율로 바로 계산하세요</p>
+    <div class="badge-row">
+      <span class="pill">기준금리 3.25% 반영 (2026.11.26)</span>
+      <span class="pill">법정 전환율 5.25%</span>
+      <span class="pill">회원가입 없음 · 무료</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="rent">전월세 전환율</button>
+    <button class="tab" data-tab="tax">주택 취득세</button>
+    <button class="tab" data-tab="fee">중개보수(복비)</button>
+    <button class="tab" data-tab="dsr">DSR·대출이자</button>
+  </div>
+
+  <!-- 1. 전월세 전환율 -->
+  <section class="card panel active" id="panel-rent">
+    <div class="field" style="margin-bottom:12px">
+      <label>계산 방식</label>
+      <div class="seg" id="rentMode">
+        <button type="button" class="active" data-m="toMonthly">보증금 → 월세 상한</button>
+        <button type="button" data-m="toDeposit">월세 → 보증금 환산</button>
+        <button type="button" data-m="checkRate">실제 전환율 확인</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="rentBaseDep">기존(전세) 보증금 (만원)</label>
+        <input class="input" id="rentBaseDep" type="number" value="30000" min="0" step="100">
+      </div>
+      <div class="field" id="fNewDep">
+        <label for="rentNewDep">변경 후 보증금 (만원)</label>
+        <input class="input" id="rentNewDep" type="number" value="10000" min="0" step="100">
+      </div>
+      <div class="field" id="fMonthly" style="display:none">
+        <label for="rentMonthly">월세 금액 (만원)</label>
+        <input class="input" id="rentMonthly" type="number" value="80" min="0" step="5">
+      </div>
+      <div class="field">
+        <label for="bokRate">한국은행 기준금리 (%)</label>
+        <input class="input" id="bokRate" type="number" value="3.25" min="0" max="10" step="0.25">
+      </div>
+      <div class="field">
+        <label for="legalAdd">법정 가산이율 (%) — 현행 2.0%</label>
+        <input class="input" id="legalAdd" type="number" value="2.0" min="0" max="10" step="0.1">
+      </div>
+    </div>
+    <div class="result-box" id="rentResult"></div>
+    <p class="hint">주택임대차보호법 제7조의2 및 시행령 제9조: 법정 상한 = min(10%, 기준금리 + 2.0%). 2026년 11월 26일 기준 3.25% + 2.0% = <strong>연 5.25%</strong>.</p>
+  </section>
+
+  <!-- 2. 주택 취득세 -->
+  <section class="card panel" id="panel-tax">
+    <div class="grid">
+      <div class="field">
+        <label for="taxPrice">매매(취득) 가격 (만원)</label>
+        <input class="input" id="taxPrice" type="number" value="65000" min="0" step="100">
+      </div>
+      <div class="field">
+        <label for="taxArea">전용면적</label>
+        <select id="taxArea">
+          <option value="under85">85㎡ 이하 (국민주택규모 · 농특세 면제)</option>
+          <option value="over85">85㎡ 초과 (농특세 0.2% 부과)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="taxCount">취득 후 주택 수 · 지역</label>
+        <select id="taxCount">
+          <option value="1">1주택 (또는 비조정 2주택)</option>
+          <option value="2adj">조정대상지역 2주택 / 비조정 3주택 (8%)</option>
+          <option value="3adj">조정대상지역 3주택 이상 / 4주택 이상 (12%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="taxRelief">생애최초 감면 (12억 이하 · ~2028.12.31)</label>
+        <select id="taxRelief">
+          <option value="none">해당 없음</option>
+          <option value="200">일반 주택 / 아파트 (최대 200만원)</option>
+          <option value="300">소형 비아파트 · 인구감소지역 (최대 300만원)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box" id="taxResult"></div>
+    <p class="hint">지방세법 제11조 제1항 제8호 기준. 6억~9억 구간은 (가액[억] × 2/3 − 3)% 공식 적용(소수점 넷째 자리 반올림). 실제 고지서는 주택 수·감면 요건·지자체 판정에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <!-- 3. 중개보수(복비) -->
+  <section class="card panel" id="panel-fee">
+    <div class="grid">
+      <div class="field">
+        <label for="feeType">부동산 유형</label>
+        <select id="feeType">
+          <option value="house_sale">주택 매매 · 교환</option>
+          <option value="house_rent">주택 전세 · 월세</option>
+          <option value="off_sale">주거용 오피스텔(85㎡↓) 매매</option>
+          <option value="off_rent">주거용 오피스텔(85㎡↓) 임대차</option>
+          <option value="other">상가 · 토지 · 기타 (0.9% 이내)</option>
+        </select>
+      </div>
+      <div class="field" id="feePriceField">
+        <label for="feePrice">거래금액 / 보증금 (만원)</label>
+        <input class="input" id="feePrice" type="number" value="50000" min="0" step="100">
+      </div>
+      <div class="field" id="feeMonthlyField" style="display:none">
+        <label for="feeMonthly">월세 (만원) — 전세면 0</label>
+        <input class="input" id="feeMonthly" type="number" value="0" min="0" step="5">
+      </div>
+      <div class="field">
+        <label for="feeVat">부가세 (중개사무소 과세 유형)</label>
+        <select id="feeVat">
+          <option value="10">일반과세자 (+10%)</option>
+          <option value="0">부가세 별도 / 면제 비교</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box" id="feeResult"></div>
+    <p class="hint">공인중개사법 시행규칙 별표 1·2 기준 상한요율이며, 실제 중개보수는 상한 범위 내에서 중개사와 협의합니다. 임대차 거래금액 합산이 5천만원 미만이면 월세×70을 적용합니다.</p>
+  </section>
+
+  <!-- 4. 스트레스 DSR · 대출이자 -->
+  <section class="card panel" id="panel-dsr">
+    <div class="grid">
+      <div class="field">
+        <label for="dsrIncome">연소득 (세전, 만원)</label>
+        <input class="input" id="dsrIncome" type="number" value="6000" min="0" step="100">
+      </div>
+      <div class="field">
+        <label for="dsrExisting">기존 대출 연간 원리금 (만원)</label>
+        <input class="input" id="dsrExisting" type="number" value="0" min="0" step="50">
+      </div>
+      <div class="field">
+        <label for="dsrAmount">신규 대출금 (만원)</label>
+        <input class="input" id="dsrAmount" type="number" value="30000" min="0" step="500">
+      </div>
+      <div class="field">
+        <label for="dsrRate">약정 대출금리 (연 %)</label>
+        <input class="input" id="dsrRate" type="number" value="4.50" min="0" max="20" step="0.1">
+      </div>
+      <div class="field">
+        <label for="dsrYears">대출 만기 (년)</label>
+        <input class="input" id="dsrYears" type="number" value="30" min="1" max="50" step="1">
+      </div>
+      <div class="field">
+        <label for="dsrRepay">상환 방식</label>
+        <select id="dsrRepay">
+          <option value="ep">원리금균등 상환</option>
+          <option value="p">원금균등 상환 (첫 달 기준)</option>
+          <option value="bullet">만기일시 상환</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dsrRegion">스트레스 DSR 3단계 지역</label>
+        <select id="dsrRegion">
+          <option value="metro">수도권 · 규제지역 (기준 3.0%p)</option>
+          <option value="local">지방 비규제지역 (기준 0.75%p)</option>
+          <option value="none">스트레스 미적용 (0%p 비교)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dsrRateType">금리 유형</label>
+        <select id="dsrRateType">
+          <option value="var">변동형 (100% 반영)</option>
+          <option value="mix5">혼합형 5년 고정</option>
+          <option value="mix10">혼합형 10년 고정</option>
+          <option value="cyc5">주기형 5년 주기</option>
+          <option value="fixed">만기 고정 (0% 반영)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dsrCap">금융권 DSR 한도</label>
+        <select id="dsrCap">
+          <option value="40">은행권 (40%)</option>
+          <option value="50">2금융권 (50%)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box" id="dsrResult"></div>
+    <p class="hint">2026년 하반기 기준: 수도권·규제지역 주담대 기본 스트레스 금리 <strong>3.00%p</strong>, 지방(비규제) 2단계 유예 <strong>0.75%p</strong>. 스트레스 금리는 한도 심사(DSR)에만 더해지며, 실제 내는 월 이자는 입력한 약정금리 기준입니다.</p>
+  </section>
+
+  <!-- SEO / Guide Section -->
+  <section class="card info">
+    <h2>2026년 부동산 요율 기준 요약</h2>
+    <h3>주택 중개보수 상한요율표</h3>
+    <table>
+      <thead><tr><th>구분 · 거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody>
+        <tr><td>매매 5천만원 미만</td><td>0.6%</td><td>25만원</td></tr>
+        <tr><td>매매 5천만원 ~ 2억원 미만</td><td>0.5%</td><td>80만원</td></tr>
+        <tr><td>매매 2억원 ~ 9억원 미만</td><td>0.4%</td><td>없음</td></tr>
+        <tr><td>매매 9억원 ~ 12억원 미만</td><td>0.5%</td><td>없음</td></tr>
+        <tr><td>매매 12억원 ~ 15억원 미만</td><td>0.6%</td><td>없음</td></tr>
+        <tr><td>매매 15억원 이상</td><td>0.7%</td><td>없음</td></tr>
+        <tr><td>임대차 5천만원 미만</td><td>0.5%</td><td>20만원</td></tr>
+        <tr><td>임대차 5천만원 ~ 1억원 미만</td><td>0.4%</td><td>30만원</td></tr>
+        <tr><td>임대차 1억원 ~ 6억원 미만</td><td>0.3%</td><td>없음</td></tr>
+        <tr><td>임대차 6억원 ~ 12억원 미만</td><td>0.4%</td><td>없음</td></tr>
+        <tr><td>임대차 12억원 ~ 15억원 미만</td><td>0.5%</td><td>없음</td></tr>
+        <tr><td>임대차 15억원 이상</td><td>0.6%</td><td>없음</td></tr>
+      </tbody>
+    </table>
+    <p><strong>안내:</strong> 본 계산기는 공개 법령(주택임대차보호법, 지방세법, 지방세특례제한법, 공인중개사법 시행규칙)을 바탕으로 만든 참고용 도구입니다. 실제 세액 및 보수는 관할 지자체·위택스·계약 조건에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <footer>
+    함께 보면 좋은 도구: <a href="/">셀러 이미지 리사이즈 · 프레임 합성기</a> · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const manToWon = n => Math.max(0, Number(n) || 0) * 10000;
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + btn.dataset.tab));
+  });
+});
+
+// 1. 전월세 전환율
+let rentMode = 'toMonthly';
+document.querySelectorAll('#rentMode button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    rentMode = btn.dataset.m;
+    document.querySelectorAll('#rentMode button').forEach(b => b.classList.toggle('active', b === btn));
+    $('#fNewDep').style.display = rentMode === 'toDeposit' ? 'none' : '';
+    $('#fMonthly').style.display = rentMode === 'toMonthly' ? 'none' : '';
+    calcRent();
+  });
+});
+
+function calcRent() {
+  const baseDep = manToWon($('#rentBaseDep').value);
+  const newDep = manToWon($('#rentNewDep').value);
+  const monthly = manToWon($('#rentMonthly').value);
+  const bok = Number($('#bokRate').value) || 0;
+  const add = Number($('#legalAdd').value) || 0;
+  const ratePct = Math.min(10, bok + add);
+  const rate = ratePct / 100;
+
+  let mainLbl = '', mainVal = '', rows = [];
+  if (rentMode === 'toMonthly') {
+    const diff = Math.max(0, baseDep - newDep);
+    const maxM = (diff * rate) / 12;
+    mainLbl = '법정 월세 상한액';
+    mainVal = won(maxM);
+    rows = [
+      ['전환되는 보증금', won(diff)],
+      ['적용 법정 전환율', `연 ${ratePct.toFixed(2)}% (기준 ${bok}% + ${add}%)`],
+      ['연간 월세 합계', won(maxM * 12)]
+    ];
+  } else if (rentMode === 'toDeposit') {
+    const addedDep = rate > 0 ? (monthly * 12) / rate : 0;
+    const total = baseDep + addedDep;
+    mainLbl = '전세 환산 보증금';
+    mainVal = won(total);
+    rows = [
+      ['월세 환산액', won(addedDep)],
+      ['기존 보증금', won(baseDep)],
+      ['적용 법정 전환율', `연 ${ratePct.toFixed(2)}%`]
+    ];
+  } else {
+    const diff = Math.max(0, baseDep - newDep);
+    const actualPct = diff > 0 ? (monthly * 12 / diff) * 100 : 0;
+    const ok = actualPct <= ratePct + 1e-6;
+    mainLbl = '실제 적용 전환율';
+    mainVal = `연 ${actualPct.toFixed(2)}%`;
+    rows = [
+      ['법정 상한 대비', ok ? `✅ 상한 이내 (여유 ${(ratePct - actualPct).toFixed(2)}%p)` : `⚠️ 상한 초과 (+${(actualPct - ratePct).toFixed(2)}%p)`],
+      ['법정 월세 상한', won(diff * rate / 12)],
+      ['전환되는 보증금', won(diff)]
+    ];
+  }
+  $('#rentResult').innerHTML = `<div class="res-main-lbl">${mainLbl}</div><div class="res-main">${mainVal}</div><div class="res-rows">${rows.map(r => `<div class="res-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>`;
+}
+['rentBaseDep','rentNewDep','rentMonthly','bokRate','legalAdd'].forEach(id => $('#'+id).addEventListener('input', calcRent));
+
+// 2. 취득세
+function calcTax() {
+  const price = manToWon($('#taxPrice').value);
+  const priceEok = price / 100000000;
+  const over85 = $('#taxArea').value === 'over85';
+  const cnt = $('#taxCount').value;
+  const relief = $('#taxRelief').value;
+
+  let acqRate = 0.01, eduRate = 0.001, ruralRate = over85 ? 0.002 : 0;
+  if (cnt === '1') {
+    if (priceEok <= 6) acqRate = 0.01;
+    else if (priceEok <= 9) acqRate = Math.round(((priceEok * 2 / 3) - 3) * 10000) / 1000000;
+    else acqRate = 0.03;
+    eduRate = acqRate * 0.1;
+  } else if (cnt === '2adj') {
+    acqRate = 0.08; eduRate = 0.004; ruralRate = over85 ? 0.006 : 0;
+  } else {
+    acqRate = 0.12; eduRate = 0.004; ruralRate = over85 ? 0.01 : 0;
+  }
+
+  let acq = Math.round(price * acqRate);
+  let edu = Math.round(price * eduRate);
+  let rural = Math.round(price * ruralRate);
+  let discount = 0;
+
+  if (cnt === '1' && priceEok <= 12 && relief !== 'none') {
+    const cap = relief === '300' ? 3000000 : 2000000;
+    if (acq <= cap) {
+      discount = acq + edu;
+      acq = 0; edu = 0;
+    } else {
+      discount = cap;
+      acq -= cap;
+    }
+  }
+  const total = acq + edu + rural;
+  const rows = [
+    ['적용 취득세율', `${(acqRate * 100).toFixed(3)}%`],
+    ['취득세 (본세)', won(acq)],
+    ['지방교육세', won(edu)],
+    ['농어촌특별세', won(rural)],
+  ];
+  if (discount > 0) rows.push(['생애최초 감면액', `− ${won(discount)}`]);
+  $('#taxResult').innerHTML = `<div class="res-main-lbl">총 예상 납부액</div><div class="res-main">${won(total)}</div><div class="res-rows">${rows.map(r => `<div class="res-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>`;
+}
+['taxPrice','taxArea','taxCount','taxRelief'].forEach(id => $('#'+id).addEventListener('input', calcTax));
+['taxArea','taxCount','taxRelief'].forEach(id => $('#'+id).addEventListener('change', calcTax));
+
+// 3. 중개보수
+function calcFee() {
+  const type = $('#feeType').value;
+  const isRent = type === 'house_rent' || type === 'off_rent';
+  $('#feeMonthlyField').style.display = isRent ? '' : 'none';
+  const base = manToWon($('#feePrice').value);
+  const monthly = isRent ? manToWon($('#feeMonthly').value) : 0;
+  const vatPct = Number($('#feeVat').value) || 0;
+
+  let tx = base;
+  if (isRent && monthly > 0) {
+    tx = base + monthly * 100;
+    if (tx < 50000000) tx = base + monthly * 70;
+  }
+
+  let rate = 0.004, cap = Infinity;
+  if (type === 'house_sale') {
+    if (tx < 50000000) { rate = 0.006; cap = 250000; }
+    else if (tx < 200000000) { rate = 0.005; cap = 800000; }
+    else if (tx < 900000000) rate = 0.004;
+    else if (tx < 1200000000) rate = 0.005;
+    else if (tx < 1500000000) rate = 0.006;
+    else rate = 0.007;
+  } else if (type === 'house_rent') {
+    if (tx < 50000000) { rate = 0.005; cap = 200000; }
+    else if (tx < 100000000) { rate = 0.004; cap = 300000; }
+    else if (tx < 600000000) rate = 0.003;
+    else if (tx < 1200000000) rate = 0.004;
+    else if (tx < 1500000000) rate = 0.005;
+    else rate = 0.006;
+  } else if (type === 'off_sale') rate = 0.005;
+  else if (type === 'off_rent') rate = 0.004;
+  else rate = 0.009;
+
+  const feeRaw = tx * rate;
+  const fee = Math.min(feeRaw, cap);
+  const vat = Math.round(fee * (vatPct / 100));
+  const total = Math.round(fee + vat);
+  const rows = [
+    ['산정 거래금액', won(tx)],
+    ['법정 상한요율', `${(rate * 100).toFixed(2)}%${cap < Infinity ? ' (한도 ' + won(cap) + ')' : ''}`],
+    ['중개보수 (부가세 별도)', won(fee)],
+    [`부가세 (${vatPct}%)`, won(vat)]
+  ];
+  $('#feeResult').innerHTML = `<div class="res-main-lbl">중개보수 상한 (일방 기준${vatPct ? ', 부가세 포함' : ''})</div><div class="res-main">${won(total)}</div><div class="res-rows">${rows.map(r => `<div class="res-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>`;
+}
+['feeType','feePrice','feeMonthly','feeVat'].forEach(id => $('#'+id).addEventListener('input', calcFee));
+['feeType','feeVat'].forEach(id => $('#'+id).addEventListener('change', calcFee));
+
+// 4. 스트레스 DSR · 대출이자
+function getStressAdd(region, rateType, years) {
+  if (region === 'none' || rateType === 'fixed') return 0;
+  const base = region === 'metro' ? 3.0 : 0.75;
+  const isMetro = region === 'metro';
+  if (rateType === 'var') return base;
+  const ratio = (rateType === 'mix10' ? 10 : 5) / Math.max(1, years);
+  if (ratio >= 0.7) return 0;
+  if (rateType.startsWith('mix')) {
+    if (ratio < 0.3) return base * (isMetro ? 0.8 : 0.6);
+    if (ratio < 0.5) return base * (isMetro ? 0.6 : 0.4);
+    return base * (isMetro ? 0.4 : 0.2);
+  }
+  if (ratio < 0.3) return base * (isMetro ? 0.4 : 0.3);
+  if (ratio < 0.5) return base * (isMetro ? 0.3 : 0.2);
+  return base * (isMetro ? 0.2 : 0.1);
+}
+
+function monthlyPaymentEP(principal, annualRatePct, months) {
+  if (principal <= 0 || months <= 0) return 0;
+  const r = annualRatePct / 100 / 12;
+  if (r <= 0) return principal / months;
+  return principal * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+}
+
+function maxPrincipalEP(maxMonthly, annualRatePct, months) {
+  if (maxMonthly <= 0 || months <= 0) return 0;
+  const r = annualRatePct / 100 / 12;
+  if (r <= 0) return maxMonthly * months;
+  return maxMonthly * (Math.pow(1 + r, months) - 1) / (r * Math.pow(1 + r, months));
+}
+
+function calcDsr() {
+  const income = manToWon($('#dsrIncome').value);
+  const existing = manToWon($('#dsrExisting').value);
+  const amount = manToWon($('#dsrAmount').value);
+  const rate = Number($('#dsrRate').value) || 0;
+  const years = Math.max(1, Math.min(50, Number($('#dsrYears').value) || 30));
+  const months = years * 12;
+  const repay = $('#dsrRepay').value;
+  const region = $('#dsrRegion').value;
+  const rateType = $('#dsrRateType').value;
+  const capPct = Number($('#dsrCap').value) || 40;
+
+  const stressAdd = getStressAdd(region, rateType, years);
+  const stressRate = rate + stressAdd;
+
+  let actualMonthly = 0, totalInterest = 0;
+  if (repay === 'ep') {
+    actualMonthly = monthlyPaymentEP(amount, rate, months);
+    totalInterest = actualMonthly * months - amount;
+  } else if (repay === 'p') {
+    const r = rate / 100 / 12;
+    actualMonthly = (amount / months) + amount * r;
+    totalInterest = amount * r * (months + 1) / 2;
+  } else {
+    const r = rate / 100 / 12;
+    actualMonthly = amount * r;
+    totalInterest = actualMonthly * months;
+  }
+
+  const dsrAnnualNew = monthlyPaymentEP(amount, stressRate, months) * 12;
+  const dsrPct = income > 0 ? ((existing + dsrAnnualNew) / income) * 100 : 0;
+  const maxAnnualAllowed = Math.max(0, income * (capPct / 100) - existing);
+  const maxLoan = maxPrincipalEP(maxAnnualAllowed / 12, stressRate, months);
+  const pass = dsrPct <= capPct + 1e-6;
+
+  const rows = [
+    ['실제 월 상환액 (약정 ' + rate.toFixed(2) + '%)', won(actualMonthly)],
+    ['총 납부 이자 (만기까지)', won(totalInterest)],
+    ['적용 스트레스 가산금리', `+${stressAdd.toFixed(2)}%p (심사금리 ${stressRate.toFixed(2)}%)`],
+    [`DSR ${capPct}% 기준 판정`, pass ? `✅ 통과 (여유 ${(capPct - dsrPct).toFixed(1)}%p)` : `⚠️ 한도 초과 (+${(dsrPct - capPct).toFixed(1)}%p)`],
+    ['DSR 기준 최대 대출 가능액', won(maxLoan)],
+  ];
+  $('#dsrResult').innerHTML = `<div class="res-main-lbl">스트레스 DSR (연소득 대비)</div><div class="res-main">${dsrPct.toFixed(2)}%</div><div class="res-rows">${rows.map(r => `<div class="res-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>`;
+}
+['dsrIncome','dsrExisting','dsrAmount','dsrRate','dsrYears'].forEach(id => $('#'+id).addEventListener('input', calcDsr));
+['dsrRepay','dsrRegion','dsrRateType','dsrCap'].forEach(id => $('#'+id).addEventListener('change', calcDsr));
+
+calcRent(); calcTax(); calcFee(); calcDsr();
+</script>
+</body>
+</html>
