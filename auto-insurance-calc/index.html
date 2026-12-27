@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차 보험처리 vs 자비처리 손익분기 계산기 (2026) — 물적사고 할증기준금액·3년 할증 비교</title>
+<meta name="description" content="2026년 기준 자동차 물적사고 할증기준금액(50·100·150·200만원)과 자기차량손해 자기부담금, 3년간 이어지는 할인 유예·할증을 반영해 보험처리와 자비처리 중 어느 쪽이 유리한지, 손익분기 수리비가 얼마인지 무료로 계산하세요.">
+<meta name="keywords" content="자동차보험 할증 계산기, 자비처리 보험처리 손익분기, 물적사고 할증기준금액, 자차 자기부담금, 자동차보험 할증 3년, 사고점수 0.5점 1점, 2026 자동차보험">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --fill: #f0f2f6; --text: #111827; --muted: #5b6472;
+  --line: #e5e8ef; --accent: #1d4ed8; --accent-soft: #eff6ff; --green: #0f766e; --red: #dc2626;
+  --amber: #b45309; --amber-soft: #fffbeb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #181b22; --fill: #232732; --text: #f3f4f6; --muted: #a1a8b5;
+    --line: #2a2f3b; --accent: #60a5fa; --accent-soft: rgba(96,165,250,.14); --green: #2dd4bf;
+    --red: #f87171; --amber: #fbbf24; --amber-soft: rgba(251,191,36,.12);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Pretendard, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+header { text-align: center; margin-bottom: 18px; }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; color: var(--muted); }
+.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.input, select { width: 100%; appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; outline: none; }
+.input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 10px; min-height: 40px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg button.active { background: var(--text); color: var(--card); border-color: var(--text); }
+.result-box { margin-top: 16px; background: var(--accent-soft); border-radius: 16px; padding: 16px; }
+.res-main-lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.res-main { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); margin: 4px 0 8px; }
+.res-main.good { color: var(--green); }
+.res-main.bad { color: var(--amber); }
+.res-rows { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.res-row { display: flex; justify-content: space-between; font-size: 14px; gap: 12px; }
+.res-row span { color: var(--muted); }
+.res-row strong { font-weight: 700; text-align: right; }
+.hint { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.notice { margin-top: 12px; font-size: 13px; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; }
+.info h2 { font-size: 17px; margin: 0 0 10px; }
+.info h3 { font-size: 15px; margin: 16px 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+th { font-weight: 700; color: var(--text); }
+td:last-child, th:last-child { text-align: right; }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+footer a { color: var(--accent); text-decoration: none; }
+.tool-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 10px; }
+.tool-nav a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.tool-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tool-nav a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>자동차 보험처리 vs 자비처리<br>손익분기 계산기</h1>
+    <p class="lead">수리비가 얼마일 때 보험으로 고치는 게 이득일까요? 3년 치 할증·할인 유예까지 함께 비교합니다</p>
+    <div class="badge-row">
+      <span class="pill">2026 기준</span>
+      <span class="pill">물적사고 할증기준 50~200만원</span>
+      <span class="pill">회원가입 없음 · 무료</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="premium">현재 연 보험료 (만원)</label>
+        <input class="input" id="premium" type="number" value="80" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="threshold">물적사고 할증기준금액</label>
+        <select id="threshold">
+          <option value="50">50만원</option>
+          <option value="100">100만원</option>
+          <option value="150">150만원</option>
+          <option value="200" selected>200만원 (통상 선택)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="carRepair">내 차 수리비 — 자기차량손해 (만원)</label>
+        <input class="input" id="carRepair" type="number" value="150" min="0" step="5">
+      </div>
+      <div class="field">
+        <label for="otherRepair">상대 차량·물건 배상액 — 대물 (만원)</label>
+        <input class="input" id="otherRepair" type="number" value="0" min="0" step="5">
+      </div>
+      <div class="field">
+        <label for="depRate">자차 자기부담금 비율</label>
+        <select id="depRate">
+          <option value="20" selected>20% (최소 기준금액의 10% · 최대 50만원)</option>
+          <option value="30">30% (최소 30만원 · 최대 100만원)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="recent">최근 3년 내 보험 사고 이력</label>
+        <select id="recent">
+          <option value="none" selected>없음 (무사고 할인 중)</option>
+          <option value="1">1건 있음</option>
+          <option value="2">2건 이상 있음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="discRate">무사고 할인율 (%) — 조정 가능</label>
+        <input class="input" id="discRate" type="number" value="10" min="0" max="60" step="0.5">
+      </div>
+      <div class="field">
+        <label for="pointRate">사고 1점당 할증률 (%) — 조정 가능</label>
+        <input class="input" id="pointRate" type="number" value="7" min="0" max="30" step="0.5">
+      </div>
+      <div class="field" id="penaltyField" style="display:none">
+        <label for="existingPenalty">기존 사고건수 추가 할증률 (%) — 조정 가능</label>
+        <input class="input" id="existingPenalty" type="number" value="5" min="0" max="50" step="0.5">
+      </div>
+    </div>
+    <div class="result-box" id="result"></div>
+    <p class="hint">계산은 "보험금 청구 1건 → 앞으로 3년간 할인·할증 등급 영향 + 매년 1등급씩 오르던 무사고 할인 유예"를 단순화한 추정치입니다. 보험사·담보·가입 등급에 따라 실제 할증액은 달라질 수 있습니다.</p>
+  </section>
+
+  <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--muted);" aria-hidden="true">광고 영역</div>
+
+  <section class="card info">
+    <h2>물적사고 할증기준금액과 사고점수 한눈에 보기</h2>
+    <p>자동차보험은 사고 내용에 따라 <strong>사고점수</strong>를 매기고, 1점마다 할인·할증 등급이 1등급씩 낮아집니다(나빠집니다). 물적사고(대물배상·자기차량손해)는 가입 때 고른 <strong>물적사고 할증기준금액</strong>을 넘는지에 따라 점수가 갈립니다.</p>
+    <table>
+      <thead><tr><th>구분</th><th>사고점수</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>물적사고 보험금 ≤ 할증기준금액</td><td>0.5점</td><td>1건이면 등급 유지, 2건 이상이면 할증</td></tr>
+        <tr><td>물적사고 보험금 &gt; 할증기준금액</td><td>1점</td><td>등급 1단계 하락 보통</td></tr>
+        <tr><td>자차 보험금 1억원 초과</td><td>+1점</td><td>고가 차량 자차 사고</td></tr>
+      </tbody>
+    </table>
+    <p><strong>1점당 보험료 인상폭:</strong> 금융위원회 설명 기준 1등급 할증 시 약 <strong>7.1%</strong> 수준이지만, 보험사별 등급별 적용률(최고 200% ~ 최저 30%)에 따라 5~10% 이상 차이가 납니다. 그래서 이 계산기에서는 '사고 1점당 할증률'을 직접 조정할 수 있게 했습니다(기본 7%).</p>
+    <p><strong>3년 룰:</strong> 사고를 보험으로 처리하면 그 뒤 최대 3년간 할인·할증 등급이 유지되고, 무사고 할인도 3년간 멈춥니다. 즉 사고 1건의 비용은 한 해가 아니라 3년 치로 따져야 합니다.</p>
+    <h3>자기부담금(자차) 한도 — 2026년 기준</h3>
+    <table>
+      <thead><tr><th>물적사고 할증기준금액</th><th>20% 선택 시 최소</th><th>30% 선택 시 최소~최대</th><th>최대</th></tr></thead>
+      <tbody>
+        <tr><td>50만원</td><td>5만원</td><td rowspan="4">30만원 ~ 100만원</td><td>50만원</td></tr>
+        <tr><td>100만원</td><td>10만원</td><td>50만원</td></tr>
+        <tr><td>150만원</td><td>15만원</td><td>50만원</td></tr>
+        <tr><td>200만원</td><td>20만원</td><td>50만원</td></tr>
+      </tbody>
+    </table>
+    <p>대물배상(상대 차량·물건)에는 자차 자기부담금이 붙지 않습니다. 자기부담금은 내 차를 자차 담보로 고칠 때만 공제됩니다.</p>
+    <h3>이 계산기의 한계</h3>
+    <ul>
+      <li>보험사별 등급별 적용률(자율 요율)과 사고건수별 특성요율은 회사마다 달라, 실제 갱신 보험료와 차이가 날 수 있습니다.</li>
+      <li>기준금액 이하 0.5점 사고라도 <strong>사고건수 요율</strong>과 <strong>무사고 할인 유예</strong> 때문에 갱신 보험료가 오를 수 있습니다. 계산기는 이 두 가지를 반영합니다.</li>
+      <li>과실비율, 대인 사고, 렌터카·휴차료 등은 포함하지 않았습니다. 정확한 금액은 가입 보험사 앱·설계사 또는 갱신 견적을 확인하세요.</li>
+    </ul>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <h3>Q. 수리비 30만원인데 보험처리하면 어떻게 되나요?</h3>
+    <p>기준금액 200만원·자기부담금 20% 기준으로 최소 자기부담금 20만원이 나오고, 0.5점 사고로 3년간 무사고 할인 유예가 붙습니다. 계산기에서 보통 자비처리가 유리하게 나옵니다.</p>
+    <h3>Q. 물적사고 할증기준금액은 높게 가입하는 게 좋나요?</h3>
+    <p>200만원으로 가입하면 작은 사고에서 등급 하락(1점)을 피할 수 있지만 기본 보험료가 조금 높고, 자기부담금 최소 한도도 커집니다(200만원 기준 20만원). 자차 사고가 잦다면 200만원, 가볍게 탄다면 낮은 기준금액도 비교해 보세요.</p>
+    <h3>Q. 계산 결과를 보고 무조건 자비처리해야 하나요?</h3>
+    <p>아니요. 상대 차량 피해가 큰 대물 사고라면 자기부담금 없이 보험으로 처리하는 것이 일반적입니다. 다만 대물 사고도 1점 사고로 3년간 할증·할인이 유예된다는 점을 함께 고려하세요.</p>
+  </section>
+
+  <nav class="tool-nav" aria-label="무료 도구 모음">
+    <a href="/">이미지 리사이즈·프레임</a>
+    <a href="/real-estate-calc/">부동산 계산기</a>
+    <a href="/auto-insurance-calc/" aria-current="page">자동차 보험 손익분기</a>
+    <a href="/baby-benefit-calc/">출산·육아 지원금</a>
+    <a href="/interior-moving-check/">인테리어·이사 견적</a>
+    <a href="/overseas-tax-calc/">해외직구 관세</a>
+    <a href="/tools/">전체 도구</a>
+  </nav>
+
+  <footer>
+    © 2026 자동차 보험처리 vs 자비처리 손익분기 계산기 · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var num = function (id) { return Math.max(0, Number($('#' + id).value) || 0); };
+  var fmtMan = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원'; };
+
+  function selfPayOf(carRepair, threshold, depRate) {
+    if (carRepair <= 0) return 0;
+    var min = depRate === 20 ? threshold * 0.1 : 30;
+    var max = depRate === 20 ? 50 : 100;
+    return Math.min(max, Math.max(min, carRepair * depRate / 100));
+  }
+
+  function computeAt(carRepair, otherRepair) {
+    var premium = num('premium');
+    var threshold = Number($('#threshold').value) || 200;
+    var depRate = Number($('#depRate').value) || 20;
+    var recent = $('#recent').value;
+    var discRate = num('discRate');
+    var pointRate = num('pointRate');
+    var existingPenalty = recent === 'none' ? 0 : num('existingPenalty');
+    var claim = carRepair + otherRepair;
+    var points = claim <= 0 ? 0 : (claim > threshold ? 1 : 0.5);
+    var surchargePct = points * pointRate;
+    var lostDiscPct = (claim > 0 && recent === 'none') ? discRate : 0;
+    var extraRatePct = claim > 0 ? surchargePct + lostDiscPct + existingPenalty : 0;
+    var extra3 = premium * extraRatePct / 100 * 3;
+    var selfPay = selfPayOf(carRepair, threshold, depRate);
+    var insCost = selfPay + extra3;
+    var ownCost = claim;
+    return {
+      premium: premium, threshold: threshold, depRate: depRate, recent: recent,
+      discRate: discRate, pointRate: pointRate, existingPenalty: existingPenalty,
+      claim: claim, points: points, surchargePct: surchargePct, lostDiscPct: lostDiscPct,
+      extraRatePct: extraRatePct, extra3: extra3, selfPay: selfPay, insCost: insCost, ownCost: ownCost
+    };
+  }
+
+  function breakeven(total) {
+    if (total.ownCost > total.insCost) return null;
+    for (var r = 1; r <= 5000; r++) {
+      var c = computeAt(r, 0);
+      if (c.insCost <= c.ownCost) return r;
+    }
+    return null;
+  }
+
+  function render() {
+    var recent = $('#recent').value;
+    $('#penaltyField').style.display = recent === 'none' ? 'none' : '';
+    if (recent !== 'none') {
+      var penEl = $('#existingPenalty');
+      if (recent === '1' && penEl.dataset.touched !== '1') penEl.value = 5;
+      if (recent === '2' && penEl.dataset.touched !== '1') penEl.value = 10;
+    }
+
+    var t = computeAt(num('carRepair'), num('otherRepair'));
+    var box = $('#result');
+
+    if (t.claim <= 0) {
+      box.innerHTML = '<div class="res-main-lbl">결과</div><div class="res-main">수리비를 입력하세요</div><div class="res-rows"><div class="res-row"><span>자기차량 수리비 또는 대물 배상액을 입력하면 비교합니다.</span><strong></strong></div></div>';
+      return;
+    }
+
+    var diff = t.insCost - t.ownCost;
+    var recommendIns = diff < 0;
+    var mainLbl = '판정: ' + (recommendIns ? '보험처리 유리' : '자비처리 유리');
+    var mainVal = recommendIns
+      ? '보험처리가 약 ' + fmtMan(-diff) + ' 저렴'
+      : '자비처리가 약 ' + fmtMan(diff) + ' 저렴';
+    var be = breakeven(t);
+    var pointNote = t.points === 1 ? '1점 (기준금액 초과)' : '0.5점 (기준금액 이하)';
+    var rateParts = [];
+    if (t.surchargePct > 0) rateParts.push('등급 할증 +' + (Math.round(t.surchargePct * 10) / 10) + '%');
+    if (t.lostDiscPct > 0) rateParts.push('무사고 할인 유예 ' + t.lostDiscPct + '%');
+    if (t.existingPenalty > 0) rateParts.push('기존 사고 추가 ' + t.existingPenalty + '%');
+
+    var rows = [
+      ['① 보험처리 총 본인부담 (3년)', fmtMan(t.insCost)],
+      ['&nbsp;&nbsp;자차 자기부담금', fmtMan(t.selfPay)],
+      ['&nbsp;&nbsp;3년 예상 추가 보험료', fmtMan(t.extra3) + (rateParts.length ? ' (' + rateParts.join(' + ') + ' × 3년)' : '')],
+      ['② 자비처리 총액 (수리비 전액)', fmtMan(t.ownCost)],
+      ['사고점수', pointNote],
+      ['손익분기 수리비 (자차 단독 기준)', be ? '약 ' + fmtMan(be) : '해당 없음']
+    ];
+
+    var html = '<div class="res-main-lbl">' + mainLbl + '</div>';
+    html += '<div class="res-main ' + (recommendIns ? 'bad' : 'good') + '">' + mainVal + '</div>';
+    html += '<div class="res-rows">' + rows.map(function (r) {
+      return '<div class="res-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+    }).join('') + '</div>';
+
+    if (t.claim <= t.threshold) {
+      html += '<div class="notice">기준금액 이하(0.5점) 사고라도 1건이면 등급은 유지되지만, 3년간 무사고 할인 유예와 사고건수 요율 때문에 갱신 보험료가 오를 수 있습니다. 위 계산은 이 효과를 반영한 값입니다.</div>';
+    }
+    if (t.depRate === 20 && num('carRepair') > 0 && num('carRepair') <= 20 && t.threshold === 200) {
+      html += '<div class="notice">내 차 수리비가 최소 자기부담금(20만원) 이하입니다. 이 구간에서는 보험처리해도 보험금이 사실상 없어 자비처리가 유리합니다.</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  ['premium', 'carRepair', 'otherRepair', 'discRate', 'pointRate'].forEach(function (id) {
+    $('#' + id).addEventListener('input', render);
+  });
+  ['threshold', 'depRate', 'recent'].forEach(function (id) {
+    $('#' + id).addEventListener('change', render);
+  });
+  $('#existingPenalty').addEventListener('input', function () { this.dataset.touched = '1'; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

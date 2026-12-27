@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인테리어 · 포장이사 견적서 비교 &amp; 누락항목 체커 (2026) — 평당 단가·누락 경고·카톡 복사</title>
+<meta name="description" content="인테리어 견적 3곳(A·B·C업체)과 포장이사 견적을 나란히 입력해 평당 단가와 총액을 비교하고, 0원이거나 빠진 항목(사다리차·에어컨 이전·폐기물·욕실·필름 등)을 자동으로 경고합니다. 비교 요약을 카카오톡으로 바로 복사하세요.">
+<meta name="keywords" content="인테리어 견적 비교, 인테리어 평당 단가 계산기, 포장이사 견적 비교, 이사 견적 누락 항목, 사다리차 비용, 에어컨 이전 설치, 인테리어 누락 항목 체크리스트, 2026 이사 견적">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --fill: #f0f2f6; --text: #111827; --muted: #5b6472;
+  --line: #e5e8ef; --accent: #1d4ed8; --accent-soft: #eff6ff; --green: #0f766e; --red: #dc2626;
+  --amber: #b45309; --amber-soft: #fffbeb; --green-soft: #ecfdf5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #181b22; --fill: #232732; --text: #f3f4f6; --muted: #a1a8b5;
+    --line: #2a2f3b; --accent: #60a5fa; --accent-soft: rgba(96,165,250,.14); --green: #2dd4bf;
+    --red: #f87171; --amber: #fbbf24; --amber-soft: rgba(251,191,36,.12); --green-soft: rgba(45,212,191,.12);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Pretendard, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+header { text-align: center; margin-bottom: 18px; }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; color: var(--muted); }
+.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.tab { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 12px 8px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 120ms ease, background 150ms ease; }
+.tab:active { transform: scale(.98); }
+.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.input, select { width: 100%; appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; outline: none; }
+.input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.check { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.sub-title { font-size: 14px; font-weight: 800; margin: 18px 0 8px; }
+.quote-head, .quote-row { display: grid; grid-template-columns: 124px repeat(3, 1fr); gap: 6px; align-items: center; }
+.quote-head { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; padding: 0 2px; }
+.quote-head span:not(:first-child) { text-align: center; }
+.quote-row { margin-bottom: 6px; }
+.quote-row label { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.quote-row .input { min-height: 40px; font-size: 14px; padding: 0 8px; text-align: right; }
+.co-setup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.co-box { background: var(--fill); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.co-box .input, .co-box select { min-height: 36px; font-size: 13px; background: var(--card); }
+.co-box .input.co-name { text-align: center; font-weight: 800; }
+.btn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.result-box { margin-top: 14px; background: var(--accent-soft); border-radius: 16px; padding: 14px; }
+.res-main-lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.res-main { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); margin: 2px 0 6px; }
+.table-wrap { overflow-x: auto; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 4px; }
+table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: right; white-space: nowrap; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp th { font-weight: 700; color: var(--text); }
+table.cmp td.miss { color: var(--red); font-weight: 700; }
+table.cmp tr.total-row td { font-weight: 800; font-size: 14px; border-top: 2px solid var(--line); }
+table.cmp col.best-col, table.cmp .best { background: var(--green-soft); }
+.badge-best { display: inline-block; font-size: 10px; font-weight: 800; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+.warn-box { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.warn-item { font-size: 13px; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 8px 12px; line-height: 1.45; }
+.warn-ok { font-size: 13px; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 8px 12px; }
+.hint { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.info h2 { font-size: 17px; margin: 0 0 10px; }
+.info h3 { font-size: 15px; margin: 16px 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+table.plain { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+table.plain th { font-weight: 700; color: var(--text); }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; z-index: 50; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+footer a { color: var(--accent); text-decoration: none; }
+.tool-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 10px; }
+.tool-nav a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.tool-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tool-nav a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 560px) {
+  .quote-head, .quote-row { grid-template-columns: 82px repeat(3, 1fr); gap: 4px; }
+  .quote-row label { font-size: 11.5px; }
+  .co-setup { grid-template-columns: 1fr; }
+  .co-box { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .co-box .input.co-name { width: 90px; }
+  .co-box select { width: 90px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>인테리어 · 포장이사<br>견적서 비교 &amp; 누락항목 체커</h1>
+    <p class="lead">A·B·C업체 견적을 나란히 넣고 평당 단가·총액·빠진 항목을 한 번에 확인하세요</p>
+    <div class="badge-row">
+      <span class="pill">3곳 동시 비교</span>
+      <span class="pill">0원·누락 자동 경고</span>
+      <span class="pill">카톡 복사 · 무료</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="int" type="button">인테리어 견적 비교</button>
+    <button class="tab" data-tab="mov" type="button">포장이사 견적 비교</button>
+  </div>
+
+  <!-- 인테리어 -->
+  <section class="panel active" id="panel-int">
+    <div class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="intPyeong">전용면적 (평)</label>
+          <input class="input" id="intPyeong" type="number" value="24" min="1" step="0.5">
+        </div>
+        <div class="field">
+          <label for="intReserve">예비비 (%) — 0이면 미반영</label>
+          <input class="input" id="intReserve" type="number" value="10" min="0" max="30" step="1">
+        </div>
+      </div>
+
+      <div class="sub-title">업체 설정 (부가세 별도 여부 체크)</div>
+      <div class="co-setup" id="intCoSetup"></div>
+
+      <div class="sub-title">항목별 견적 금액 (만원)</div>
+      <div class="quote-head"><span>항목</span><span>A업체</span><span>B업체</span><span>C업체</span></div>
+      <div id="intInputs"></div>
+      <p class="hint">견적서에 없는 항목은 비워 두거나 0을 입력하세요. '기타'를 제외한 항목이 0원/미기재이면 누락 가능성으로 경고합니다.</p>
+
+      <div class="btn-row">
+        <button class="btn primary" id="intCopy" type="button">비교 요약 복사 (카톡용)</button>
+      </div>
+
+      <div class="result-box" id="intResult"></div>
+      <div class="warn-box" id="intWarn"></div>
+    </div>
+  </section>
+
+  <!-- 포장이사 -->
+  <section class="panel" id="panel-mov">
+    <div class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="movPyeong">이사할 집 평수 (평)</label>
+          <input class="input" id="movPyeong" type="number" value="24" min="1" step="1">
+        </div>
+        <div class="field">
+          <label>이사 유형</label>
+          <select id="movType">
+            <option value="full">포장이사 (포장·운반·정리 포함)</option>
+            <option value="half">반포장이사 (일부 포장)</option>
+            <option value="normal">일반이사 (운반만)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sub-title">업체 설정 (이름 · 차량 톤수)</div>
+      <div class="co-setup" id="movCoSetup"></div>
+
+      <div class="sub-title">항목별 추가금 (만원)</div>
+      <div class="quote-head"><span>항목</span><span>A업체</span><span>B업체</span><span>C업체</span></div>
+      <div id="movInputs"></div>
+      <p class="hint">기본 운임 외에 사다리차(출발지·도착지), 에어컨 이전설치, 벽걸이TV, 입주청소, 폐기물 처리, 보관이사, 특수짐, 가구 분해·조립을 따로 적어 주세요. 0원/미기재 항목은 자동으로 경고합니다.</p>
+
+      <div class="btn-row">
+        <button class="btn primary" id="movCopy" type="button">비교 요약 복사 (카톡용)</button>
+      </div>
+
+      <div class="result-box" id="movResult"></div>
+      <div class="warn-box" id="movWarn"></div>
+    </div>
+  </section>
+
+  <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--muted);" aria-hidden="true">광고 영역</div>
+
+  <section class="card info">
+    <h2>견적 비교할 때 꼭 확인할 체크리스트</h2>
+    <h3>인테리어 견적 — 빠지기 쉬운 항목</h3>
+    <table class="plain">
+      <thead><tr><th>항목</th><th>확인 포인트</th></tr></thead>
+      <tbody>
+        <tr><td>철거·폐기물</td><td>철거비와 폐기물 처리비(마대·운반·처리 수수료)가 각각 포함인지</td></tr>
+        <tr><td>보양</td><td>엘리베이터·복도·문틀·바닥 보양이 포함인지, 수수료가 따로 있는지</td></tr>
+        <tr><td>전기·조명</td><td>배선·콘센트 추가 수량, 조명 자재비 별도 여부</td></tr>
+        <tr><td>목공·도배·장판</td><td>부자재(퍼티·본드·걸레받이) 포함인지, 도배지는 몇 롤인지</td></tr>
+        <tr><td>욕실·타일</td><td>방수·타일 자재비, 양변기·샤워부스 등 도기류 포함 여부</td></tr>
+        <tr><td>싱크대·가구</td><td>제작 가구(신발장·붙박이장) 포함인지, 상판·수전 별도인지</td></tr>
+        <tr><td>필름·도장</td><td>문·문틀·몰딩 필름/페인트 범위가 견적에 적혔는지</td></tr>
+        <tr><td>부가세·예비비</td><td>부가세 별도 견적은 총액이 10% 오르고, 예비비 10%까지 보면 차이가 커집니다</td></tr>
+      </tbody>
+    </table>
+    <p>평당 단가는 전체 공사비를 평수로 나눈 참고값입니다. 같은 평수라도 철거 범위·자재 등급·창호 포함 여부에 따라 달라지므로, 반드시 <strong>같은 범위의 견적</strong>끼리 비교하세요.</p>
+    <h3>포장이사 견적 — 당일 추가금이 생기는 항목</h3>
+    <ul>
+      <li><strong>사다리차:</strong> 출발지와 도착지 각각 필요한지, 양쪽 모두 포함인지 확인하세요. 한쪽만 포함된 견적이 흔합니다.</li>
+      <li><strong>에어컨 이전설치:</strong> 탈거만인지, 재설치·배관·냉매 보충·자재비까지 포함인지 구분하세요.</li>
+      <li><strong>벽걸이 TV·정수기·식기세척기:</strong> 탈거·이전·재설치 범위와 전문 기사 비용이 별도인지 확인하세요.</li>
+      <li><strong>폐기물·입주 청소:</strong> 버리는 가구의 1층 이동·처리비와 입주 청소가 포함인지 확인하세요.</li>
+      <li><strong>차량 톤수·작업 인원:</strong> 같은 금액이라도 5톤 1대·인원 4명인지, 추가 차량 조건이 있는지 적어 두세요.</li>
+      <li><strong>추가금 조건:</strong> 엘리베이터 사용 불가, 주차 거리, 주말 할증, 당일 짐 증가 시 비용을 계약서에 남기세요.</li>
+    </ul>
+    <p>공정거래위원회 이사화물 표준약관(제10035호)은 견적서 금액을 넘는 운임을 계약서에 적지 못하도록 하고, 계약금은 운임 합계의 10%까지로 제한합니다. 전화 견적만 믿지 말고 견적서·계약서에 포함·별도 항목을 글자로 남기세요.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <h3>Q. 세 업체 중 하나만 금액을 넣어도 되나요?</h3>
+    <p>네. 금액이 하나라도 입력된 업체만 비교표에 표시됩니다. 두 곳 이상 입력하면 총액이 가장 낮은 업체를 초록색으로 표시합니다.</p>
+    <h3>Q. 0원이라고 입력하면 정말 빠진 건가요?</h3>
+    <p>견적서에 아예 없거나 0원으로 적힌 항목입니다. 실제로 필요 없는 항목일 수도 있지만, "포함"이라고 말로만 들은 항목이라면 반드시 견적서에 금액 또는 포함 문구를 남기세요.</p>
+    <h3>Q. 요약 복사 버튼은 어떻게 쓰나요?</h3>
+    <p>비교표와 누락 경고를 텍스트로 복사합니다. 카카오톡 가족·지인 채팅방이나 업체 담당자에게 붙여넣어 조건을 맞출 때 쓰세요.</p>
+  </section>
+
+  <nav class="tool-nav" aria-label="무료 도구 모음">
+    <a href="/">이미지 리사이즈·프레임</a>
+    <a href="/real-estate-calc/">부동산 계산기</a>
+    <a href="/auto-insurance-calc/">자동차 보험 손익분기</a>
+    <a href="/baby-benefit-calc/">출산·육아 지원금</a>
+    <a href="/interior-moving-check/" aria-current="page">인테리어·이사 견적</a>
+    <a href="/overseas-tax-calc/">해외직구 관세</a>
+    <a href="/tools/">전체 도구</a>
+  </nav>
+
+  <footer>
+    © 2026 인테리어 · 포장이사 견적서 비교 체커 · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var fmt = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원'; };
+
+  var INTERIOR_ITEMS = ['철거', '폐기물 처리', '보양(바닥·벽면)', '전기·조명', '목공', '도배', '장판·바닥', '타일·욕실', '싱크대·가구', '필름·도장', '기타'];
+  var MOVING_ITEMS = ['기본 운임(포장이사)', '사다리차(출발지)', '사다리차(도착지)', '에어컨 이전·설치', '벽걸이TV 탈거·설치', '입주 청소', '폐기물 처리', '보관이사', '특수짐(피아노·금고)', '가구 분해·조립', '기타'];
+  var TRUCKS = ['1톤', '2.5톤', '3.5톤', '5톤', '7.5톤'];
+
+  // ---------- 입력 UI 생성 ----------
+  function buildCoSetup(container, kind) {
+    var html = '';
+    for (var co = 0; co < 3; co++) {
+      var name = ['A업체', 'B업체', 'C업체'][co];
+      html += '<div class="co-box">';
+      html += '<input class="input co-name" data-kind="' + kind + '" data-co="' + co + '" value="' + name + '" aria-label="' + co + '번 업체 이름">';
+      if (kind === 'int') {
+        html += '<label class="check"><input type="checkbox" class="vat-chk" data-co="' + co + '"> 부가세 별도(+10%)</label>';
+      } else {
+        html += '<select class="truck-sel" data-co="' + co + '" aria-label="' + co + '번 차량 톤수">' + TRUCKS.map(function (t) { return '<option' + (t === '5톤' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>';
+      }
+      html += '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  function buildInputs(container, kind, items) {
+    var html = '';
+    items.forEach(function (label, idx) {
+      html += '<div class="quote-row"><label>' + label + '</label>';
+      for (var co = 0; co < 3; co++) {
+        html += '<input class="input q-input" type="number" min="0" step="1" placeholder="0" data-kind="' + kind + '" data-co="' + co + '" data-item="' + idx + '" aria-label="' + ['A', 'B', 'C'][co] + '업체 ' + label + '">';
+      }
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  buildCoSetup($('#intCoSetup'), 'int');
+  buildInputs($('#intInputs'), 'int', INTERIOR_ITEMS);
+  buildCoSetup($('#movCoSetup'), 'mov');
+  buildInputs($('#movInputs'), 'mov', MOVING_ITEMS);
+
+  // ---------- 공통 데이터 수집 ----------
+  function collect(kind, items) {
+    var names = $$('.co-name[data-kind="' + kind + '"]').map(function (el) { return (el.value || '').trim() || '업체'; });
+    var vals = [[], [], []];
+    for (var co = 0; co < 3; co++) {
+      for (var i = 0; i < items.length; i++) vals[co].push(0);
+    }
+    $$('.q-input[data-kind="' + kind + '"]').forEach(function (el) {
+      var co = Number(el.dataset.co), idx = Number(el.dataset.item);
+      var v = Number(el.value);
+      vals[co][idx] = (isFinite(v) && v > 0) ? v : 0;
+    });
+    return { names: names, vals: vals };
+  }
+
+  function moneyShort(n) {
+    return (Math.round(n * 10) / 10).toLocaleString('ko-KR');
+  }
+
+  // ---------- 인테리어 계산 ----------
+  var intSummaryText = '';
+  function renderInterior() {
+    var pyeong = Math.max(1, Number($('#intPyeong').value) || 1);
+    var reservePct = Math.max(0, Number($('#intReserve').value) || 0);
+    var data = collect('int', INTERIOR_ITEMS);
+    var vatOn = $$('.vat-chk').map(function (el) { return el.checked; });
+
+    var results = [];
+    for (var co = 0; co < 3; co++) {
+      var used = data.vals[co].some(function (v) { return v > 0; });
+      var subtotal = data.vals[co].reduce(function (a, b) { return a + b; }, 0);
+      var vat = vatOn[co] ? subtotal * 0.1 : 0;
+      var reserve = (subtotal + vat) * reservePct / 100;
+      var total = subtotal + vat + reserve;
+      results.push({ co: co, used: used, subtotal: subtotal, vat: vat, reserve: reserve, total: total, perPyeong: total / pyeong, vatOn: vatOn[co] });
+    }
+    var usedList = results.filter(function (r) { return r.used; });
+    var minTotal = usedList.length ? Math.min.apply(null, usedList.map(function (r) { return r.total; })) : 0;
+
+    var html = '<div class="res-main-lbl">인테리어 비교 결과 (' + moneyShort(pyeong) + '평 기준' + (reservePct > 0 ? ' · 예비비 ' + reservePct + '% 포함' : '') + ')</div>';
+    if (!usedList.length) {
+      html += '<div class="res-main">금액을 입력하세요</div>';
+      $('#intResult').innerHTML = html;
+      $('#intWarn').innerHTML = '';
+      intSummaryText = '';
+      return;
+    }
+    var bestNames = results.filter(function (r) { return r.used && Math.abs(r.total - minTotal) < 0.01; }).map(function (r) { return data.names[r.co]; });
+    html += '<div class="res-main">최저가: ' + bestNames.join(' · ') + ' ' + fmt(minTotal) + '</div>';
+
+    var t = '<div class="table-wrap"><table class="cmp"><thead><tr><th>항목</th>';
+    for (var c = 0; c < 3; c++) {
+      t += '<th>' + data.names[c] + (results[c].used && Math.abs(results[c].total - minTotal) < 0.01 ? '<span class="badge-best">최저</span>' : '') + '</th>';
+    }
+    t += '</tr></thead><tbody>';
+    INTERIOR_ITEMS.forEach(function (label, idx) {
+      t += '<tr><td>' + label + '</td>';
+      for (var c2 = 0; c2 < 3; c2++) {
+        if (!results[c2].used) { t += '<td>—</td>'; continue; }
+        var v = data.vals[c2][idx];
+        if (v <= 0 && idx !== INTERIOR_ITEMS.length - 1) t += '<td class="miss">⚠ 미기재</td>';
+        else t += '<td>' + (v > 0 ? moneyShort(v) : '-') + '</td>';
+      }
+      t += '</tr>';
+    });
+    t += '<tr><td>소계</td>';
+    for (var c3 = 0; c3 < 3; c3++) t += '<td>' + (results[c3].used ? moneyShort(results[c3].subtotal) : '—') + '</td>';
+    t += '</tr><tr><td>부가세 (별도 체크 시 +10%)</td>';
+    for (var c4 = 0; c4 < 3; c4++) t += '<td>' + (results[c4].used ? moneyShort(results[c4].vat) : '—') + '</td>';
+    t += '</tr><tr><td>예비비 (' + reservePct + '%)</td>';
+    for (var c5 = 0; c5 < 3; c5++) t += '<td>' + (results[c5].used ? moneyShort(results[c5].reserve) : '—') + '</td>';
+    t += '</tr><tr class="total-row"><td>총액</td>';
+    for (var c6 = 0; c6 < 3; c6++) {
+      t += '<td' + (results[c6].used && Math.abs(results[c6].total - minTotal) < 0.01 ? ' class="best"' : '') + '>' + (results[c6].used ? moneyShort(results[c6].total) + '만원' : '—') + '</td>';
+    }
+    t += '</tr><tr><td>평당 단가</td>';
+    for (var c7 = 0; c7 < 3; c7++) t += '<td>' + (results[c7].used ? moneyShort(results[c7].perPyeong) + '만원' : '—') + '</td>';
+    t += '</tr></tbody></table></div><p class="hint">단위: 만원. 평당 단가 = 총액 ÷ ' + moneyShort(pyeong) + '평.</p>';
+    $('#intResult').innerHTML = html + t;
+
+    // 누락 경고
+    var warnHtml = '';
+    var summaryLines = ['[인테리어 견적 비교 · ' + moneyShort(pyeong) + '평]'];
+    usedList.forEach(function (r) {
+      var miss = [];
+      INTERIOR_ITEMS.forEach(function (label, idx) {
+        if (idx === INTERIOR_ITEMS.length - 1) return;
+        if (data.vals[r.co][idx] <= 0) miss.push(label);
+      });
+      summaryLines.push(data.names[r.co] + ': 총 ' + moneyShort(r.total) + '만원 (평당 ' + moneyShort(r.perPyeong) + '만원)' + (r.vatOn ? ' [부가세 별도 반영]' : '') + (miss.length ? ' / 누락의심: ' + miss.join(', ') : ' / 누락 없음'));
+      if (miss.length) {
+        warnHtml += '<div class="warn-item">⚠️ <strong>' + data.names[r.co] + '</strong> — 0원/미기재 항목: ' + miss.join(', ') + '. 실제로 불필요한 항목인지, 견적서에서 빠진 항목인지 꼭 확인하세요.</div>';
+      }
+    });
+    summaryLines.push('※ 예비비 ' + reservePct + '% 포함 기준. 평당 단가는 참고값입니다.');
+    intSummaryText = summaryLines.join('\n');
+    if (!warnHtml) warnHtml = '<div class="warn-ok">✅ 입력된 업체 모두 누락(0원/미기재) 항목이 없습니다.</div>';
+    else warnHtml += '<div class="hint">0원이 실제로 필요 없는 항목이라면 무시해도 됩니다. 다만 "포함"이라고 말로만 들은 항목은 견적서에 적어 달라고 요청하세요.</div>';
+    $('#intWarn').innerHTML = warnHtml;
+  }
+
+  // ---------- 포장이사 계산 ----------
+  var movSummaryText = '';
+  function renderMoving() {
+    var pyeong = Math.max(1, Number($('#movPyeong').value) || 1);
+    var moveType = $('#movType').options[$('#movType').selectedIndex].text.split(' (')[0];
+    var data = collect('mov', MOVING_ITEMS);
+    var trucks = $$('.truck-sel').map(function (el) { return el.value; });
+
+    var results = [];
+    for (var co = 0; co < 3; co++) {
+      var used = data.vals[co].some(function (v) { return v > 0; });
+      var total = data.vals[co].reduce(function (a, b) { return a + b; }, 0);
+      results.push({ co: co, used: used, total: total, perPyeong: total / pyeong, truck: trucks[co] });
+    }
+    var usedList = results.filter(function (r) { return r.used; });
+    var minTotal = usedList.length ? Math.min.apply(null, usedList.map(function (r) { return r.total; })) : 0;
+
+    var html = '<div class="res-main-lbl">포장이사 비교 결과 (' + moneyShort(pyeong) + '평 · ' + moveType + ')</div>';
+    if (!usedList.length) {
+      html += '<div class="res-main">금액을 입력하세요</div>';
+      $('#movResult').innerHTML = html;
+      $('#movWarn').innerHTML = '';
+      movSummaryText = '';
+      return;
+    }
+    var bestNames = results.filter(function (r) { return r.used && Math.abs(r.total - minTotal) < 0.01; }).map(function (r) { return data.names[r.co]; });
+    html += '<div class="res-main">최저가: ' + bestNames.join(' · ') + ' ' + fmt(minTotal) + '</div>';
+
+    var t = '<div class="table-wrap"><table class="cmp"><thead><tr><th>항목</th>';
+    for (var c = 0; c < 3; c++) {
+      t += '<th>' + data.names[c] + ' (' + results[c].truck + ')' + (results[c].used && Math.abs(results[c].total - minTotal) < 0.01 ? '<span class="badge-best">최저</span>' : '') + '</th>';
+    }
+    t += '</tr></thead><tbody>';
+    MOVING_ITEMS.forEach(function (label, idx) {
+      t += '<tr><td>' + label + '</td>';
+      for (var c2 = 0; c2 < 3; c2++) {
+        if (!results[c2].used) { t += '<td>—</td>'; continue; }
+        var v = data.vals[c2][idx];
+        if (v <= 0 && idx !== MOVING_ITEMS.length - 1) t += '<td class="miss">⚠ 미기재</td>';
+        else t += '<td>' + (v > 0 ? moneyShort(v) : '-') + '</td>';
+      }
+      t += '</tr>';
+    });
+    t += '<tr class="total-row"><td>총액</td>';
+    for (var c6 = 0; c6 < 3; c6++) {
+      t += '<td' + (results[c6].used && Math.abs(results[c6].total - minTotal) < 0.01 ? ' class="best"' : '') + '>' + (results[c6].used ? moneyShort(results[c6].total) + '만원' : '—') + '</td>';
+    }
+    t += '</tr><tr><td>평당 단가</td>';
+    for (var c7 = 0; c7 < 3; c7++) t += '<td>' + (results[c7].used ? moneyShort(results[c7].perPyeong) + '만원' : '—') + '</td>';
+    t += '</tr></tbody></table></div><p class="hint">단위: 만원. 평당 단가 = 총액 ÷ ' + moneyShort(pyeong) + '평 (참고값).</p>';
+    $('#movResult').innerHTML = html + t;
+
+    var warnHtml = '';
+    var summaryLines = ['[포장이사 견적 비교 · ' + moneyShort(pyeong) + '평 · ' + moveType + ']'];
+    usedList.forEach(function (r) {
+      var miss = [];
+      MOVING_ITEMS.forEach(function (label, idx) {
+        if (idx === MOVING_ITEMS.length - 1) return;
+        if (data.vals[r.co][idx] <= 0) miss.push(label);
+      });
+      summaryLines.push(data.names[r.co] + ' (' + r.truck + '): 총 ' + moneyShort(r.total) + '만원 (평당 ' + moneyShort(r.perPyeong) + '만원)' + (miss.length ? ' / 누락의심: ' + miss.join(', ') : ' / 누락 없음'));
+      if (miss.length) {
+        warnHtml += '<div class="warn-item">⚠️ <strong>' + data.names[r.co] + '</strong> — 0원/미기재 항목: ' + miss.join(', ') + '. 당일 추가금이 붙기 쉬운 항목입니다. 포함인지 별도인지 업체에 확인하세요.</div>';
+      }
+    });
+    summaryLines.push('※ 사다리차는 출발지·도착지 각각 확인, 에어컨은 탈거·설치·자재비 범위 확인이 필요합니다.');
+    movSummaryText = summaryLines.join('\n');
+    if (!warnHtml) warnHtml = '<div class="warn-ok">✅ 입력된 업체 모두 누락(0원/미기재) 항목이 없습니다.</div>';
+    else warnHtml += '<div class="hint">실제로 필요한 항목이 0원이라면 업체가 말로만 "포함"이라고 한 것일 수 있습니다. 견적서에 금액 또는 "포함" 문구를 꼭 적어 달라고 하세요.</div>';
+    $('#movWarn').innerHTML = warnHtml;
+  }
+
+  // ---------- 복사 ----------
+  function showToast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    showToast(ok ? '비교 요약이 복사되었습니다. 카카오톡에 붙여넣으세요!' : '복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+  }
+  function copyText(text) {
+    if (!text) { showToast('먼저 금액을 입력하세요.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('비교 요약이 복사되었습니다. 카카오톡에 붙여넣으세요!');
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  // ---------- 이벤트 ----------
+  $$('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + btn.dataset.tab); });
+    });
+  });
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.dataset) return;
+    if (el.closest('#panel-int')) renderInterior();
+    if (el.closest('#panel-mov')) renderMoving();
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || !el.dataset) return;
+    if (el.closest('#panel-int')) renderInterior();
+    if (el.closest('#panel-mov')) renderMoving();
+  });
+
+  $('#intCopy').addEventListener('click', function () { copyText(intSummaryText); });
+  $('#movCopy').addEventListener('click', function () { copyText(movSummaryText); });
+
+  // 샘플 값은 비워 두고, 첫 렌더는 안내만 표시
+  renderInterior();
+  renderMoving();
+})();
+</script>
+</body>
+</html>

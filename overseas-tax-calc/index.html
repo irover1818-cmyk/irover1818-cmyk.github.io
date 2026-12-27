@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>해외직구 관부가세 + 배대지 부피무게 계산기 (2026) — 미국 $200·기타 $150 면세 한도</title>
+<meta name="description" content="2026년 기준 해외직구 관세·부가세(관부가세)와 배대지 부피무게를 무료로 계산하세요. 미국 목록통관 200달러·기타 국가 150달러 면세 한도, 품목별 대표 관세율(의류·신발 13%, 화장품 6.5%, 가방·가전 8%), 부피무게(÷6000·÷5000) 청구 무게를 한 번에 확인합니다.">
+<meta name="keywords" content="해외직구 관세 계산기, 관부가세 계산기, 면세 한도 150달러 200달러, 목록통관, 간이세율, 한미FTA, 배대지 부피무게 계산기, 부피무게 6000 5000, 청구무게">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --fill: #f0f2f6; --text: #111827; --muted: #5b6472;
+  --line: #e5e8ef; --accent: #1d4ed8; --accent-soft: #eff6ff; --green: #0f766e; --red: #dc2626;
+  --amber: #b45309; --amber-soft: #fffbeb; --green-soft: #ecfdf5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #181b22; --fill: #232732; --text: #f3f4f6; --muted: #a1a8b5;
+    --line: #2a2f3b; --accent: #60a5fa; --accent-soft: rgba(96,165,250,.14); --green: #2dd4bf;
+    --red: #f87171; --amber: #fbbf24; --amber-soft: rgba(251,191,36,.12); --green-soft: rgba(45,212,191,.12);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Pretendard, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+header { text-align: center; margin-bottom: 18px; }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; color: var(--muted); }
+.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .grid, .grid3 { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.input, select { width: 100%; appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; outline: none; }
+.input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text); min-height: 44px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.section-title { font-size: 14px; font-weight: 800; margin: 18px 0 8px; }
+.result-box { margin-top: 16px; background: var(--accent-soft); border-radius: 16px; padding: 16px; }
+.res-main-lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.res-main { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); margin: 4px 0 8px; }
+.res-main.free { color: var(--green); }
+.res-main.taxed { color: var(--amber); }
+.res-rows { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.res-row { display: flex; justify-content: space-between; font-size: 14px; gap: 12px; }
+.res-row span { color: var(--muted); }
+.res-row strong { font-weight: 700; text-align: right; }
+.hint { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.notice { margin-top: 12px; font-size: 13px; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; }
+.ok-box { margin-top: 12px; font-size: 13px; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 10px 12px; }
+.info h2 { font-size: 17px; margin: 0 0 10px; }
+.info h3 { font-size: 15px; margin: 16px 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+th { font-weight: 700; color: var(--text); }
+td:last-child, th:last-child { text-align: right; }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+footer a { color: var(--accent); text-decoration: none; }
+.tool-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 10px; }
+.tool-nav a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.tool-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tool-nav a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>해외직구 관부가세 +<br>배대지 부피무게 계산기</h1>
+    <p class="lead">면세 한도 · 품목별 관세율 · 부가세 · 청구 무게(kg)까지 한 번에 계산</p>
+    <div class="badge-row">
+      <span class="pill">미국 목록통관 $200</span>
+      <span class="pill">기타 국가 $150</span>
+      <span class="pill">회원가입 없음 · 무료</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="section-title">1. 상품 가격 · 배송비</div>
+    <div class="grid3">
+      <div class="field">
+        <label for="currency">통화</label>
+        <select id="currency">
+          <option value="USD" selected>USD (미국 달러)</option>
+          <option value="JPY">JPY (일본 엔)</option>
+          <option value="EUR">EUR (유로)</option>
+          <option value="CNY">CNY (중국 위안)</option>
+          <option value="KRW">KRW (원)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">환율 (1 통화 = 원) — 수정 가능</label>
+        <input class="input" id="rate" type="number" value="1400" min="0" step="0.01">
+      </div>
+      <div class="field" id="usdRateField" style="display:none">
+        <label for="usdRate">1 USD 환율 (원) — 면세 한도 환산용</label>
+        <input class="input" id="usdRate" type="number" value="1400" min="0" step="0.01">
+      </div>
+      <div class="field">
+        <label for="product">상품 가격 (선택 통화)</label>
+        <input class="input" id="product" type="number" value="250" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="localShip">해외 내 배송비 (선택 통화)</label>
+        <input class="input" id="localShip" type="number" value="15" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="intlShip">국제 배송비 (원) — 배대지→한국</label>
+        <input class="input" id="intlShip" type="number" value="25000" min="0" step="1000">
+      </div>
+    </div>
+    <p class="hint">환율은 참고용 기본값이며 관세청 과세환율(매주 고시)과 다를 수 있습니다. 실제 통관·결제 환율로 바꿔서 계산하세요.</p>
+
+    <div class="section-title">2. 발송국 · 통관 유형 · 품목</div>
+    <div class="grid">
+      <div class="field">
+        <label for="country">발송 국가</label>
+        <select id="country">
+          <option value="us" selected>미국 (목록통관 $200)</option>
+          <option value="other">기타 국가 (중국·일본·유럽 등 $150)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="clearance">통관 유형</label>
+        <select id="clearance">
+          <option value="list" selected>목록통관 (일반 공산품·특송)</option>
+          <option value="general">일반통관 (건기식·식품·의약품·우편/EMS 등)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">품목 카테고리 (대표 관세율)</label>
+        <select id="category">
+          <option value="clothing">의류 — 13%</option>
+          <option value="shoes">신발 — 13%</option>
+          <option value="bag">가방 · 지갑 — 8%</option>
+          <option value="watch">시계 · 선글라스 · 액세서리 — 8%</option>
+          <option value="cosmetic">화장품 · 향수 — 6.5%</option>
+          <option value="electronics">노트북 · 스마트폰 · 이어폰 등 IT — 0%</option>
+          <option value="appliance">소형가전 · 생활가전 — 8%</option>
+          <option value="health">건강기능식품 · 영양제 — 8% (목록통관 제외)</option>
+          <option value="toy">완구 · 취미용품 — 8%</option>
+          <option value="book">도서 — 0% (부가세 면제)</option>
+          <option value="other">기타 일반 공산품 — 8%</option>
+          <option value="custom">직접 입력</option>
+        </select>
+      </div>
+      <div class="field" id="customRateField" style="display:none">
+        <label for="customRate">직접 입력 관세율 (%)</label>
+        <input class="input" id="customRate" type="number" value="8" min="0" max="50" step="0.1">
+      </div>
+      <div class="field" id="ftaField">
+        <label>한미 FTA 원산지 적용</label>
+        <label class="check"><input type="checkbox" id="fta"> 한미 FTA 원산지 상품 (관세 0%)</label>
+      </div>
+    </div>
+
+    <div class="section-title">3. 박스 크기 · 무게 (부피무게 계산)</div>
+    <div class="grid3">
+      <div class="field">
+        <label for="boxW">가로 (cm)</label>
+        <input class="input" id="boxW" type="number" value="40" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="boxL">세로 (cm)</label>
+        <input class="input" id="boxL" type="number" value="30" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="boxH">높이 (cm)</label>
+        <input class="input" id="boxH" type="number" value="25" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="actualWeight">실무게 (kg)</label>
+        <input class="input" id="actualWeight" type="number" value="3" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="divisor">부피무게 제수</label>
+        <select id="divisor">
+          <option value="6000" selected>÷6000 (항공 일반·배대지)</option>
+          <option value="5000">÷5000 (DHL·FedEx 등 특송)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-box" id="result"></div>
+    <p class="hint">관세·부가세는 10원 단위 절사, 관세·부가세 합이 1만원 미만이면 징수되지 않습니다(관세법·부가가치세법). 실제 세액은 세관의 품목분류(HS코드)와 신고일 환율에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--muted);" aria-hidden="true">광고 영역</div>
+
+  <section class="card info">
+    <h2>2026 해외직구 면세 한도 한눈에 보기</h2>
+    <table>
+      <thead><tr><th>받는 방법 · 품목</th><th>미국에서</th><th>그 밖의 국가</th></tr></thead>
+      <tbody>
+        <tr><td>목록통관 (일반 공산품 · 특송)</td><td>$200 이하</td><td>$150 이하</td></tr>
+        <tr><td>목록통관 제외 품목 (건강기능식품·식품·의약품·기능성 화장품·주류 등)</td><td>$150 이하</td><td>$150 이하</td></tr>
+        <tr><td>국제우편 · EMS</td><td>$150 이하</td><td>$150 이하</td></tr>
+      </tbody>
+    </table>
+    <p>면세 판정은 <strong>물품가격</strong>(물품대금 + 발송국 내 세금·운송료·보험료, 우리나라로 오는 국제 운송비 제외)을 미화로 환산해 비교합니다. 한도를 넘으면 초과분만이 아니라 <strong>국제 배송비까지 합친 과세가격 전체</strong>에 관세와 부가세가 붙습니다.</p>
+    <h3>계산 순서</h3>
+    <ol>
+      <li>면세 한도 판정: 물품가(현지 배송비 포함) USD 환산 ≤ $200(미국 목록통관) 또는 $150</li>
+      <li>과세가격 = (물품가 + 해외 내 배송비) × 환율 + 국제 배송비(원)</li>
+      <li>관세 = 과세가격 × 품목 관세율 (한미 FTA 원산지면 0%)</li>
+      <li>부가세 = (과세가격 + 관세) × 10% (도서는 부가세 면제)</li>
+    </ol>
+    <h3>품목별 대표 관세율 (2026)</h3>
+    <table>
+      <thead><tr><th>품목</th><th>관세율</th><th>관세+부가세 실효 부담</th></tr></thead>
+      <tbody>
+        <tr><td>의류 · 신발</td><td>13%</td><td>약 24.3%</td></tr>
+        <tr><td>가방 · 지갑 · 시계 · 완구</td><td>8%</td><td>약 18.8%</td></tr>
+        <tr><td>화장품 · 향수</td><td>6.5%</td><td>약 17.15%</td></tr>
+        <tr><td>건강기능식품 · 영양제</td><td>8%</td><td>약 18.8%</td></tr>
+        <tr><td>노트북 · 스마트폰 · 이어폰 등 IT</td><td>0%</td><td>10% (부가세만)</td></tr>
+        <tr><td>도서</td><td>0%</td><td>0% (부가세 면제)</td></tr>
+      </tbody>
+    </table>
+    <p>같은 품목도 세부 HS코드에 따라 세율이 달라지고, 고급 시계·가방(과세가격+관세 200만원 초과분)은 개별소비세가 붙습니다. 특송 간이통관(간이세율)은 의류·신발 18%, 기타 15% 수준으로 관세와 부가세를 합쳐 한 번에 매기는 방식입니다(관세 0%·FTA 물품 등은 제외).</p>
+    <h3>배대지 부피무게 — 제수 6000 vs 5000</h3>
+    <p>배대지와 국제 특송은 실제 저울 무게와 부피무게 중 <strong>큰 값</strong>으로 요금을 매깁니다. 부피무게(kg) = 가로 × 세로 × 높이(cm) ÷ 제수. <strong>÷6000</strong>은 일반 항공·배대지, <strong>÷5000</strong>은 DHL·FedEx·UPS 등 특송에서 많이 씁니다. 제수가 5000이면 같은 박스도 부피무게가 20% 커집니다. 청구 무게는 보통 0.5kg 단위로 올림합니다.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <h3>Q. 150달러를 살짝 넘으면 초과분만 세금을 내나요?</h3>
+    <p>아니요. 한도를 넘으면 물품가·배송비 전체에 대해 관세와 부가세가 부과됩니다. 다만 세금 합계가 1만원 미만이면 징수되지 않습니다.</p>
+    <h3>Q. 미국에서 산 영양제는 왜 200달러가 아니라 150달러인가요?</h3>
+    <p>미국 200달러 특례는 목록통관이 가능한 일반 공산품에만 적용됩니다. 건강기능식품·의약품·식품·기능성 화장품 등 목록통관 제외 품목은 미국에서 보내도 일반통관으로 가고 150달러 기준이 적용됩니다.</p>
+    <h3>Q. 한미 FTA를 적용하면 세금이 얼마나 줄어드나요?</h3>
+    <p>미국 원산지 상품에 FTA 원산지 적용을 체크하면 관세율이 0%가 되어 부가세 10%만 남습니다. 의류(13%)라면 실효 부담이 약 24.3%에서 10%로 줄어듭니다. 다만 실제로는 원산지 증명 등 세관 확인 요건이 필요할 수 있습니다.</p>
+    <h3>Q. 부피무게가 실무게보다 크면 요금이 오르나요?</h3>
+    <p>네. 배대지·특송은 두 값 중 큰 쪽을 청구 무게로 삼기 때문에, 옷·쿠션처럼 가볍고 부피가 큰 물품은 부피무게 기준으로 요금이 매겨집니다. 상자 크기를 줄이면 운임이 크게 낮아질 수 있습니다.</p>
+    <p>참고: 관세법 제94조·제241조, 관세법 시행규칙 제45조, 특송물품 수입통관 사무처리에 관한 고시, 법제처 「찾기 쉬운 생활법령 — 해외직구」(2026.11.15 기준), 관세청 해외직구 통관 길라잡이.</p>
+  </section>
+
+  <nav class="tool-nav" aria-label="무료 도구 모음">
+    <a href="/">이미지 리사이즈·프레임</a>
+    <a href="/real-estate-calc/">부동산 계산기</a>
+    <a href="/auto-insurance-calc/">자동차 보험 손익분기</a>
+    <a href="/baby-benefit-calc/">출산·육아 지원금</a>
+    <a href="/interior-moving-check/">인테리어·이사 견적</a>
+    <a href="/overseas-tax-calc/" aria-current="page">해외직구 관세</a>
+    <a href="/tools/">전체 도구</a>
+  </nav>
+
+  <footer>
+    © 2026 해외직구 관부가세 + 배대지 부피무게 계산기 · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var num = function (id) { return Math.max(0, Number($('#' + id).value) || 0); };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+
+  var RATES = { USD: 1400, JPY: 9.2, EUR: 1630, CNY: 196, KRW: 1 };
+  var CATS = {
+    clothing:    { rate: 13,  simple: 18, vatExempt: false, listExcluded: false, label: '의류' },
+    shoes:       { rate: 13,  simple: 18, vatExempt: false, listExcluded: false, label: '신발' },
+    bag:         { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '가방·지갑' },
+    watch:       { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '시계·액세서리' },
+    cosmetic:    { rate: 6.5, simple: 15, vatExempt: false, listExcluded: false, label: '화장품·향수' },
+    electronics: { rate: 0,   simple: 15, vatExempt: false, listExcluded: false, label: 'IT 전자제품' },
+    appliance:   { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '소형가전' },
+    health:      { rate: 8,   simple: 15, vatExempt: false, listExcluded: true,  label: '건강기능식품·영양제' },
+    toy:         { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '완구·취미용품' },
+    book:        { rate: 0,   simple: null, vatExempt: true, listExcluded: false, label: '도서' },
+    other:       { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '기타 일반 공산품' },
+    custom:      { rate: 8,   simple: 15, vatExempt: false, listExcluded: false, label: '직접 입력' }
+  };
+
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  function render() {
+    var currency = $('#currency').value;
+    var rate = currency === 'KRW' ? 1 : num('rate');
+    var usdRate = currency === 'USD' ? rate : num('usdRate');
+    $('#usdRateField').style.display = currency === 'USD' ? 'none' : '';
+    var country = $('#country').value;
+    var clearance = $('#clearance').value;
+    var catKey = $('#category').value;
+    var cat = CATS[catKey];
+    $('#customRateField').style.display = catKey === 'custom' ? '' : 'none';
+    $('#ftaField').style.display = country === 'us' ? '' : 'none';
+
+    var customRate = num('customRate');
+    var dutyRatePct = catKey === 'custom' ? customRate : cat.rate;
+    var fta = country === 'us' && $('#fta').checked;
+    if (fta) dutyRatePct = 0;
+
+    var product = num('product');
+    var localShip = num('localShip');
+    var intlShip = num('intlShip');
+
+    var productKrw = product * rate;
+    var localKrw = localShip * rate;
+    var itemKrw = productKrw + localKrw;
+    var itemUsd = usdRate > 0 ? itemKrw / usdRate : 0;
+
+    var listExcluded = clearance === 'general' || cat.listExcluded;
+    var limit = (country === 'us' && !listExcluded) ? 200 : 150;
+    var dutyFree = itemUsd <= limit + 1e-9;
+
+    var taxable = dutyFree ? 0 : (itemKrw + intlShip);
+    var duty = dutyFree ? 0 : floor10(taxable * dutyRatePct / 100);
+    var vat = (dutyFree || cat.vatExempt) ? 0 : floor10((taxable + duty) * 0.10);
+    var totalTax = duty + vat;
+    var notCollected = !dutyFree && totalTax > 0 && totalTax < 10000;
+
+    var W = num('boxW'), L = num('boxL'), H = num('boxH');
+    var divisor = Number($('#divisor').value) || 6000;
+    var actual = num('actualWeight');
+    var volumeCm3 = W * L * H;
+    var volWeight = volumeCm3 / divisor;
+    var chargeRaw = Math.max(actual, volWeight);
+    var charge = Math.ceil((chargeRaw - 1e-9) * 2) / 2;
+    var byVolume = volWeight > actual + 1e-9;
+    var cbm = volumeCm3 / 1000000;
+
+    var html = '';
+    if (dutyFree) {
+      html += '<div class="res-main-lbl">면세 여부 — 물품가 $' + itemUsd.toFixed(2) + ' / 한도 $' + limit + '</div>';
+      html += '<div class="res-main free">면세 통과 · 세금 0원</div>';
+    } else {
+      html += '<div class="res-main-lbl">면세 여부 — 물품가 $' + itemUsd.toFixed(2) + ' / 한도 $' + limit + ' 초과</div>';
+      html += '<div class="res-main taxed">과세 대상 · 총 예상 세금 ' + won(notCollected ? 0 : totalTax) + '</div>';
+    }
+
+    var rows = [
+      ['물품가 + 해외 내 배송비 (원화)', won(itemKrw)],
+      ['물품가 USD 환산 (현지 배송비 포함)', '$' + itemUsd.toFixed(2) + ' (한도 $' + limit + ')'],
+      ['과세가격 (국제 배송비 포함)', dutyFree ? '면세 — 해당 없음' : won(taxable)],
+      ['관세 (' + dutyRatePct + '%' + (fta ? ' · 한미 FTA' : '') + ')', dutyFree ? '0원' : won(duty)],
+      ['부가세 (10%)' + (cat.vatExempt ? ' — 도서 면제' : ''), dutyFree ? '0원' : won(vat)],
+      ['총 예상 세금', won(notCollected ? 0 : totalTax)]
+    ];
+
+    if (!dutyFree && cat.simple !== null) {
+      var simpleTax = floor10(taxable * cat.simple / 100);
+      rows.push(['간이통관(간이세율 ' + cat.simple + '%) 참고 세액', won(simpleTax) + ' (관세+부가세 합산)']);
+    }
+
+    rows.push(['청구 무게 (kg)', charge.toFixed(1) + ' kg — ' + (byVolume ? '부피무게 적용' : '실무게 적용')]);
+    rows.push(['부피무게 (' + divisor + ' 기준) vs 실무게', volWeight.toFixed(2) + ' kg vs ' + actual.toFixed(2) + ' kg']);
+    rows.push(['부피 (CBM)', cbm.toFixed(4) + ' CBM']);
+
+    html += '<div class="res-rows">' + rows.map(function (r) {
+      return '<div class="res-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+    }).join('') + '</div>';
+
+    if (dutyFree) {
+      html += '<div class="ok-box">물품가(현지 배송비 포함)가 면세 한도 $' + limit + ' 이하입니다. 통관목록만으로 통과되어 관세·부가세가 없습니다.</div>';
+    }
+    if (notCollected) {
+      html += '<div class="notice">예상 세금이 1만원 미만이라 실제로는 징수되지 않습니다.</div>';
+    }
+    if (cat.listExcluded && country === 'us') {
+      html += '<div class="notice">건강기능식품·영양제 등 목록통관 제외 품목은 미국에서 보내도 일반통관 대상이며 면세 한도가 $150입니다.</div>';
+    }
+    if (clearance === 'general' && country === 'us') {
+      html += '<div class="notice">일반통관(수입신고)을 선택하면 미국 발송이라도 면세 한도는 $150입니다.</div>';
+    }
+    if (byVolume) {
+      html += '<div class="notice">부피무게(' + volWeight.toFixed(2) + 'kg)가 실무게(' + actual.toFixed(2) + 'kg)보다 커서 청구 무게가 ' + charge.toFixed(1) + 'kg로 올라갑니다. 상자 크기를 줄이면 운임을 낮출 수 있습니다.</div>';
+    }
+    if (country === 'us' && !fta && (catKey === 'clothing' || catKey === 'shoes' || catKey === 'cosmetic')) {
+      html += '<div class="notice">미국 원산지 상품이라면 한미 FTA 원산지 적용 시 관세 0%(부가세 10%만)로 낮아질 수 있습니다. FTA 체크박스를 켜서 비교해 보세요.</div>';
+    }
+
+    $('#result').innerHTML = html;
+  }
+
+  $('#currency').addEventListener('change', function () {
+    var cur = this.value;
+    $('#rate').value = RATES[cur];
+    render();
+  });
+
+  ['rate', 'usdRate', 'product', 'localShip', 'intlShip', 'customRate', 'boxW', 'boxL', 'boxH', 'actualWeight'].forEach(function (id) {
+    $('#' + id).addEventListener('input', render);
+  });
+  ['country', 'clearance', 'category', 'divisor'].forEach(function (id) {
+    $('#' + id).addEventListener('change', render);
+  });
+  $('#fta').addEventListener('change', render);
+
+  render();
+})();
+</script>
+</body>
+</html>
