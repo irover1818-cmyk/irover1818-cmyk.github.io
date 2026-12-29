@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사업장·철거 폐기물 처리비 &amp; 올바로 신고 판정 계산기 (2026) — 건설폐기물 공표단가·분리배출 절약·과태료</title>
+<meta name="description" content="공사·철거 건설폐기물과 사업장 일반 폐기물의 처리비를 2026년 공표 단가(중간처리·상차운반 포함, 부가세 별도)로 계산하고, 콘크리트·벽돌 분리배출 절약액과 차량별 민간 시세를 비교합니다. 총 5톤·10톤, 1일 300kg 기준으로 올바로 배출자 신고 대상과 과태료를 자동 판정해 카카오톡으로 복사하세요.">
+<meta name="keywords" content="건설폐기물 처리비 계산기, 폐기물 처리 단가, 2026 건설폐기물 공표단가, 콘크리트 폐기물 처리비, 석고보드 폐기물 처리, 혼합폐기물 처리비, 분리배출 절약, 올바로 배출자 신고, 건설폐기물 배출자 신고, 5톤 10톤 신고, 간이인계서, 사업장폐기물 배출자 신고, 1일 300kg, 과태료, 암롤 비용, 1톤 트럭 폐기물 운반비">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://irover1818-cmyk.github.io/waste-calc/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://irover1818-cmyk.github.io/waste-calc/">
+<meta property="og:title" content="사업장·철거 폐기물 처리비 &amp; 올바로 신고 판정 계산기 (2026)">
+<meta property="og:description" content="2026년 공표 단가로 폐기물 처리비·분리배출 절약액·차량별 시세를 계산하고, 5톤·10톤·1일 300kg 기준 올바로 배출자 신고 대상과 과태료를 자동 판정하세요.">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사업장·철거 폐기물 처리비 & 올바로 신고 판정 계산기",
+  "url": "https://irover1818-cmyk.github.io/waste-calc/",
+  "description": "공사·철거 건설폐기물과 사업장 일반 폐기물의 처리비를 2026년 공표 단가로 계산하고, 콘크리트·벽돌 분리배출 절약액과 차량별 민간 시세를 비교하며, 올바로 배출자 신고 대상과 과태료를 자동 판정하는 무료 도구",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "건설폐기물 배출자 신고는 언제 해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총 5톤 이상 10톤 미만이면 착공일까지 관할 시·군·구에 처리계획을 신고하고 10톤 미만은 간이인계서(3년 보관)로 갈음할 수 있습니다. 총 10톤 이상이면 착공일 신고와 함께 반출할 때마다 올바로시스템(allbaro.or.kr) 전자인계서를 입력해야 하며, 두 경우 모두 준공 후 15일 이내에 실적보고서를 제출합니다. 총 5톤 미만은 공사장 생활폐기물로 지자체 전용 마대 또는 허가 업체에 위탁하고 관할 지자체 배출신고 절차를 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "10톤 미만이면 올바로 전자인계를 안 해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 총 10톤 미만은 올바로 전자인계서 대신 간이인계서로 갈음할 수 있고 간이인계서는 3년간 보관해야 합니다. 다만 배출자 신고 자체는 총 5톤 이상부터 필수이므로 착공일까지 시·군·구에 처리계획을 신고하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "실적보고서는 언제까지 제출하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공사가 끝난 날(준공)부터 15일 이내에 관할 시·군·구에 실적보고서를 제출해야 합니다. 반출 때마다 받은 계근표와 인계서를 모아 실제 처리 물량의 근거로 첨부하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "사업장 일반 폐기물은 1일 몇 kg부터 신고 대상인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1일 평균 배출량 300kg 이상이면 사업장폐기물 배출자 신고와 올바로 입력이 필수입니다. 배출시설을 운영하는 사업장은 1일 평균 100kg 이상부터 신고 대상입니다. 300kg 미만이고 배출시설을 운영하지 않으면 신고 대상이 아니지만 지자체 조례에 따라 다를 수 있으니 관할 시·군·구에 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "분리배출하면 폐기물 처리비를 얼마나 절약할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 적용 공표 단가(중간처리, 부가세 별도) 기준으로 혼합(석고보드·판넬+가연성)은 192,887원/톤, 순수 폐콘크리트는 31,142원/톤입니다. 6톤을 석고보드 혼합으로 버릴 물량의 100%를 콘크리트로 선별하면 중간처리비 차액 970,470원(부가세 포함 1,067,517원)을 절약합니다. 다만 다른 폐기물이 5%를 초과해 섞이면 혼합폐기물로 분류되어 별도 단가가 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "신고를 안 하거나 올바로 입력을 빠뜨리면 과태료는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "미신고·거짓 신고 또는 필증 전 반출은 1,000만 원 이하, 변경신고 누락(발생량 50% 이상 증가 등)은 300만 원 이하, 올바로 지연·누락 입력이나 실적보고 미제출은 100만 원 이하의 과태료가 부과됩니다. 허가 범위 밖 위탁은 2년 이하 징역 또는 2,000만 원 이하 벌금, 무단투기는 7년 이하 징역 또는 7,000만 원 이하 벌금입니다." }
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --fill: #f0f2f6; --text: #111827; --muted: #5b6472;
+  --line: #e5e8ef; --accent: #1d4ed8; --accent-soft: #eff6ff; --green: #0f766e; --red: #dc2626;
+  --amber: #b45309; --amber-soft: #fffbeb; --green-soft: #ecfdf5; --red-soft: #fef2f2;
+  --hero-bg: #1d4ed8; --hero-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #181b22; --fill: #232732; --text: #f3f4f6; --muted: #a1a8b5;
+    --line: #2a2f3b; --accent: #60a5fa; --accent-soft: rgba(96,165,250,.14); --green: #2dd4bf;
+    --red: #f87171; --amber: #fbbf24; --amber-soft: rgba(251,191,36,.12); --green-soft: rgba(45,212,191,.12);
+    --red-soft: rgba(248,113,113,.12); --hero-bg: #2563eb; --hero-fg: #ffffff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Pretendard, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+header { text-align: center; margin-bottom: 14px; }
+.top-links { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.top-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; color: var(--muted); }
+.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+.jump a { font-size: 12px; font-weight: 700; color: var(--text); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.jump a:hover { border-color: var(--accent); color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sec-head .step { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.input, select { width: 100%; appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; outline: none; }
+.input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.range-row { display: flex; gap: 10px; align-items: center; }
+.range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); height: 30px; }
+.num-input { width: 98px; flex: none; text-align: right; }
+@media (max-width: 560px) { .num-input { width: 84px; } }
+.chk { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.chk small { font-weight: 600; color: var(--muted); }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.sub-h { font-size: 14px; font-weight: 800; margin: 18px 0 8px; letter-spacing: -0.01em; }
+.opt-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; }
+@media (min-width: 600px) { .opt-grid { grid-template-columns: 1fr 1fr; } }
+.hero-result { margin-top: 8px; background: var(--hero-bg); color: var(--hero-fg); border-radius: 18px; padding: 18px 16px; }
+.hero-result .lbl { font-size: 13px; font-weight: 600; opacity: .9; }
+.hero-result .big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0; line-height: 1.25; }
+.hero-result .sub { font-size: 12px; opacity: .9; }
+.result-box { margin-top: 12px; background: var(--accent-soft); border-radius: 16px; padding: 14px 16px; }
+.res-rows { display: flex; flex-direction: column; gap: 6px; }
+.res-row { display: flex; justify-content: space-between; font-size: 14px; gap: 12px; }
+.res-row span { color: var(--muted); }
+.res-row strong { font-weight: 700; text-align: right; }
+.warn-box { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.warn-item { font-size: 13px; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 8px 12px; line-height: 1.45; }
+.sim-box { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; background: var(--fill); }
+.sim-box h3 { margin: 0 0 10px; font-size: 15px; font-weight: 800; }
+.sim-box .field { margin-bottom: 4px; }
+.sim-box .field label { color: var(--text); font-size: 13px; }
+.savings-box { background: var(--green-soft); border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+.savings-box .lbl { font-size: 13px; font-weight: 700; color: var(--green); }
+.savings-box .big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--green); margin: 2px 0; line-height: 1.25; }
+.savings-box .sub-line { font-size: 12.5px; color: var(--green); font-weight: 600; line-height: 1.5; }
+.savings-box.zero { background: var(--accent-soft); }
+.savings-box.zero .lbl, .savings-box.zero .big, .savings-box.zero .sub-line { color: var(--accent); }
+.savings-box .res-rows { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.table-wrap { overflow-x: auto; margin: 4px 0 6px; }
+table.plain { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+table.plain th { font-weight: 700; color: var(--text); }
+table.vt th, table.vt td { text-align: right; vertical-align: middle; }
+table.vt th:first-child, table.vt td:first-child { text-align: left; }
+.cell-note { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.judge-box { border-radius: 16px; padding: 14px 16px; background: var(--accent-soft); }
+.judge-box.j-green { background: var(--green-soft); }
+.judge-box.j-amber { background: var(--amber-soft); }
+.judge-box.j-red { background: var(--red-soft); }
+.status-badge { display: inline-block; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; color: #fff; background: #1d4ed8; line-height: 1.35; }
+.status-badge.b-green { background: #0f766e; }
+.status-badge.b-amber { background: #b45309; }
+.status-badge.b-red { background: #dc2626; }
+.status-badge.b-blue { background: #1d4ed8; }
+.judge-title { font-size: 16px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -0.01em; }
+.judge-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text); }
+.judge-list li { margin: 0 0 5px; }
+.judge-meta { font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+.penalty { margin-top: 16px; }
+.penalty h3 { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+.penalty td:last-child, .penalty th:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.penalty td:first-child { color: var(--text); font-weight: 600; }
+.btn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 12px; min-height: 46px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn:active { transform: scale(.99); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.info h2 { font-size: 17px; margin: 0 0 10px; }
+.info h3 { font-size: 15px; margin: 16px 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.info ul, .info ol { padding-left: 18px; margin: 4px 0 10px; }
+.info strong { color: var(--text); }
+.notice { background: var(--amber-soft); border-radius: 14px; padding: 12px 14px; margin: 14px 0 4px; }
+.notice p { color: var(--amber); font-size: 13px; margin: 0 0 6px; }
+.notice p:last-child { margin-bottom: 0; }
+.notice strong { color: var(--amber); }
+.cross-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 12px; }
+.cross-links a { font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; background: var(--accent-soft); border-radius: 999px; padding: 8px 14px; }
+.cross-links a:hover { text-decoration: underline; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; z-index: 50; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+footer a { color: var(--accent); text-decoration: none; }
+.tool-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 10px; }
+.tool-nav a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.tool-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tool-nav a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="top-links"><a href="/tools/">← 전체 무료 도구</a> · <a href="/store-closure-calc/">상가 폐업·원상복구 계산기</a> · <a href="/privacy.html">개인정보처리방침</a></div>
+    <h1>사업장·철거 폐기물 처리비<br>&amp; 올바로 신고 판정 계산기</h1>
+    <p class="lead">2026년 공표 단가 처리비 · 분리배출 절약액 · 차량별 시세 · 배출자 신고 판정</p>
+    <div class="badge-row">
+      <span class="pill">2026년 1월 공표 단가</span>
+      <span class="pill">5톤·10톤 신고 판정</span>
+      <span class="pill">카톡 복사 · 무료</span>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="계산기 바로가기">
+    <a href="#sec-cost">① 처리비·절약액</a>
+    <a href="#sec-report">② 올바로 신고 판정</a>
+    <a href="#sec-guide">③ 절차·체크리스트</a>
+  </nav>
+
+  <!-- ① 폐기물 처리비 & 분리배출 절약액 -->
+  <section class="card" id="sec-cost">
+    <div class="sec-head"><span class="step">①</span><h2>폐기물 처리비 &amp; 분리배출 절약액 계산기</h2></div>
+
+    <div class="grid">
+      <div class="field" style="margin-bottom:0">
+        <label for="disposeType">배출 유형</label>
+        <select id="disposeType">
+          <option value="construction">공사·철거 (건설폐기물)</option>
+          <option value="business">사업장 일반 (정기·1일 평균)</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="wasteKind">폐기물 성상 (한국건설자원협회 2026년 1월 적용 공표 단가)</label>
+        <select id="wasteKind">
+          <option value="mixedC">혼합 (석고보드·판넬+가연성) — 중간 192,887원/톤</option>
+          <option value="mixedB">혼합 (불연성 타일·유리·도기+가연성) — 중간 188,715원/톤</option>
+          <option value="mixedA">혼합 (폐재류+가연성) — 중간 72,721원/톤</option>
+          <option value="debris">건설폐재류 (콘크리트·벽돌·블록) — 중간 49,571원/톤</option>
+          <option value="concrete">순수 폐콘크리트 (이물질 없음) — 중간 31,142원/톤</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="tons">총 예상 물량 (톤)</label>
+      <div class="range-row">
+        <input type="range" id="tonsRange" min="0" max="50" step="0.5" value="6" aria-label="총 예상 물량 톤 슬라이더">
+        <input class="input num-input" id="tons" type="number" value="6" min="0" max="9999" step="0.1" inputmode="decimal" aria-label="총 예상 물량 톤 직접 입력">
+      </div>
+      <p class="hint">슬라이더는 0~50톤(0.5톤 단위)이고, 그 이상은 오른쪽 숫자칸에 직접 입력하세요. 편도 30km 이하 참고 단가입니다.</p>
+    </div>
+
+    <div class="grid" id="bizFields" style="display:none">
+      <div class="field" style="margin-bottom:0">
+        <label for="dailyKg">1일 평균 배출량 (kg)</label>
+        <div class="range-row">
+          <input type="range" id="dailyRange" min="0" max="1000" step="10" value="300" aria-label="1일 평균 배출량 kg 슬라이더">
+          <input class="input num-input" id="dailyKg" type="number" value="300" min="0" max="99999" step="1" inputmode="numeric" aria-label="1일 평균 배출량 kg 직접 입력">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>배출시설 운영 여부</label>
+        <label class="chk"><input type="checkbox" id="facilityChk"><span>배출시설 운영 사업장 <small>(1일 100kg 이상도 신고)</small></span></label>
+      </div>
+    </div>
+
+    <h3 class="sub-h">추가 옵션 (참고 · 체크한 만큼 반영)</h3>
+    <div class="opt-grid">
+      <label class="chk"><input type="checkbox" id="stairsChk"><span>계단 반출·엘리베이터 없음 <small>(+5~20만 원/톤)</small></span></label>
+      <label class="chk"><input type="checkbox" id="loaderChk"><span>상차 인력 추가 <small>(+15만 원/대)</small></span></label>
+      <label class="chk"><input type="checkbox" id="vatChk"><span>부가세 10% 포함 보기 <small>(체크 시 총액에 반영)</small></span></label>
+    </div>
+
+    <div id="costResult"></div>
+
+    <div class="sim-box" id="simBox">
+      <h3>♻️ 분리배출 절약 시뮬레이터</h3>
+      <div class="field">
+        <label for="sepRate">혼합으로 버릴 톤수 중 콘크리트·벽돌류로 선별 가능한 비율 (%)</label>
+        <div class="range-row">
+          <input type="range" id="sepRange" min="0" max="100" step="5" value="80" aria-label="선별 가능 비율 슬라이더">
+          <input class="input num-input" id="sepRate" type="number" value="80" min="0" max="100" step="1" inputmode="numeric" aria-label="선별 가능 비율 직접 입력">
+        </div>
+        <p class="hint">기본 80% · 최대 100%까지 조절할 수 있습니다. 선택한 성상을 콘크리트·벽돌류로 선별했을 때의 중간처리비 차액(순수 폐콘크리트 31,142원/톤 기준)을 보여줍니다.</p>
+      </div>
+      <div id="savingsResult"></div>
+    </div>
+
+    <h3 class="sub-h">차량별 민간 시세 비교 (자동 계산 · 부가세 별도 참고)</h3>
+    <div class="table-wrap" id="vehicleTable"></div>
+    <p class="hint">필요 대수 = 총 물량 ÷ 적재량(1톤 1t · 2.5톤 2.5t · 5톤 5t)을 올림한 값입니다. 계단 반출 옵션은 톤당으로, 상차 인력 옵션은 대수 × 15만 원으로 각 차량 총액에 반영했습니다. 실제 단가는 현장 여건·주차·거리에 따라 달라집니다.</p>
+  </section>
+
+  <!-- ② 올바로시스템 · 배출자 신고 대상 자동 판정 & 과태료 경보 -->
+  <section class="card" id="sec-report">
+    <div class="sec-head"><span class="step">②</span><h2>올바로시스템 · 배출자 신고 대상 자동 판정 &amp; 과태료 경보</h2></div>
+    <p class="hint" style="margin:0 0 12px">위 ①의 배출 유형 · 총 예상 물량 · 1일 평균 배출량 입력값을 그대로 사용합니다.</p>
+
+    <div id="judgeResult"></div>
+
+    <div class="penalty">
+      <h3>⚠️ 과태료 · 벌칙 경보 요약</h3>
+      <table class="plain">
+        <thead><tr><th>위반 내용</th><th>제재</th></tr></thead>
+        <tbody>
+          <tr><td>미신고 · 거짓 신고 / 필증 전 반출</td><td>1,000만 원 이하</td></tr>
+          <tr><td>변경신고 누락 (발생량 50% 이상 증가 등)</td><td>300만 원 이하</td></tr>
+          <tr><td>올바로 지연 · 누락 입력 / 실적보고 미제출</td><td>100만 원 이하</td></tr>
+          <tr><td>허가 범위 밖 위탁</td><td>2년 이하 징역 / 2,000만 원 이하 벌금</td></tr>
+          <tr><td>무단투기</td><td>7년 이하 징역 / 7,000만 원 이하 벌금</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="copyBtn" type="button">결과 복사 (업체 견적·카톡용)</button>
+    </div>
+    <p class="hint">복사한 내용을 허가 업체 견적 요청에 그대로 붙여넣어 보세요. 모든 계산은 이 브라우저 안에서만 실행되며 입력값은 어디에도 저장되지 않습니다.</p>
+  </section>
+
+  <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--muted);" aria-hidden="true">광고 영역</div>
+
+  <!-- ③ SEO 해설·절차 체크리스트 & FAQ -->
+  <section class="card info" id="sec-guide">
+    <h2>배출자 신고 5단계 절차 체크리스트</h2>
+    <ol>
+      <li><strong>물량 산정</strong> — 철거 면적·성상별 예상 톤수를 산정합니다. 계근표(계량표) 기준으로 실제 물량을 확인하게 되므로 성상별로 미리 분리해 두세요.</li>
+      <li><strong>허가 업체 계약</strong> — 폐기물처리업 허가를 받은 수집·운반·처리 업체와 성상별 단가·상차·운반 포함 여부·부가세 유무를 서면으로 계약합니다.</li>
+      <li><strong>착공일 신고</strong> — 공사·철거는 <strong>총 5톤 이상</strong>이면 착공일까지 관할 시·군·구에 건설폐기물 처리계획을 신고합니다. 사업장 일반은 <strong>1일 평균 300kg 이상</strong>(배출시설 운영 시 100kg 이상)이면 사업장폐기물 배출자 신고 대상입니다.</li>
+      <li><strong>올바로 / 간이인계서</strong> — <strong>총 10톤 이상</strong>은 반출 때마다 올바로시스템(allbaro.or.kr)에 전자인계서를 입력하고, <strong>10톤 미만</strong>은 간이인계서(3년 보관)로 갈음합니다. 총 5톤 미만은 공사장 생활폐기물로 지자체 전용 마대 또는 허가 업체에 위탁합니다.</li>
+      <li><strong>준공 후 15일 실적보고</strong> — 공사가 끝나면 준공 후 15일 이내에 실적보고서를 제출합니다. 계근표·인계서·처리 확인서를 모아 첨부하세요.</li>
+    </ol>
+
+    <h3>계근표 확인법</h3>
+    <p>허가 업체가 발행하는 계근표(계량표)에는 <strong>차량번호 · 계량 일시 · 공차 중량 · 적재 중량(총중량 − 공차) · 성상</strong>이 적힙니다. 반출 때마다 계근표를 받아 올바로 전자인계서·간이인계서의 수량과 일치하는지 대조하고, 준공 실적보고서의 물량 근거로 보관하세요. 계근표 없이 "대당 얼마"로만 계약하면 실제 톤수와 무관하게 청구될 수 있으니 <strong>톤당 단가 + 계근표 첨부</strong> 조건을 권장합니다.</p>
+
+    <h3>혼합 기준 (5% 초과 시 별도)</h3>
+    <p>건설폐기물에 다른 종류의 폐기물이 <strong>5%를 초과</strong>해 섞이면 단일 성상이 아닌 혼합폐기물로 분류되어 성상별 단가 대신 별도의 혼합 단가·처리 절차가 적용됩니다. 콘크리트·벽돌·블록, 석고보드·판넬, 불연성 타일·유리·도기, 가연성 폐기물을 현장에서 최대한 분리해 배출하는 것이 가장 큰 절약 방법입니다.</p>
+
+    <h3>2026년 1월 적용 공표 단가표 (편도 30km 이하 · 부가세 별도)</h3>
+    <div class="table-wrap">
+      <table class="plain">
+        <thead><tr><th>성상</th><th>중간처리</th><th>상차·운반 포함</th></tr></thead>
+        <tbody>
+          <tr><td>순수 폐콘크리트 (이물질 없음)</td><td>31,142원/톤</td><td>65,180원/톤 (2.5톤 덤프)<br><span class="cell-note">콘크리트·벽돌류 합산 참고 114,751원/톤</span></td></tr>
+          <tr><td>건설폐재류 (콘크리트·벽돌·블록)</td><td>49,571원/톤</td><td>114,751원/톤</td></tr>
+          <tr><td>혼합 (폐재류+가연성)</td><td>72,721원/톤</td><td>154,071원/톤 (16톤 암롤 포함)</td></tr>
+          <tr><td>혼합 (불연성 타일·유리·도기+가연성)</td><td>188,715원/톤</td><td>270,065원/톤 (16톤 암롤 포함)</td></tr>
+          <tr><td>혼합 (석고보드·판넬+가연성)</td><td>192,887원/톤</td><td>274,237원/톤 (16톤 암롤 포함)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>차량별 민간 시세 참고: 1톤 트럭 혼합 30~50만 원/대 · 2.5톤 트럭 혼합 55~85만 원/대 · 5톤 집게차 혼합 100~140만 원/대 · 2.5톤 트럭 콘크리트·벽돌만 25~32만 원/대. 계단 반출·엘리베이터 없음은 +5~20만 원/톤, 상차 인력 추가는 +15만 원/대 참고입니다.</p>
+
+    <div class="notice">
+      <p><strong>시점 안내:</strong> 공표 단가는 한국건설자원협회·대한건설협회 공개 2026년 1월 적용 단가표(편도 30km 이하, 부가세 별도) 참고값이며, 2027년 단가표 개정 여부를 확인하세요. 실제 금액·신고 기준은 관할 시·군·구 환경부서 및 올바로시스템(allbaro.or.kr) 기준입니다.</p>
+      <p><strong>면책 안내:</strong> 이 계산기는 참고용이며 법적·회계적 효력이 없습니다. 과태료·벌칙 금액은 폐기물관리법 및 시행령·지자체 조례 개정으로 달라질 수 있으니 최신 법령과 관할 지자체 안내를 확인하세요.</p>
+    </div>
+
+    <h2 style="margin-top:22px">자주 묻는 질문 (FAQ)</h2>
+    <h3>Q. 건설폐기물 배출자 신고는 언제 해야 하나요?</h3>
+    <p>총 5톤 이상 10톤 미만이면 착공일까지 관할 시·군·구에 처리계획을 신고하고 10톤 미만은 간이인계서(3년 보관)로 갈음할 수 있습니다. 총 10톤 이상이면 착공일 신고와 함께 반출할 때마다 올바로시스템(allbaro.or.kr) 전자인계서를 입력해야 하며, 두 경우 모두 준공 후 15일 이내에 실적보고서를 제출합니다. 총 5톤 미만은 공사장 생활폐기물로 지자체 전용 마대 또는 허가 업체에 위탁하고 관할 지자체 배출신고 절차를 확인하세요.</p>
+    <h3>Q. 10톤 미만이면 올바로 전자인계를 안 해도 되나요?</h3>
+    <p>네. 총 10톤 미만은 올바로 전자인계서 대신 간이인계서로 갈음할 수 있고 간이인계서는 3년간 보관해야 합니다. 다만 배출자 신고 자체는 총 5톤 이상부터 필수이므로 착공일까지 시·군·구에 처리계획을 신고하세요.</p>
+    <h3>Q. 실적보고서는 언제까지 제출하나요?</h3>
+    <p>공사가 끝난 날(준공)부터 15일 이내에 관할 시·군·구에 실적보고서를 제출해야 합니다. 반출 때마다 받은 계근표와 인계서를 모아 실제 처리 물량의 근거로 첨부하세요.</p>
+    <h3>Q. 사업장 일반 폐기물은 1일 몇 kg부터 신고 대상인가요?</h3>
+    <p>1일 평균 배출량 300kg 이상이면 사업장폐기물 배출자 신고와 올바로 입력이 필수입니다. 배출시설을 운영하는 사업장은 1일 평균 100kg 이상부터 신고 대상입니다. 300kg 미만이고 배출시설을 운영하지 않으면 신고 대상이 아니지만 지자체 조례에 따라 다를 수 있으니 관할 시·군·구에 확인하세요.</p>
+    <h3>Q. 분리배출하면 폐기물 처리비를 얼마나 절약할 수 있나요?</h3>
+    <p>2026년 1월 적용 공표 단가(중간처리, 부가세 별도) 기준으로 혼합(석고보드·판넬+가연성)은 192,887원/톤, 순수 폐콘크리트는 31,142원/톤입니다. 예를 들어 6톤을 석고보드 혼합으로 버릴 물량의 100%를 콘크리트로 선별하면 중간처리비 차액 970,470원(부가세 포함 1,067,517원)을 절약합니다. 다만 다른 폐기물이 5%를 초과해 섞이면 혼합폐기물로 분류되어 별도 단가가 적용됩니다.</p>
+    <h3>Q. 신고를 안 하거나 올바로 입력을 빠뜨리면 과태료는 얼마인가요?</h3>
+    <p>미신고·거짓 신고 또는 필증 전 반출은 1,000만 원 이하, 변경신고 누락(발생량 50% 이상 증가 등)은 300만 원 이하, 올바로 지연·누락 입력이나 실적보고 미제출은 100만 원 이하의 과태료가 부과됩니다. 허가 범위 밖 위탁은 2년 이하 징역 또는 2,000만 원 이하 벌금, 무단투기는 7년 이하 징역 또는 7,000만 원 이하 벌금입니다.</p>
+
+    <div class="cross-links">
+      <a href="/store-closure-calc/">상가 폐업·원상복구 계산기</a>
+      <a href="/tools/">전체 무료 도구</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+  </section>
+
+  <nav class="tool-nav" aria-label="무료 도구 모음">
+    <a href="/">이미지 리사이즈·프레임</a>
+    <a href="/real-estate-calc/">부동산 계산기</a>
+    <a href="/auto-insurance-calc/">자동차 보험 손익분기</a>
+    <a href="/baby-benefit-calc/">출산·육아 지원금</a>
+    <a href="/interior-moving-check/">인테리어·이사 견적</a>
+    <a href="/overseas-tax-calc/">해외직구 관세</a>
+    <a href="/store-closure-calc/">상가 폐업·전기증설</a>
+    <a href="/beauty-note/">뷰티샵 예약 노트</a>
+    <a href="/waste-calc/" aria-current="page">폐기물·올바로</a>
+    <a href="/tools/">전체 도구</a>
+  </nav>
+
+  <footer>
+    함께 보면 좋은 도구: <a href="/store-closure-calc/">상가 폐업·원상복구·전기증설 계산기</a> · <a href="/tools/">전체 무료 도구</a> · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; };
+  var fmtNum = function (v) { return (Math.round(v * 100) / 100).toLocaleString('ko-KR'); };
+
+  var VAT_RATE = 0.1;
+  var CONCRETE_MID = 31142;
+  var STAIRS_LOW = 50000, STAIRS_HIGH = 200000, LOADER_PER_TRUCK = 150000;
+
+  var WASTE = {
+    concrete: { name: '순수 폐콘크리트 (이물질 없음)', mid: 31142, full: 65180, note: '2.5톤 덤프 상차·운반 참고 · 콘크리트·벽돌류 합산 참고 114,751원/톤' },
+    debris: { name: '건설폐재류 (콘크리트·벽돌·블록)', mid: 49571, full: 114751, note: '상차·운반 포함' },
+    mixedA: { name: '혼합 (폐재류+가연성)', mid: 72721, full: 154071, note: '16톤 암롤 포함' },
+    mixedB: { name: '혼합 (불연성 타일·유리·도기+가연성)', mid: 188715, full: 270065, note: '16톤 암롤 포함' },
+    mixedC: { name: '혼합 (석고보드·판넬+가연성)', mid: 192887, full: 274237, note: '16톤 암롤 포함' }
+  };
+  var VEHICLES = [
+    { name: '1톤 트럭 (혼합)', cap: 1, low: 300000, high: 500000, unit: '30~50만 원/대' },
+    { name: '2.5톤 트럭 (혼합)', cap: 2.5, low: 550000, high: 850000, unit: '55~85만 원/대' },
+    { name: '5톤 집게차 (혼합)', cap: 5, low: 1000000, high: 1400000, unit: '100~140만 원/대' },
+    { name: '2.5톤 트럭 (콘크리트·벽돌만)', cap: 2.5, low: 250000, high: 320000, unit: '25~32만 원/대' }
+  ];
+
+  var lastSummary = '';
+
+  function dispRange(lo, hi, withVat) {
+    var f = withVat ? 1 + VAT_RATE : 1;
+    var a = Math.round(lo * f), b = Math.round(hi * f);
+    return Math.abs(a - b) < 1 ? won(a) : won(a) + ' ~ ' + won(b);
+  }
+
+  function compute() {
+    var type = $('#disposeType').value;
+    var tons = num($('#tons').value);
+    var daily = num($('#dailyKg').value);
+    var wKey = $('#wasteKind').value;
+    var w = WASTE[wKey];
+    var sep = Math.min(100, Math.max(0, num($('#sepRate').value)));
+    var stairs = $('#stairsChk').checked;
+    var loader = $('#loaderChk').checked;
+    var facility = $('#facilityChk').checked;
+    var vat = $('#vatChk').checked;
+
+    var baseMid = tons * w.mid;
+    var baseFull = tons * w.full;
+    var stairsLo = stairs ? tons * STAIRS_LOW : 0;
+    var stairsHi = stairs ? tons * STAIRS_HIGH : 0;
+    var loaderTrucks = tons > 0 ? Math.max(1, Math.ceil(tons / 2.5 - 1e-9)) : 0;
+    var loaderAdd = loader ? loaderTrucks * LOADER_PER_TRUCK : 0;
+    var totalLo = baseFull + loaderAdd + stairsLo;
+    var totalHi = baseFull + loaderAdd + stairsHi;
+
+    var sepTons = tons * sep / 100;
+    var diffPerTon = Math.max(0, w.mid - CONCRETE_MID);
+    var saved = sepTons * diffPerTon;
+    var sepMidCost = sepTons * CONCRETE_MID + (tons - sepTons) * w.mid;
+
+    var vehicles = VEHICLES.map(function (v) {
+      var n = tons > 0 ? Math.max(1, Math.ceil(tons / v.cap - 1e-9)) : 0;
+      var lo = n * v.low + stairsLo + (loader ? n * LOADER_PER_TRUCK : 0);
+      var hi = n * v.high + stairsHi + (loader ? n * LOADER_PER_TRUCK : 0);
+      return { name: v.name, unit: v.unit, trucks: n, lo: lo, hi: hi };
+    });
+
+    return {
+      type: type, tons: tons, daily: daily, wKey: wKey, w: w, sep: sep, sepTons: sepTons,
+      stairs: stairs, loader: loader, facility: facility, vat: vat,
+      baseMid: baseMid, baseFull: baseFull, stairsLo: stairsLo, stairsHi: stairsHi,
+      loaderTrucks: loaderTrucks, loaderAdd: loaderAdd, totalLo: totalLo, totalHi: totalHi,
+      diffPerTon: diffPerTon, saved: saved, sepMidCost: sepMidCost, vehicles: vehicles
+    };
+  }
+
+  // ---------- ① 처리비 ----------
+  function renderCost(c) {
+    var h = '';
+    if (c.tons <= 0) {
+      h += '<div class="hero-result">' +
+        '<div class="lbl">총 예상 처리비</div>' +
+        '<div class="big" id="costTotal">총 예상 물량을 입력하세요</div>' +
+        '<div class="sub">톤수를 입력하면 공표 단가로 자동 계산됩니다</div>' +
+        '</div>';
+      $('#costResult').innerHTML = h;
+      return;
+    }
+
+    var heroVal = dispRange(c.totalLo, c.totalHi, c.vat);
+    var sub = fmtNum(c.tons) + '톤 × ' + won(c.w.full) + '/톤 · ' + c.w.name;
+    if (c.vat) sub += ' · 부가세 포함(공급가액 ' + dispRange(c.totalLo, c.totalHi, false) + ')';
+    else sub += ' · 부가세 별도';
+
+    h += '<div class="hero-result">' +
+      '<div class="lbl">총 예상 처리비 (상차·운반 포함' + (c.vat ? ' · 부가세 포함' : ' · 부가세 별도') + ')</div>' +
+      '<div class="big" id="costTotal">' + heroVal + '</div>' +
+      '<div class="sub">' + sub + '</div>' +
+      '</div>';
+
+    var rows = [];
+    rows.push(['중간처리 위탁만 (공급가액) · ' + won(c.w.mid) + '/톤', won(c.baseMid)]);
+    rows.push(['상차·운반 포함 기본 (공급가액) · ' + won(c.w.full) + '/톤', won(c.baseFull)]);
+    if (c.stairs) {
+      rows.push(['계단 반출·엘리베이터 없음 (+' + fmtNum(STAIRS_LOW / 10000) + '~' + fmtNum(STAIRS_HIGH / 10000) + '만 원/톤 × ' + fmtNum(c.tons) + '톤)', '+' + dispRange(c.stairsLo, c.stairsHi, false)]);
+    }
+    if (c.loader) {
+      rows.push(['상차 인력 추가 (15만 원/대 × 2.5톤 덤프 ' + c.loaderTrucks + '대)', '+' + won(c.loaderAdd)]);
+    }
+    rows.push(['합계 (공급가액)', dispRange(c.totalLo, c.totalHi, false)]);
+    rows.push(['부가세 10%', dispRange(c.totalLo * VAT_RATE, c.totalHi * VAT_RATE, false)]);
+    rows.push(['부가세 포함 총액', dispRange(c.totalLo, c.totalHi, true)]);
+
+    h += '<div class="result-box"><div class="res-rows">' + rows.map(function (r) {
+      return '<div class="res-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+    }).join('') + '</div>' +
+      '<p class="hint">' + c.w.name + ' · ' + c.w.note + '. 공표 단가는 편도 30km 이하·부가세 별도 참고값이며, 상차·운반 포함 단가는 중간처리까지 포함한 총 처리비 기준입니다.</p></div>';
+
+    $('#costResult').innerHTML = h;
+  }
+
+  // ---------- ① 분리배출 절약 ----------
+  function renderSavings(c) {
+    var h = '';
+    if (c.tons <= 0) {
+      $('#savingsResult').innerHTML = '<div class="savings-box zero"><div class="lbl">분리배출 예상 절약액</div><div class="big" id="savingsAmount">0원</div><div class="sub-line">총 예상 물량을 입력하면 절약액이 계산됩니다.</div></div>';
+      return;
+    }
+    if (c.wKey === 'concrete' || c.diffPerTon <= 0) {
+      h += '<div class="savings-box zero">' +
+        '<div class="lbl">분리배출 예상 절약액</div>' +
+        '<div class="big" id="savingsAmount">' + won(0) + '</div>' +
+        '<div class="sub-line">이미 순수 폐콘크리트(최저 단가)라 선별해도 절약액이 없습니다. 혼합 성상을 선택하면 절약액을 계산합니다.</div>' +
+        '</div>';
+      $('#savingsResult').innerHTML = h;
+      return;
+    }
+
+    h += '<div class="savings-box">' +
+      '<div class="lbl">예상 절약액 (중간처리비 차액' + (c.vat ? ' · 부가세 포함 표시' : '') + ')</div>' +
+      '<div class="big" id="savingsAmount">' + dispRange(c.saved, c.saved, c.vat) + '</div>' +
+      '<div class="sub-line" id="savingsSub">' + (c.vat ? '공급가액 ' : '부가세 포함 ') + (c.vat ? won(c.saved) : won(c.saved * (1 + VAT_RATE))) +
+      ' · ' + c.w.name + ' ' + fmtNum(c.tons) + '톤 중 ' + fmtNum(c.sep) + '%(' + fmtNum(c.sepTons) + '톤)를 순수 폐콘크리트로 선별 · ' + won(c.w.mid) + ' → ' + won(CONCRETE_MID) + '/톤</div>' +
+      '<div class="res-rows">' +
+      '<div class="res-row"><span>섞어 버릴 때 (중간처리 ' + won(c.w.mid) + '/톤)</span><strong>' + won(c.baseMid) + '</strong></div>' +
+      '<div class="res-row"><span>선별 후 (중간처리 ' + fmtNum(c.sepTons) + '톤 × ' + won(CONCRETE_MID) + ' + ' + fmtNum(c.tons - c.sepTons) + '톤 × ' + won(c.w.mid) + ')</span><strong>' + won(c.sepMidCost) + '</strong></div>' +
+      '<div class="res-row"><span>절약액 (공급가액 / 부가세 포함)</span><strong>' + won(c.saved) + ' / ' + won(c.saved * (1 + VAT_RATE)) + '</strong></div>' +
+      '</div>' +
+      '<p class="hint">' + (c.sep < 100 ? '선별 비율을 100%로 올리면 최대 절약액을 확인할 수 있습니다. ' : '') + '다른 폐기물이 5%를 초과해 섞이면 혼합폐기물로 별도 단가가 적용됩니다.</p>' +
+      '</div>';
+    $('#savingsResult').innerHTML = h;
+  }
+
+  // ---------- ① 차량별 비교 ----------
+  function renderVehicles(c) {
+    if (c.tons <= 0) {
+      $('#vehicleTable').innerHTML = '<p class="hint">총 예상 물량을 입력하면 차량별 필요 대수와 예상 금액이 자동 계산됩니다.</p>';
+      return;
+    }
+    var rows = c.vehicles.map(function (v) {
+      var total = dispRange(v.lo, v.hi, c.vat);
+      var extra = c.vat ? '<br><span class="cell-note">공급가액 ' + dispRange(v.lo, v.hi, false) + '</span>' : '';
+      return '<tr><td><strong>' + v.name + '</strong><br><span class="cell-note">' + v.unit + '</span></td>' +
+        '<td>' + v.trucks + '대</td>' +
+        '<td><strong>' + total + '</strong>' + extra + '</td></tr>';
+    }).join('');
+    $('#vehicleTable').innerHTML = '<table class="plain vt"><thead><tr><th>차량 · 1대 참고 단가</th><th>필요 대수</th><th>예상 총액' + (c.vat ? ' (부가세 포함)' : ' (부가세 별도)') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  // ---------- ② 신고 판정 ----------
+  function judge(c) {
+    if (c.type === 'construction') {
+      if (c.tons < 5) {
+        return {
+          cls: 'j-green', bcls: 'b-green', badge: '공사장 생활폐기물',
+          title: '총 5톤 미만 — 배출자 신고 대상 아님',
+          lines: [
+            '총 5톤 미만 공사·철거 현장은 건설폐기물 배출자 신고 대신 <strong>공사장 생활폐기물</strong>로 처리합니다.',
+            '관할 지자체의 <strong>전용 마대(종량제 봉투)</strong>를 사용하거나 허가·신고 업체에 위탁해 처리하세요.',
+            '지자체별로 공사장 생활폐기물 배출신고 절차가 다르므로 관할 시·군·구 환경부서에 먼저 확인하세요.'
+          ]
+        };
+      }
+      if (c.tons < 10) {
+        return {
+          cls: 'j-amber', bcls: 'b-amber', badge: '배출자 신고 대상 (간이인계서 가능)',
+          title: '총 5톤 이상 ~ 10톤 미만 — 배출자 신고 필수',
+          lines: [
+            '<strong>착공일까지</strong> 관할 시·군·구에 건설폐기물 처리계획을 신고해야 합니다.',
+            '10톤 미만은 반출 때마다 올바로 전자인계 대신 <strong>간이인계서(3년 보관)</strong>로 갈음할 수 있습니다.',
+            '공사가 끝나면 <strong>준공 후 15일 이내</strong> 실적보고서를 제출하세요.'
+          ]
+        };
+      }
+      return {
+        cls: 'j-red', bcls: 'b-red', badge: '배출자 신고 + 올바로 전자인계 필수',
+        title: '총 10톤 이상 — 배출자 신고와 올바로 전자인계 모두 필수',
+        lines: [
+          '<strong>착공일까지</strong> 관할 시·군·구에 건설폐기물 처리계획을 신고해야 합니다.',
+          '<strong>반출할 때마다</strong> 올바로시스템(allbaro.or.kr)에 전자인계서를 입력해야 합니다.',
+          '공사가 끝나면 <strong>준공 후 15일 이내</strong> 실적보고서를 제출하세요.'
+        ]
+      };
+    }
+    // 사업장 일반
+    if (c.daily >= 300) {
+      return {
+        cls: 'j-red', bcls: 'b-red', badge: '사업장폐기물 배출자 신고 + 올바로 필수',
+        title: '1일 평균 300kg 이상 — 사업장폐기물 배출자 신고 대상',
+        lines: [
+          '<strong>사업장폐기물 배출자 신고</strong>를 관할 시·군·구에 해야 합니다(사업장 소재지 기준).',
+          '허가·신고 업체에 위탁하고 <strong>올바로시스템(allbaro.or.kr)</strong>에 반출 내역을 입력해야 합니다.',
+          '발생량이 50% 이상 늘어나는 등 변경 사유가 생기면 <strong>변경신고</strong>를 해야 합니다.'
+        ]
+      };
+    }
+    if (c.facility && c.daily >= 100) {
+      return {
+        cls: 'j-red', bcls: 'b-red', badge: '사업장폐기물 배출자 신고 + 올바로 필수',
+        title: '배출시설 운영 사업장 · 1일 평균 100kg 이상 — 배출자 신고 대상',
+        lines: [
+          '배출시설을 운영하는 사업장은 <strong>1일 평균 100kg 이상</strong>부터 사업장폐기물 배출자 신고 대상입니다.',
+          '<strong>사업장폐기물 배출자 신고</strong>를 관할 시·군·구에 하고, 올바로시스템(allbaro.or.kr)에 반출 내역을 입력하세요.',
+          '발생량이 50% 이상 늘어나는 등 변경 사유가 생기면 <strong>변경신고</strong>를 해야 합니다.'
+        ]
+      };
+    }
+    if (c.facility) {
+      return {
+        cls: 'j-green', bcls: 'b-green', badge: '배출자 신고 대상 아님',
+        title: '배출시설 운영 사업장 · 1일 평균 100kg 미만',
+        lines: [
+          '배출시설을 운영하더라도 1일 평균 100kg 미만이면 사업장폐기물 배출자 신고 대상이 아닙니다.',
+          '1일 평균 배출량이 100kg을 넘으면 신고 대상이 되니 배출량을 다시 확인하세요.',
+          '지자체 조례에 따라 소규모 사업장도 신고를 요구할 수 있으니 관할 시·군·구에 확인하세요.'
+        ]
+      };
+    }
+    return {
+      cls: 'j-green', bcls: 'b-green', badge: '배출자 신고 대상 아님',
+      title: '1일 평균 300kg 미만 (배출시설 미운영)',
+      lines: [
+        '1일 평균 배출량 300kg 미만이고 배출시설을 운영하지 않으면 사업장폐기물 배출자 신고 대상이 아닙니다.',
+        '배출시설을 운영하는 사업장은 1일 평균 100kg 이상부터 신고 대상이니 위 체크박스를 확인하세요.',
+        '지자체 조례에 따라 소규모 사업장도 신고를 요구할 수 있으니 관할 시·군·구에 확인하세요.'
+      ]
+    };
+  }
+
+  function renderJudge(c) {
+    var j = judge(c);
+    var meta;
+    if (c.type === 'construction') {
+      meta = '입력 기준: 공사·철거 · 총 ' + fmtNum(c.tons) + '톤 (5톤 미만 공사장 생활폐기물 / 5~10톤 간이인계서 / 10톤 이상 올바로)';
+    } else {
+      meta = '입력 기준: 사업장 일반 · 1일 평균 ' + fmtNum(c.daily) + 'kg · 배출시설 ' + (c.facility ? '운영' : '미운영') + ' (300kg 이상 또는 배출시설 운영 시 100kg 이상)';
+    }
+    var h = '<div class="judge-box ' + j.cls + '" id="judgeBox">' +
+      '<span class="status-badge ' + j.bcls + '" id="judgeBadge">' + j.badge + '</span>' +
+      '<div class="judge-title" id="judgeTitle">' + j.title + '</div>' +
+      '<ul class="judge-list">' + j.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+      '<div class="judge-meta">' + meta + '</div>' +
+      '</div>';
+    $('#judgeResult').innerHTML = h;
+
+    // 복사용 텍스트
+    var lines = [];
+    lines.push('[사업장·철거 폐기물 처리비 & 올바로 신고 요약]');
+    if (c.type === 'construction') {
+      lines.push('■ 배출 유형: 공사·철거 (건설폐기물) · 총 ' + fmtNum(c.tons) + '톤');
+    } else {
+      lines.push('■ 배출 유형: 사업장 일반 · 1일 평균 ' + fmtNum(c.daily) + 'kg · 배출시설 ' + (c.facility ? '운영' : '미운영') + ' · 총 ' + fmtNum(c.tons) + '톤');
+    }
+    lines.push('■ 성상: ' + c.w.name + ' (중간처리 ' + won(c.w.mid) + '/톤 · 상차·운반 포함 ' + won(c.w.full) + '/톤)');
+    lines.push('- 중간처리 위탁만 (공급가액): ' + won(c.baseMid));
+    lines.push('- 상차·운반 포함 기본 (공급가액): ' + won(c.baseFull));
+    if (c.stairs) lines.push('- 계단 반출·엘리베이터 없음: +' + dispRange(c.stairsLo, c.stairsHi, false));
+    if (c.loader) lines.push('- 상차 인력 추가 (2.5톤 덤프 ' + c.loaderTrucks + '대): +' + won(c.loaderAdd));
+    lines.push('- 합계 (공급가액): ' + dispRange(c.totalLo, c.totalHi, false));
+    lines.push('- 부가세 10%: ' + dispRange(c.totalLo * VAT_RATE, c.totalHi * VAT_RATE, false) + ' → 부가세 포함 ' + dispRange(c.totalLo, c.totalHi, true));
+    if (c.tons > 0) {
+      if (c.diffPerTon > 0) {
+        lines.push('- 분리배출 절약(콘크리트·벽돌 ' + fmtNum(c.sep) + '% 선별): 중간처리비 차액 ' + won(c.saved) + ' (부가세 포함 ' + won(c.saved * (1 + VAT_RATE)) + ')');
+      } else {
+        lines.push('- 분리배출 절약: 이미 순수 폐콘크리트라 절약액 없음');
+      }
+      lines.push('- 차량별 민간 시세 참고: ' + c.vehicles.map(function (v) {
+        return v.name + ' ' + v.trucks + '대 ' + dispRange(v.lo, v.hi, false);
+      }).join(' / '));
+    }
+    lines.push('■ 신고 판정: [' + j.badge + '] ' + j.title.replace(/<[^>]+>/g, ''));
+    lines.push('■ 과태료·벌칙: 미신고·거짓신고/필증 전 반출 1,000만 원 이하 · 변경신고 누락 300만 원 이하 · 올바로 지연·누락/실적보고 미제출 100만 원 이하 · 허가 범위 밖 위탁 2년 이하 징역/2,000만 원 이하 벌금 · 무단투기 7년 이하 징역/7,000만 원 이하 벌금');
+    lines.push('※ 공표 단가는 한국건설자원협회·대한건설협회 공개 2026년 1월 적용 단가표(편도 30km 이하, 부가세 별도) 참고값이며, 2027년 단가표 개정 여부를 확인하세요. 실제 금액·신고 기준은 관할 시·군·구 환경부서 및 올바로시스템(allbaro.or.kr) 기준입니다.');
+    lines.push('- 출처: https://irover1818-cmyk.github.io/waste-calc/');
+    lastSummary = lines.join('\n');
+  }
+
+  function renderAll() {
+    var c = compute();
+    renderCost(c);
+    renderSavings(c);
+    renderVehicles(c);
+    renderJudge(c);
+  }
+
+  function syncRange(sel, v) {
+    var r = $(sel);
+    r.value = Math.min(Number(r.max), Math.max(Number(r.min), v));
+  }
+
+  function showToast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    showToast(ok ? '결과가 복사되었습니다. 카카오톡에 붙여넣으세요!' : '복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+  }
+  function copyText(text) {
+    if (!text) { showToast('먼저 물량을 입력하세요.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('결과가 복사되었습니다. 카카오톡에 붙여넣으세요!');
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function handleChange(e) {
+    var t = e.target || {};
+    if (t.id === 'tonsRange') $('#tons').value = t.value;
+    else if (t.id === 'dailyRange') $('#dailyKg').value = t.value;
+    else if (t.id === 'sepRange') $('#sepRate').value = t.value;
+    else if (t.id === 'tons') syncRange('#tonsRange', num(t.value));
+    else if (t.id === 'dailyKg') syncRange('#dailyRange', num(t.value));
+    else if (t.id === 'sepRate') syncRange('#sepRange', Math.min(100, Math.max(0, num(t.value))));
+    renderAll();
+  }
+
+  document.addEventListener('input', handleChange);
+  document.addEventListener('change', handleChange);
+  $('#copyBtn').addEventListener('click', function () { copyText(lastSummary); });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
