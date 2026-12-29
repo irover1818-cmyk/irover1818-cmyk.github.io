@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뷰티노트 — 무료 1인 뷰티샵 예약·리터치·고객관리 노트</title>
+  <meta name="description" content="1인 뷰티샵 원장님을 위한 100% 무료 예약·리터치·고객관리 노트. 눈썹·속눈썹 리터치 D-day 자동 계산, 중복 예약 차단, 예약금·환불 규정 동의 관리, 고객 CRM, 카카오 알림톡 문구 미리보기·복사까지 설치·회원가입 없이 브라우저에서 바로 쓰세요. 입력한 내용은 내 브라우저(localStorage)에만 저장됩니다." />
+  <meta name="keywords" content="1인 뷰티샵 무료 예약 노트, 눈썹 리터치 관리, 속눈썹 리터치 관리, 예약금 관리, 뷰티샵 고객관리, 무료 예약장부, 뷰티샵 CRM, 알림톡 문구" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://irover1818-cmyk.github.io/beauty-note/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://irover1818-cmyk.github.io/beauty-note/" />
+  <meta property="og:title" content="뷰티노트 — 무료 1인 뷰티샵 예약·리터치·고객관리 노트" />
+  <meta property="og:description" content="눈썹·속눈썹 리터치 D-day 자동 계산, 예약금·동의 관리, 알림톡 문구 미리보기까지 100% 무료. 데이터는 이 브라우저에만 저장됩니다." />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23b86254'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f7f5f2;
+      --bg-card: #ffffff;
+      --accent: #b86254;
+      --accent-hover: #9f4f42;
+      --accent-soft: #f9eeec;
+      --ink: #1f2428;
+      --muted: #66707a;
+      --border: #e6e1db;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg-base);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .accent-btn {
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .accent-btn:hover { background: var(--accent-hover); }
+    .accent-btn:active { transform: scale(0.98); }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .mobile-nav-item.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-backdrop {
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(2px);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #d4cec6; border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- 뷰티노트 — 무료 브라우저 예약·리터치·고객관리 노트 -->
+  <div id="appShell" class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-68 bg-white border-r border-[#e6e1db] shrink-0 sticky top-0 h-screen">
+    <div class="px-5 py-5 border-b border-[#efeae4]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#b86254] text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-bold text-base tracking-tight text-[#1f2428] leading-tight">뷰티노트</div>
+          <div class="text-[11px] text-[#7a736b]">무료 예약·리터치 노트</div>
+        </div>
+      </div>
+
+      <!-- 매장 선택 -->
+      <div class="mt-4">
+        <label for="shopSwitcher" class="block text-[11px] font-medium text-[#7a736b] mb-1">매장 선택</label>
+        <select id="shopSwitcher" class="w-full text-xs font-medium bg-[#f7f5f2] border border-[#e6e1db] rounded-lg px-2.5 py-2 text-[#1f2428] focus:outline-none focus:ring-2 focus:ring-[#b86254]/30"></select>
+        <button type="button" id="btnAddShop" class="mt-2 w-full text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-[#e6e1db] text-[#4a525a] hover:bg-[#f7f5f2] transition">+ 새 매장 추가</button>
+        <div id="planBadgeSidebar" class="mt-2 flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-[#eef7f1] text-[#1f6b45] border border-[#d5ecd9]"></div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="주 메뉴">
+      <button type="button" data-tab="dashboard" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>대시보드</span>
+      </button>
+      <button type="button" data-tab="appointments" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <span class="flex items-center gap-2.5"><i data-lucide="calendar-check-2" class="w-4 h-4"></i>예약·예약금 관리</span>
+        <span id="badgePending" class="text-[11px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold hidden">0</span>
+      </button>
+      <button type="button" data-tab="retouches" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <span class="flex items-center gap-2.5"><i data-lucide="repeat" class="w-4 h-4"></i>리터치 관리</span>
+        <span id="badgeRetouch" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#f9eeec] text-[#b86254] font-semibold hidden">0</span>
+      </button>
+      <button type="button" data-tab="customers" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>고객·동의 관리</span>
+      </button>
+      <button type="button" data-tab="notifications" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>알림톡 문구</span>
+      </button>
+      <button type="button" data-tab="settings" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-[#4a525a] hover:bg-[#f7f5f2] transition">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>시술 메뉴·매장 설정</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-[#efeae4] text-[11px] text-[#7a736b] space-y-2">
+      <div class="leading-relaxed"><strong class="text-[#1f6b45]">100% 무료</strong> · 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</div>
+      <div class="flex items-center justify-center gap-2">
+        <a href="/tools/" class="text-[#b86254] hover:underline font-medium">전체 무료 도구</a>
+        <span class="text-[#c9c2b9]">·</span>
+        <a href="/privacy.html" class="text-[#b86254] hover:underline font-medium">개인정보처리방침</a>
+      </div>
+      <button type="button" id="btnResetDemo" class="w-full py-1.5 rounded-lg border border-[#e6e1db] text-[#4a525a] hover:bg-[#f7f5f2] font-medium transition">
+        샘플 데이터 초기화
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-[#e6e1db] sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="md:hidden w-8 h-8 rounded-lg bg-[#b86254] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base md:text-lg font-bold text-[#1f2428] truncate">대시보드</h1>
+            <p id="headerShopMeta" class="text-[11px] text-[#66707a] truncate hidden sm:block"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="/tools/" class="hidden sm:inline-flex items-center gap-1 text-xs font-medium px-3 py-2 rounded-xl border border-[#e6e1db] text-[#4a525a] hover:bg-[#f7f5f2] transition whitespace-nowrap">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>무료 도구 모음</span>
+          </a>
+          <select id="shopSwitcherMobile" class="md:hidden text-xs font-medium bg-[#f7f5f2] border border-[#e6e1db] rounded-lg px-2 py-1.5 text-[#1f2428] max-w-[140px]"></select>
+          <button type="button" id="btnQuickNewBooking" class="accent-btn inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold px-3 md:px-4 py-2 rounded-xl shadow-sm whitespace-nowrap">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>새 예약</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-5 md:py-6 space-y-5"></main>
+
+    <!-- 무료 사용 안내 · 가이드 -->
+    <section class="max-w-6xl w-full mx-auto px-4 md:px-6 pb-10">
+      <div class="bg-white rounded-2xl border border-[#e6e1db] p-5 md:p-6 space-y-5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#eef7f1] text-[#1f6b45] flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div>
+            <h2 class="font-bold text-base md:text-lg text-[#1f2428]">100% 무료 · 이 브라우저(localStorage)에만 저장되어 개인정보가 서버로 전송되지 않아요</h2>
+            <p class="text-xs md:text-sm text-[#5b626a] leading-relaxed mt-1 [word-break:keep-all]">
+              뷰티노트는 회원가입·결제·앱 설치 없이 바로 쓰는 <strong>1인 뷰티샵 무료 예약 노트</strong>입니다. 예약·고객·시술 기록은 지금 보고 있는 브라우저에만 저장되고 외부로 전송되지 않습니다. 브라우저 데이터를 지우거나 다른 기기로 열면 보이지 않으니, 설정 탭의 <strong>백업 파일 저장</strong>으로 가끔 내보내 두세요.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-[#efeae4] bg-[#fcfbfa] p-4">
+            <h3 class="font-bold text-sm text-[#1f2428]">중복 예약 차단 · 예약금 관리</h3>
+            <p class="text-xs text-[#5b626a] leading-relaxed mt-1">같은 매장에서 시간이 겹치는 예약을 자동으로 막고, 예약금 입금 확인·환불 규정 동의와 동의 일시를 함께 기록합니다.</p>
+          </div>
+          <div class="rounded-xl border border-[#efeae4] bg-[#fcfbfa] p-4">
+            <h3 class="font-bold text-sm text-[#1f2428]">눈썹·속눈썹 리터치 D-day 자동 계산</h3>
+            <p class="text-xs text-[#5b626a] leading-relaxed mt-1">시술을 완료 처리하면 메뉴별 기본 리터치 주기로 다음 리터치 예정일이 자동 생성되고, 도래·경과 고객을 한눈에 모아 보여줍니다.</p>
+          </div>
+          <div class="rounded-xl border border-[#efeae4] bg-[#fcfbfa] p-4">
+            <h3 class="font-bold text-sm text-[#1f2428]">고객 CRM · 동의 내역 관리</h3>
+            <p class="text-xs text-[#5b626a] leading-relaxed mt-1">피부 타입·선호 스타일 메모와 개인정보 수집, 알림·마케팅 수신, 시술 전후 사진 촬영 동의 여부와 일시를 고객 카드에 정리합니다.</p>
+          </div>
+          <div class="rounded-xl border border-[#efeae4] bg-[#fcfbfa] p-4">
+            <h3 class="font-bold text-sm text-[#1f2428]">카카오 알림톡 문구 미리보기 · 복사</h3>
+            <p class="text-xs text-[#5b626a] leading-relaxed mt-1">예약 확정, 방문 전날 리마인드, 리터치 안내 문구를 자동으로 만들어 줍니다. 실제 발송은 하지 않으니 문구를 복사해 카카오톡·문자로 보내세요.</p>
+          </div>
+        </div>
+        <details class="rounded-xl border border-[#efeae4] bg-[#fcfbfa] p-4">
+          <summary class="cursor-pointer font-bold text-sm text-[#1f2428]">자주 묻는 질문</summary>
+          <div class="mt-3 space-y-3 text-xs md:text-sm text-[#5b626a] leading-relaxed">
+            <p><strong class="text-[#1f2428]">Q. 정말 무료인가요?</strong><br>네. 회원가입·결제·체험 기간 제한 없이 모든 기능을 무료로 씁니다. 입력한 내용은 서버로 전송되지 않고 내 브라우저(localStorage)에만 저장됩니다.</p>
+            <p><strong class="text-[#1f2428]">Q. 알림톡이 고객에게 실제로 발송되나요?</strong><br>아니요. 뷰티노트는 안내 문구를 만들어 보여 주고 복사해 주는 도구입니다. 카카오 비즈메시지 등 외부 API와 연동되어 있지 않아 문구가 자동으로 발송되지는 않습니다.</p>
+            <p><strong class="text-[#1f2428]">Q. 눈썹문신 외에 미용실·속눈썹·네일샵에서도 쓸 수 있나요?</strong><br>네. 시술 메뉴별로 소요 시간, 예약금, 기본 리터치 주기를 자유롭게 설정할 수 있어 눈썹문신(예: 30일), 속눈썹 펌(예: 35일), 커트·염색(예: 35~45일) 등 다양한 1인 뷰티샵에 맞출 수 있습니다.</p>
+            <p><strong class="text-[#1f2428]">Q. 다른 기기(스마트폰·PC)와 내용이 같이 보이나요?</strong><br>아니요. 데이터는 지금 쓰는 브라우저에만 저장됩니다. 설정 탭의 <strong>백업 파일 저장</strong>으로 JSON 파일을 내보내 다른 기기에서 <strong>백업 파일 불러오기</strong>로 옮길 수 있습니다.</p>
+          </div>
+        </details>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <a href="/tools/" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#f9eeec] text-[#b86254] hover:bg-[#f2deda] transition">전체 무료 도구 보기 →</a>
+          <a href="/privacy.html" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-[#e6e1db] text-[#4a525a] hover:bg-[#f7f5f2] transition">개인정보처리방침</a>
+        </div>
+      </div>
+      <footer class="text-center text-[11px] text-[#7a736b] mt-4">
+        © 2026 뷰티노트 · 무료 뷰티샵 예약·리터치·고객관리 노트 · <a href="/tools/" class="text-[#b86254] hover:underline">전체 무료 도구</a> · <a href="/privacy.html" class="text-[#b86254] hover:underline">개인정보처리방침</a>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#e6e1db] z-30 flex items-center justify-around px-1 py-1.5" aria-label="모바일 하단 메뉴">
+    <button type="button" data-tab="dashboard" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>홈</span>
+    </button>
+    <button type="button" data-tab="appointments" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="calendar-check-2" class="w-5 h-5"></i><span>예약</span>
+    </button>
+    <button type="button" data-tab="retouches" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="repeat" class="w-5 h-5"></i><span>리터치</span>
+    </button>
+    <button type="button" data-tab="customers" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="users" class="w-5 h-5"></i><span>고객</span>
+    </button>
+    <button type="button" data-tab="notifications" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="message-circle" class="w-5 h-5"></i><span>알림톡</span>
+    </button>
+    <button type="button" data-tab="settings" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] text-[#66707a]">
+      <i data-lucide="settings" class="w-5 h-5"></i><span>설정</span>
+    </button>
+  </nav>
+
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalRoot" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div id="modalCard" class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-[#e6e1db] max-h-[90vh] flex flex-col overflow-hidden"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastRoot" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto z-[60] flex flex-col gap-2 pointer-events-none items-end"></div>
+
+  <script>
+    // =========================================================================
+    // 유틸리티 및 날짜 헬퍼
+    // =========================================================================
+    const STORAGE_KEY = 'beautynote_free_v1';
+
+    function formatDateISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysISO(baseDateStr, days) {
+      const [y, m, d] = baseDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Number(days || 0));
+      return formatDateISO(dt);
+    }
+
+    function todayISO() {
+      return formatDateISO(new Date());
+    }
+
+    function diffDaysFromToday(dateStr) {
+      if (!dateStr) return 9999;
+      const t = new Date(todayISO() + 'T00:00:00');
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.round((target - t) / 86400000);
+    }
+
+    function formatKRW(num) {
+      return Number(num || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = (hhmm || '00:00').split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(total) {
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function nowDateTimeLabel() {
+      const n = new Date();
+      return `${formatDateISO(n)} ${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    // =========================================================================
+    // 초기 샘플 데이터 (멀티테넌트 2개 매장)
+    // =========================================================================
+    function createInitialState() {
+      const today = todayISO();
+      const tomorrow = addDaysISO(today, 1);
+      const yesterday = addDaysISO(today, -1);
+      const plus3 = addDaysISO(today, 3);
+      const minus2 = addDaysISO(today, -2);
+      const minus15 = addDaysISO(today, -15);
+      const minus30 = addDaysISO(today, -30);
+
+      return {
+        currentShopId: 'shop_brow_1',
+        activeTab: 'dashboard',
+        appointmentFilterStatus: 'all',
+        appointmentFilterDate: '',
+        retouchFilter: 'upcoming',
+        customerSearch: '',
+        shops: [
+          {
+            id: 'shop_brow_1',
+            name: '라온뷰티 스튜디오',
+            businessType: '눈썹문신·반영구',
+            phone: '031-000-1001',
+            address: '서울 송파구 (샘플)',
+            depositPolicyText: '예약금 입금 확인 시 예약이 확정됩니다. 방문 24시간 전까지 무료 변경/환불 가능하며, 당일 취소·노쇼 시 예약금은 반환되지 않습니다. (참고용 초안)'
+          },
+          {
+            id: 'shop_hair_2',
+            name: '살롱 드 무드',
+            businessType: '미용실·헤어',
+            phone: '02-000-2002',
+            address: '서울 마포구 (샘플)',
+            depositPolicyText: '시술 예약 시 예약금 20,000원 입금 후 확정됩니다. 변경은 1일 전까지 연락 부탁드립니다. (참고용 초안)'
+          }
+        ],
+        services: [
+          { id: 'svc_1', shopId: 'shop_brow_1', name: '자연눈썹 (신규)', durationMinutes: 90, price: 180000, depositAmount: 30000, defaultRetouchDays: 30 },
+          { id: 'svc_2', shopId: 'shop_brow_1', name: '콤보눈썹 (신규)', durationMinutes: 100, price: 210000, depositAmount: 30000, defaultRetouchDays: 30 },
+          { id: 'svc_3', shopId: 'shop_brow_1', name: '눈썹 리터치', durationMinutes: 60, price: 50000, depositAmount: 20000, defaultRetouchDays: null },
+          { id: 'svc_4', shopId: 'shop_brow_1', name: '속눈썹 펌', durationMinutes: 50, price: 45000, depositAmount: 10000, defaultRetouchDays: 35 },
+          { id: 'svc_5', shopId: 'shop_hair_2', name: '여성 커트', durationMinutes: 45, price: 35000, depositAmount: 0, defaultRetouchDays: 45 },
+          { id: 'svc_6', shopId: 'shop_hair_2', name: '디자인 펌', durationMinutes: 150, price: 150000, depositAmount: 20000, defaultRetouchDays: 90 },
+          { id: 'svc_7', shopId: 'shop_hair_2', name: '뿌리 염색', durationMinutes: 90, price: 75000, depositAmount: 10000, defaultRetouchDays: 35 }
+        ],
+        customers: [
+          {
+            id: 'cust_1', shopId: 'shop_brow_1', name: '김지민', phone: '010-0000-1101', visitSource: '네이버 플레이스',
+            memo: '피부 얇은 편, 차가운 브라운 톤 선호',
+            privacyAgreed: true, privacyAgreedAt: `${minus30} 10:20`,
+            marketingAgreed: true, marketingAgreedAt: `${minus30} 10:20`,
+            photoAgreed: true, photoAgreedAt: `${minus30} 10:20`
+          },
+          {
+            id: 'cust_2', shopId: 'shop_brow_1', name: '박서연', phone: '010-0000-1102', visitSource: '인스타그램',
+            memo: '비대칭 교정 중, 왼편 앞머리 연하게',
+            privacyAgreed: true, privacyAgreedAt: `${minus15} 14:05`,
+            marketingAgreed: true, marketingAgreedAt: `${minus15} 14:05`,
+            photoAgreed: false, photoAgreedAt: null
+          },
+          {
+            id: 'cust_3', shopId: 'shop_brow_1', name: '이수진', phone: '010-0000-1103', visitSource: '지인 소개',
+            memo: '자연스러운 아치형 희망',
+            privacyAgreed: true, privacyAgreedAt: `${yesterday} 11:10`,
+            marketingAgreed: false, marketingAgreedAt: null,
+            photoAgreed: true, photoAgreedAt: `${yesterday} 11:10`
+          },
+          {
+            id: 'cust_4', shopId: 'shop_brow_1', name: '최유나', phone: '010-0000-1104', visitSource: '네이버 블로그',
+            memo: '리터치 알림 원함',
+            privacyAgreed: true, privacyAgreedAt: `${minus30} 16:00`,
+            marketingAgreed: true, marketingAgreedAt: `${minus30} 16:00`,
+            photoAgreed: true, photoAgreedAt: `${minus30} 16:00`
+          },
+          {
+            id: 'cust_5', shopId: 'shop_hair_2', name: '정민수', phone: '010-0000-2201', visitSource: '네이버 예약',
+            memo: '레이어드 컷 선호',
+            privacyAgreed: true, privacyAgreedAt: `${minus15} 13:00`,
+            marketingAgreed: true, marketingAgreedAt: `${minus15} 13:00`,
+            photoAgreed: false, photoAgreedAt: null
+          }
+        ],
+        appointments: [
+          {
+            id: 'apt_1', shopId: 'shop_brow_1', customerId: 'cust_1', serviceId: 'svc_3', staffName: '김원장',
+            date: today, startTime: '11:00', endTime: '12:00', status: 'confirmed',
+            depositAmount: 20000, depositStatus: 'paid', depositPolicyAgreed: true, depositPolicyAgreedAt: `${yesterday} 15:20`,
+            memo: '1차 시술 후 탈각 양호, 톤업 체크'
+          },
+          {
+            id: 'apt_2', shopId: 'shop_brow_1', customerId: 'cust_3', serviceId: 'svc_1', staffName: '김원장',
+            date: today, startTime: '14:00', endTime: '15:30', status: 'deposit_pending',
+            depositAmount: 30000, depositStatus: 'unpaid', depositPolicyAgreed: true, depositPolicyAgreedAt: `${yesterday} 18:10`,
+            memo: '예약금 입금 대기 중'
+          },
+          {
+            id: 'apt_3', shopId: 'shop_brow_1', customerId: 'cust_2', serviceId: 'svc_4', staffName: '박실장',
+            date: tomorrow, startTime: '13:00', endTime: '13:50', status: 'confirmed',
+            depositAmount: 10000, depositStatus: 'paid', depositPolicyAgreed: true, depositPolicyAgreedAt: `${today} 09:05`,
+            memo: '방문 전날 리마인드 대상'
+          },
+          {
+            id: 'apt_4', shopId: 'shop_hair_2', customerId: 'cust_5', serviceId: 'svc_7', staffName: '디자이너 한',
+            date: today, startTime: '15:00', endTime: '16:30', status: 'confirmed',
+            depositAmount: 10000, depositStatus: 'paid', depositPolicyAgreed: true, depositPolicyAgreedAt: `${yesterday} 10:00`,
+            memo: '8레벨 애쉬 브라운'
+          }
+        ],
+        treatmentLogs: [
+          {
+            id: 'log_1', shopId: 'shop_brow_1', customerId: 'cust_1', serviceId: 'svc_1',
+            treatedAt: minus30, staffName: '김원장', pigmentMemo: '다크애쉬 7 : 미디엄브라운 3',
+            retouchDueDate: today, retouchCompletedAt: null
+          },
+          {
+            id: 'log_2', shopId: 'shop_brow_1', customerId: 'cust_2', serviceId: 'svc_2',
+            treatedAt: addDaysISO(today, -27), staffName: '김원장', pigmentMemo: '네추럴브라운 단독, 왼편 산 살짝 보완',
+            retouchDueDate: plus3, retouchCompletedAt: null
+          },
+          {
+            id: 'log_3', shopId: 'shop_brow_1', customerId: 'cust_4', serviceId: 'svc_1',
+            treatedAt: addDaysISO(today, -32), staffName: '김원장', pigmentMemo: '초코브라운 8 : 그레이 2',
+            retouchDueDate: minus2, retouchCompletedAt: null
+          },
+          {
+            id: 'log_4', shopId: 'shop_hair_2', customerId: 'cust_5', serviceId: 'svc_7',
+            treatedAt: addDaysISO(today, -33), staffName: '디자이너 한', pigmentMemo: '8레벨 애쉬브라운 + 단백질 케어',
+            retouchDueDate: addDaysISO(today, 2), retouchCompletedAt: null
+          }
+        ],
+        notificationLogs: [
+          {
+            id: 'ntf_1', shopId: 'shop_brow_1', customerId: 'cust_1', appointmentId: 'apt_1', treatmentLogId: null,
+            type: 'appointment_confirmed', recipientPhone: '010-0000-1101',
+            messageBody: '[라온뷰티 스튜디오] 김지민님, ' + today + ' 11:00 눈썹 리터치 예약이 확정되었습니다.',
+            provider: 'preview', status: 'sent', idempotencyKey: 'apt_1:appointment_confirmed', sentAt: `${yesterday} 15:21`
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.shops) || !parsed.shops.length) {
+          return createInitialState();
+        }
+        if (!parsed.activeTab) parsed.activeTab = 'dashboard';
+        return parsed;
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // localStorage unavailable in restricted preview
+      }
+    }
+
+    // 현재 매장 전용 셀렉터 (멀티테넌트 격리)
+    function currentShop() {
+      return state.shops.find(s => s.id === state.currentShopId) || state.shops[0];
+    }
+    function shopServices() {
+      return state.services.filter(s => s.shopId === state.currentShopId);
+    }
+    function shopCustomers() {
+      return state.customers.filter(c => c.shopId === state.currentShopId);
+    }
+    function shopAppointments() {
+      return state.appointments.filter(a => a.shopId === state.currentShopId);
+    }
+    function shopTreatmentLogs() {
+      return state.treatmentLogs.filter(t => t.shopId === state.currentShopId);
+    }
+    function shopNotificationLogs() {
+      return state.notificationLogs.filter(n => n.shopId === state.currentShopId);
+    }
+    function getCustomer(id) {
+      return state.customers.find(c => c.id === id && c.shopId === state.currentShopId);
+    }
+    function getService(id) {
+      return state.services.find(s => s.id === id && s.shopId === state.currentShopId);
+    }
+
+    // =========================================================================
+    // 상태 배지 정의
+    // =========================================================================
+    const APT_STATUS_META = {
+      requested: { label: '예약요청', cls: 'bg-slate-100 text-slate-700' },
+      deposit_pending: { label: '예약금대기', cls: 'bg-amber-100 text-amber-800' },
+      confirmed: { label: '예약확정', cls: 'bg-emerald-100 text-emerald-800' },
+      completed: { label: '방문완료', cls: 'bg-blue-100 text-blue-800' },
+      canceled: { label: '취소', cls: 'bg-zinc-200 text-zinc-600' },
+      noshow: { label: '노쇼', cls: 'bg-rose-100 text-rose-700' }
+    };
+
+    const DEPOSIT_STATUS_META = {
+      unpaid: { label: '미입금', cls: 'bg-amber-50 text-amber-700 border border-amber-200' },
+      paid: { label: '입금확인', cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
+      refund_pending: { label: '환불대기', cls: 'bg-purple-50 text-purple-700 border border-purple-200' },
+      refunded: { label: '환불완료', cls: 'bg-slate-50 text-slate-600 border border-slate-200' }
+    };
+
+    const NTF_TYPE_META = {
+      appointment_confirmed: '예약 확정',
+      visit_reminder: '방문 전날 리마인드',
+      retouch_due: '리터치 도래 알림'
+    };
+
+    // =========================================================================
+    // 토스트 & 모달
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-700 text-white'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white'
+        : 'bg-[#1f2428] text-white';
+      el.className = `toast-enter pointer-events-auto max-w-sm px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium shadow-lg flex items-center gap-2 ${colors}`;
+      el.textContent = message;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function openModal(title, bodyHtml, onMount) {
+      const root = document.getElementById('modalRoot');
+      const card = document.getElementById('modalCard');
+      card.innerHTML = `
+        <div class="px-5 py-4 border-b border-[#efeae4] flex items-center justify-between shrink-0">
+          <h3 class="font-bold text-base text-[#1f2428]">${escapeHtml(title)}</h3>
+          <button type="button" id="btnModalClose" class="p-1.5 rounded-lg text-[#66707a] hover:bg-[#f7f5f2]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="px-5 py-4 overflow-y-auto flex-1">${bodyHtml}</div>
+      `;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      document.getElementById('btnModalClose').addEventListener('click', closeModal);
+      if (window.lucide) lucide.createIcons();
+      if (typeof onMount === 'function') onMount();
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modalRoot');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+
+    document.getElementById('modalRoot').addEventListener('click', (e) => {
+      if (e.target.id === 'modalRoot') closeModal();
+    });
+
+    // 알림톡 문구 복사
+    function copyToClipboard(text) {
+      const done = () => showToast('복사되었습니다. 카카오톡·문자에 붙여넣어 보내세요.');
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        ta.remove();
+        if (ok) done();
+        else showToast('복사에 실패했습니다. 문구를 길게 눌러 직접 복사해 주세요.', 'warning');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // 백업 파일(JSON) 저장 — 데이터는 이 브라우저에만 있으므로 사용자가 직접 보관
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `beautynote-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('백업 파일이 저장되었습니다. 새 기기에서 [백업 파일 불러오기]로 복원하세요.');
+    }
+
+    // =========================================================================
+    // 알림톡 문구 미리보기 생성 (같은 안내가 중복 생성되지 않도록 idempotencyKey 사용)
+    // 외부 API로 실제 발송하지 않고 이 브라우저에만 저장합니다.
+    // =========================================================================
+    function createNotificationPreview({ customerId, appointmentId = null, treatmentLogId = null, type, messageBody, idempotencyKey }) {
+      const customer = getCustomer(customerId);
+      if (!customer) return { status: 'failed', reason: '고객 없음' };
+
+      const exists = state.notificationLogs.some(n => n.idempotencyKey === idempotencyKey);
+      if (exists) {
+        return { status: 'skipped', reason: '이미 만든 문구 (중복 방지)' };
+      }
+
+      const log = {
+        id: uid('ntf'),
+        shopId: state.currentShopId,
+        customerId,
+        appointmentId,
+        treatmentLogId,
+        type,
+        recipientPhone: customer.phone,
+        messageBody,
+        provider: 'preview',
+        status: 'sent',
+        idempotencyKey,
+        sentAt: nowDateTimeLabel()
+      };
+      state.notificationLogs.unshift(log);
+      saveState();
+      return { status: 'sent', log };
+    }
+
+    function runDailyNotificationCron() {
+      const shop = currentShop();
+      const tomorrow = addDaysISO(todayISO(), 1);
+      let sentCount = 0;
+      let skippedCount = 0;
+
+      // 1) 내일 방문 예정 확정 고객 리마인드
+      shopAppointments()
+        .filter(a => a.date === tomorrow && a.status === 'confirmed')
+        .forEach(a => {
+          const c = getCustomer(a.customerId);
+          const s = getService(a.serviceId);
+          if (!c || !s) return;
+          const res = createNotificationPreview({
+            customerId: c.id,
+            appointmentId: a.id,
+            type: 'visit_reminder',
+            idempotencyKey: `${a.id}:visit_reminder:${tomorrow}`,
+            messageBody: `[${shop.name}] ${c.name}님, 내일(${a.date}) ${a.startTime} '${s.name}' 방문 예정입니다. 변경 시 미리 연락 부탁드립니다.`
+          });
+          if (res.status === 'sent') sentCount++;
+          else if (res.status === 'skipped') skippedCount++;
+        });
+
+      // 2) 리터치 예정일 3일 이내/도래/경과 미완료 고객
+      shopTreatmentLogs()
+        .filter(t => !t.retouchCompletedAt && t.retouchDueDate && diffDaysFromToday(t.retouchDueDate) <= 3)
+        .forEach(t => {
+          const c = getCustomer(t.customerId);
+          const s = getService(t.serviceId);
+          if (!c || !c.marketingAgreed) return; // 수신 동의 고객만 문구 생성
+          const res = createNotificationPreview({
+            customerId: c.id,
+            treatmentLogId: t.id,
+            type: 'retouch_due',
+            idempotencyKey: `${t.id}:retouch_due:${t.retouchDueDate}`,
+            messageBody: `[${shop.name}] ${c.name}님, '${s ? s.name : '시술'}' 리터치 권장 시기(${t.retouchDueDate})가 다가왔습니다. 편하신 날짜로 예약 도와드릴게요!`
+          });
+          if (res.status === 'sent') sentCount++;
+          else if (res.status === 'skipped') skippedCount++;
+        });
+
+      render();
+      if (sentCount > 0) {
+        showToast(`알림톡 문구 ${sentCount}건 생성 완료${skippedCount ? ` · 이미 있던 ${skippedCount}건 건너뜀` : ''}`);
+      } else {
+        showToast(`새로 만들 문구 없음 (이미 생성된 ${skippedCount}건)`, 'warning');
+      }
+    }
+
+    // 중복 예약 체크
+    function hasOverlappingAppointment(date, startTime, endTime, excludeId = null) {
+      const sMin = timeToMinutes(startTime);
+      const eMin = timeToMinutes(endTime);
+      return shopAppointments().some(a => {
+        if (excludeId && a.id === excludeId) return false;
+        if (a.date !== date) return false;
+        if (a.status === 'canceled' || a.status === 'noshow') return false;
+        const as = timeToMinutes(a.startTime);
+        const ae = timeToMinutes(a.endTime);
+        return sMin < ae && eMin > as;
+      });
+    }
+
+    // =========================================================================
+    // 공통 렌더링 (헤더·사이드바·배지)
+    // =========================================================================
+    const TAB_TITLES = {
+      dashboard: '대시보드',
+      appointments: '예약·예약금 관리',
+      retouches: '리터치 관리',
+      customers: '고객·동의 관리',
+      notifications: '알림톡 문구 미리보기',
+      settings: '시술 메뉴·매장 설정'
+    };
+
+    function renderChrome() {
+      const shop = currentShop();
+      document.getElementById('pageTitle').textContent = TAB_TITLES[state.activeTab] || '대시보드';
+      document.getElementById('headerShopMeta').textContent = `${shop.name} · ${shop.businessType}`;
+
+      const optionsHtml = state.shops.map(s =>
+        `<option value="${escapeHtml(s.id)}" ${s.id === shop.id ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.businessType)})</option>`
+      ).join('');
+      const swDesk = document.getElementById('shopSwitcher');
+      const swMob = document.getElementById('shopSwitcherMobile');
+      if (swDesk) swDesk.innerHTML = optionsHtml;
+      if (swMob) swMob.innerHTML = optionsHtml;
+
+      document.getElementById('planBadgeSidebar').innerHTML = `
+        <span class="font-semibold">100% 무료</span>
+        <span>브라우저에만 저장</span>
+      `;
+
+      // Nav active states
+      document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+
+      // Badges
+      const pendingCount = shopAppointments().filter(a => a.status === 'deposit_pending' || a.status === 'requested').length;
+      const retouchCount = shopTreatmentLogs().filter(t => !t.retouchCompletedAt && t.retouchDueDate && diffDaysFromToday(t.retouchDueDate) <= 7).length;
+
+      const bp = document.getElementById('badgePending');
+      bp.textContent = pendingCount;
+      bp.classList.toggle('hidden', pendingCount === 0);
+
+      const br = document.getElementById('badgeRetouch');
+      br.textContent = retouchCount;
+      br.classList.toggle('hidden', retouchCount === 0);
+    }
+
+    // =========================================================================
+    // 탭 1: 대시보드
+    // =========================================================================
+    function renderDashboard() {
+      const today = todayISO();
+      const apts = shopAppointments();
+      const todayApts = apts.filter(a => a.date === today).sort((a, b) => a.startTime.localeCompare(b.startTime));
+      const pendingDeposits = apts.filter(a => a.depositStatus === 'unpaid' && a.status !== 'canceled' && a.status !== 'noshow');
+      const retouchDueSoon = shopTreatmentLogs()
+        .filter(t => !t.retouchCompletedAt && t.retouchDueDate && diffDaysFromToday(t.retouchDueDate) <= 7)
+        .sort((a, b) => a.retouchDueDate.localeCompare(b.retouchDueDate));
+      const expectedRevenue = todayApts
+        .filter(a => a.status !== 'canceled' && a.status !== 'noshow')
+        .reduce((sum, a) => {
+          const s = getService(a.serviceId);
+          return sum + (s ? s.price : 0);
+        }, 0);
+
+      return `
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-4">
+            <div class="text-xs text-[#66707a] flex items-center justify-between">
+              <span>오늘 예약</span>
+              <i data-lucide="calendar" class="w-4 h-4 text-[#b86254]"></i>
+            </div>
+            <div class="mt-2 text-2xl font-bold text-[#1f2428]">${todayApts.length}<span class="text-sm font-medium text-[#66707a] ml-0.5">건</span></div>
+            <div class="mt-1 text-[11px] text-[#7a736b]">${today}</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-4">
+            <div class="text-xs text-[#66707a] flex items-center justify-between">
+              <span>예약금 미확인</span>
+              <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <div class="mt-2 text-2xl font-bold text-amber-700">${pendingDeposits.length}<span class="text-sm font-medium text-[#66707a] ml-0.5">건</span></div>
+            <div class="mt-1 text-[11px] text-[#7a736b]">노쇼 방지 확인 필요</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-4">
+            <div class="text-xs text-[#66707a] flex items-center justify-between">
+              <span>리터치 도래 (7일 내)</span>
+              <i data-lucide="repeat" class="w-4 h-4 text-[#b86254]"></i>
+            </div>
+            <div class="mt-2 text-2xl font-bold text-[#b86254]">${retouchDueSoon.length}<span class="text-sm font-medium text-[#66707a] ml-0.5">명</span></div>
+            <div class="mt-1 text-[11px] text-[#7a736b]">자동 알림 대상 확인</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-4">
+            <div class="text-xs text-[#66707a] flex items-center justify-between">
+              <span>오늘 예상 매출</span>
+              <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <div class="mt-2 text-xl md:text-2xl font-bold text-[#1f2428] truncate">${formatKRW(expectedRevenue)}</div>
+            <div class="mt-1 text-[11px] text-[#7a736b]">취소·노쇼 제외 기준</div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-[#e6e1db] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#efeae4] flex items-center justify-between">
+              <div>
+                <h2 class="font-bold text-sm md:text-base text-[#1f2428]">오늘 예약 타임라인</h2>
+                <p class="text-[11px] text-[#66707a]">예약금 확인 후 확정 처리하거나 시술 완료 시 리터치일이 자동 생성됩니다.</p>
+              </div>
+              <button type="button" data-goto-tab="appointments" class="text-xs font-semibold text-[#b86254] hover:underline whitespace-nowrap">전체 보기</button>
+            </div>
+            <div class="divide-y divide-[#f2ede7]">
+              ${todayApts.length ? todayApts.map(a => {
+                const c = getCustomer(a.customerId);
+                const s = getService(a.serviceId);
+                const st = APT_STATUS_META[a.status] || APT_STATUS_META.requested;
+                const dp = DEPOSIT_STATUS_META[a.depositStatus] || DEPOSIT_STATUS_META.unpaid;
+                return `
+                  <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#faf8f5]">
+                    <div class="flex items-start gap-3">
+                      <div class="text-xs font-bold text-[#1f2428] bg-[#f7f5f2] px-2.5 py-1.5 rounded-lg shrink-0 text-center">
+                        <div>${escapeHtml(a.startTime)}</div>
+                        <div class="text-[10px] font-normal text-[#7a736b]">~${escapeHtml(a.endTime)}</div>
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-semibold text-sm">${escapeHtml(c ? c.name : '알 수 없음')}</span>
+                          <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${st.cls}">${st.label}</span>
+                          <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${dp.cls}">예약금 ${dp.label}</span>
+                        </div>
+                        <div class="text-xs text-[#66707a] mt-0.5">${escapeHtml(s ? s.name : '-')} · 담당 ${escapeHtml(a.staffName)}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${a.depositStatus === 'unpaid' && a.status !== 'canceled' && a.status !== 'noshow' ? `
+                        <button type="button" data-action="confirm-deposit" data-id="${escapeHtml(a.id)}" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">입금확인·확정</button>
+                      ` : ''}
+                      ${a.status === 'confirmed' ? `
+                        <button type="button" data-action="complete-apt" data-id="${escapeHtml(a.id)}" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">시술완료</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="p-8 text-center text-sm text-[#7a736b]">오늘 예정된 예약이 없습니다. 오른쪽 위 <strong>새 예약</strong> 버튼으로 등록해 보세요.</div>`}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#e6e1db] overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#efeae4] flex items-center justify-between">
+              <h2 class="font-bold text-sm md:text-base text-[#1f2428]">리터치 임박 고객</h2>
+              <button type="button" data-goto-tab="retouches" class="text-xs font-semibold text-[#b86254] hover:underline">전체 보기</button>
+            </div>
+            <div class="divide-y divide-[#f2ede7] flex-1">
+              ${retouchDueSoon.length ? retouchDueSoon.slice(0, 4).map(t => {
+                const c = getCustomer(t.customerId);
+                const s = getService(t.serviceId);
+                const d = diffDaysFromToday(t.retouchDueDate);
+                const dLabel = d < 0 ? `${Math.abs(d)}일 경과` : d === 0 ? '오늘 도래' : `D-${d}`;
+                const dCls = d < 0 ? 'bg-rose-100 text-rose-700' : d === 0 ? 'bg-[#f9eeec] text-[#b86254]' : 'bg-amber-100 text-amber-800';
+                return `
+                  <div class="px-5 py-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-semibold text-sm truncate">${escapeHtml(c ? c.name : '-')}</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${dCls}">${dLabel}</span>
+                      </div>
+                      <div class="text-[11px] text-[#66707a] truncate mt-0.5">${escapeHtml(s ? s.name : '-')} · ${escapeHtml(t.retouchDueDate)}</div>
+                    </div>
+                    <button type="button" data-action="send-retouch-ntf" data-id="${escapeHtml(t.id)}" class="shrink-0 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-[#e6e1db] hover:bg-[#f9eeec] hover:text-[#b86254] hover:border-[#b86254]/40 transition">알림톡 문구</button>
+                  </div>
+                `;
+              }).join('') : `<div class="p-6 text-center text-xs text-[#7a736b]">7일 이내 리터치 대상이 없습니다.</div>`}
+            </div>
+            <div class="p-3 bg-[#faf8f5] border-t border-[#efeae4]">
+              <button type="button" data-action="run-cron" class="w-full py-2 rounded-xl text-xs font-semibold bg-[#1f2428] text-white hover:bg-[#323940] flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                오늘 알림톡 문구 한꺼번에 만들기
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 탭 2: 예약·예약금 관리
+    // =========================================================================
+    function renderAppointments() {
+      let list = shopAppointments().slice();
+      if (state.appointmentFilterStatus !== 'all') {
+        list = list.filter(a => a.status === state.appointmentFilterStatus);
+      }
+      if (state.appointmentFilterDate) {
+        list = list.filter(a => a.date === state.appointmentFilterDate);
+      }
+      list.sort((a, b) => `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`));
+
+      const statusFilters = [
+        { k: 'all', label: '전체' },
+        { k: 'requested', label: '예약요청' },
+        { k: 'deposit_pending', label: '예약금대기' },
+        { k: 'confirmed', label: '예약확정' },
+        { k: 'completed', label: '방문완료' },
+        { k: 'noshow', label: '노쇼' },
+        { k: 'canceled', label: '취소' }
+      ];
+
+      return `
+        <div class="bg-white rounded-2xl border border-[#e6e1db] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${statusFilters.map(f => `
+              <button type="button" data-apt-status="${f.k}" class="text-xs px-3 py-1.5 rounded-full font-medium transition ${
+                state.appointmentFilterStatus === f.k
+                  ? 'bg-[#b86254] text-white'
+                  : 'bg-[#f7f5f2] text-[#4a525a] hover:bg-[#ece7e0]'
+              }">${f.label}</button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="date" id="aptFilterDate" value="${escapeHtml(state.appointmentFilterDate)}" class="text-xs border border-[#e6e1db] rounded-lg px-2.5 py-1.5 bg-[#f7f5f2]" />
+            ${state.appointmentFilterDate ? `<button type="button" id="btnClearAptDate" class="text-xs text-[#66707a] hover:text-[#1f2428]">해제</button>` : ''}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#e6e1db] overflow-hidden">
+          <div class="divide-y divide-[#f2ede7]">
+            ${list.length ? list.map(a => {
+              const c = getCustomer(a.customerId);
+              const s = getService(a.serviceId);
+              const st = APT_STATUS_META[a.status] || APT_STATUS_META.requested;
+              const dp = DEPOSIT_STATUS_META[a.depositStatus] || DEPOSIT_STATUS_META.unpaid;
+              return `
+                <div class="p-4 md:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-[#faf8f5]">
+                  <div class="flex items-start gap-3">
+                    <div class="bg-[#f7f5f2] border border-[#ebe6df] rounded-xl px-3 py-2 text-center shrink-0 min-w-[96px]">
+                      <div class="text-[11px] text-[#66707a] font-medium">${escapeHtml(a.date)}</div>
+                      <div class="text-xs font-bold text-[#1f2428] mt-0.5">${escapeHtml(a.startTime)}~${escapeHtml(a.endTime)}</div>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-sm text-[#1f2428]">${escapeHtml(c ? c.name : '-')}</span>
+                        <span class="text-xs text-[#66707a]">${escapeHtml(c ? c.phone : '')}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${st.cls}">${st.label}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${dp.cls}">예약금 ${formatKRW(a.depositAmount)} · ${dp.label}</span>
+                      </div>
+                      <div class="text-xs text-[#4a525a] mt-1">
+                        <strong>${escapeHtml(s ? s.name : '-')}</strong> · 담당 ${escapeHtml(a.staffName)}
+                        ${a.depositPolicyAgreed ? `<span class="text-emerald-700 ml-1">· 규정 동의 완료</span>` : `<span class="text-amber-700 ml-1">· 규정 미동의</span>`}
+                      </div>
+                      ${a.memo ? `<div class="text-[11px] text-[#7a736b] mt-0.5">${escapeHtml(a.memo)}</div>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                    ${a.depositStatus === 'unpaid' && a.status !== 'canceled' && a.status !== 'noshow' ? `
+                      <button type="button" data-action="confirm-deposit" data-id="${escapeHtml(a.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">입금확인·확정</button>
+                    ` : ''}
+                    ${a.status === 'confirmed' ? `
+                      <button type="button" data-action="complete-apt" data-id="${escapeHtml(a.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">시술완료(리터치 생성)</button>
+                    ` : ''}
+                    ${a.status !== 'completed' && a.status !== 'noshow' && a.status !== 'canceled' ? `
+                      <button type="button" data-action="mark-noshow" data-id="${escapeHtml(a.id)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50">노쇼</button>
+                      <button type="button" data-action="cancel-apt" data-id="${escapeHtml(a.id)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#e6e1db] text-[#4a525a] hover:bg-[#f7f5f2]">취소</button>
+                    ` : ''}
+                    ${a.depositStatus === 'refund_pending' ? `
+                      <button type="button" data-action="complete-refund" data-id="${escapeHtml(a.id)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-purple-200 text-purple-700 hover:bg-purple-50">환불완료 처리</button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="p-10 text-center text-sm text-[#7a736b]">조건에 맞는 예약이 없습니다.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 탭 3: 리터치 관리
+    // =========================================================================
+    function renderRetouches() {
+      const logs = shopTreatmentLogs().slice();
+      let filtered = logs;
+      if (state.retouchFilter === 'overdue') {
+        filtered = logs.filter(t => !t.retouchCompletedAt && t.retouchDueDate && diffDaysFromToday(t.retouchDueDate) < 0);
+      } else if (state.retouchFilter === 'upcoming') {
+        filtered = logs.filter(t => !t.retouchCompletedAt && t.retouchDueDate && diffDaysFromToday(t.retouchDueDate) <= 7);
+      } else if (state.retouchFilter === 'all_pending') {
+        filtered = logs.filter(t => !t.retouchCompletedAt && t.retouchDueDate);
+      } else if (state.retouchFilter === 'done') {
+        filtered = logs.filter(t => Boolean(t.retouchCompletedAt));
+      }
+      filtered.sort((a, b) => (a.retouchDueDate || '').localeCompare(b.retouchDueDate || ''));
+
+      const tabs = [
+        { k: 'upcoming', label: '7일 이내·도래' },
+        { k: 'overdue', label: '기간 경과' },
+        { k: 'all_pending', label: '미완료 전체' },
+        { k: 'done', label: '리터치 완료' }
+      ];
+
+      return `
+        <div class="bg-white rounded-2xl border border-[#e6e1db] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${tabs.map(t => `
+              <button type="button" data-retouch-filter="${t.k}" class="text-xs px-3 py-1.5 rounded-full font-medium transition ${
+                state.retouchFilter === t.k
+                  ? 'bg-[#b86254] text-white'
+                  : 'bg-[#f7f5f2] text-[#4a525a] hover:bg-[#ece7e0]'
+              }">${t.label}</button>
+            `).join('')}
+          </div>
+          <button type="button" data-action="run-cron" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#1f2428] text-white hover:bg-[#323940] inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>리터치 알림 문구 한꺼번에 만들기
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#e6e1db] overflow-hidden">
+          <div class="divide-y divide-[#f2ede7]">
+            ${filtered.length ? filtered.map(t => {
+              const c = getCustomer(t.customerId);
+              const s = getService(t.serviceId);
+              const d = diffDaysFromToday(t.retouchDueDate);
+              const badge = t.retouchCompletedAt
+                ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium">완료 (${escapeHtml(t.retouchCompletedAt)})</span>`
+                : d < 0
+                ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-medium">${Math.abs(d)}일 경과</span>`
+                : d === 0
+                ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#f9eeec] text-[#b86254] font-semibold">오늘 도래</span>`
+                : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">D-${d}</span>`;
+
+              return `
+                <div class="p-4 md:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-[#faf8f5]">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-bold text-sm">${escapeHtml(c ? c.name : '-')}</span>
+                      <span class="text-xs text-[#66707a]">${escapeHtml(c ? c.phone : '')}</span>
+                      ${badge}
+                      ${c && !c.marketingAgreed ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">마케팅 미동의</span>` : ''}
+                    </div>
+                    <div class="text-xs text-[#4a525a]">
+                      원 시술: <strong>${escapeHtml(s ? s.name : '-')}</strong> (${escapeHtml(t.treatedAt)}) · 담당 ${escapeHtml(t.staffName)}
+                    </div>
+                    ${t.pigmentMemo ? `<div class="text-[11px] text-[#7a736b]">색소/스타일 메모: ${escapeHtml(t.pigmentMemo)}</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2 flex-wrap shrink-0">
+                    ${!t.retouchCompletedAt ? `
+                      <label class="text-[11px] text-[#66707a] flex items-center gap-1">
+                        예정일
+                        <input type="date" data-action="edit-retouch-date" data-id="${escapeHtml(t.id)}" value="${escapeHtml(t.retouchDueDate || '')}" class="text-xs border border-[#e6e1db] rounded-lg px-2 py-1 bg-[#f7f5f2] text-[#1f2428]" />
+                      </label>
+                      <button type="button" data-action="send-retouch-ntf" data-id="${escapeHtml(t.id)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#e6e1db] hover:bg-[#f9eeec] hover:text-[#b86254]">알림톡 문구</button>
+                      <button type="button" data-action="book-retouch" data-customer-id="${escapeHtml(t.customerId)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#b86254]/40 text-[#b86254] hover:bg-[#f9eeec]">예약 잡기</button>
+                      <button type="button" data-action="complete-retouch" data-id="${escapeHtml(t.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">완료</button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="p-10 text-center text-sm text-[#7a736b]">해당 조건의 리터치 기록이 없습니다.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 탭 4: 고객·동의 관리
+    // =========================================================================
+    function renderCustomers() {
+      const q = (state.customerSearch || '').trim().toLowerCase();
+      const list = shopCustomers().filter(c => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q) || (c.memo || '').toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="bg-white rounded-2xl border border-[#e6e1db] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-[#7a736b] absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="customerSearchInput" value="${escapeHtml(state.customerSearch)}" placeholder="이름, 연락처, 메모 검색..." class="w-full text-sm pl-9 pr-3 py-2 rounded-xl border border-[#e6e1db] bg-[#f7f5f2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b86254]/30" />
+          </div>
+          <button type="button" id="btnNewCustomer" class="accent-btn text-xs md:text-sm font-semibold px-4 py-2 rounded-xl inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>신규 고객 등록
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${list.length ? list.map(c => {
+            const visitCount = shopTreatmentLogs().filter(t => t.customerId === c.id).length;
+            return `
+              <div class="bg-white rounded-2xl border border-[#e6e1db] p-4 hover:border-[#b86254]/50 transition">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-base text-[#1f2428]">${escapeHtml(c.name)}</span>
+                      <span class="text-xs text-[#66707a]">${escapeHtml(c.phone)}</span>
+                    </div>
+                    <div class="text-[11px] text-[#7a736b] mt-0.5">방문 경로: ${escapeHtml(c.visitSource || '미기재')} · 시술 이력 ${visitCount}건</div>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-action="book-retouch" data-customer-id="${escapeHtml(c.id)}" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#f9eeec] text-[#b86254] hover:bg-[#f2deda]">예약</button>
+                    <button type="button" data-action="edit-customer" data-id="${escapeHtml(c.id)}" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-[#e6e1db] hover:bg-[#f7f5f2]">상세</button>
+                  </div>
+                </div>
+                ${c.memo ? `<p class="text-xs text-[#4a525a] mt-2.5 bg-[#f7f5f2] rounded-lg px-3 py-2">${escapeHtml(c.memo)}</p>` : ''}
+                <div class="mt-3 flex items-center gap-1.5 flex-wrap text-[10px] font-medium">
+                  <span class="px-2 py-0.5 rounded-full ${c.privacyAgreed ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">개인정보 ${c.privacyAgreed ? '동의' : '미동의'}</span>
+                  <span class="px-2 py-0.5 rounded-full ${c.marketingAgreed ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-zinc-100 text-zinc-500'}">알림·마케팅 ${c.marketingAgreed ? '동의' : '미동의'}</span>
+                  <span class="px-2 py-0.5 rounded-full ${c.photoAgreed ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-zinc-100 text-zinc-500'}">전후사진 ${c.photoAgreed ? '동의' : '미동의'}</span>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="md:col-span-2 bg-white rounded-2xl border border-[#e6e1db] p-10 text-center text-sm text-[#7a736b]">검색된 고객이 없습니다.</div>`}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 탭 5: 카카오 알림톡 문구 미리보기 · 복사
+    // =========================================================================
+    function renderNotifications() {
+      const logs = shopNotificationLogs();
+      const STATUS_LABEL = { sent: '문구 생성됨', skipped: '건너뜀', failed: '실패' };
+      return `
+        <div class="bg-white rounded-2xl border border-[#e6e1db] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-sm text-[#1f2428]">카카오 알림톡 문구 미리보기 · 복사</h2>
+            <p class="text-xs text-[#66707a] mt-0.5 leading-relaxed">예약 확정·방문 전날 리마인드·리터치 안내 문구를 자동으로 만들어 둡니다. <strong>외부 API로 실제 발송되지는 않으니</strong> 문구를 복사해 카카오톡·문자로 보내세요. 같은 예약·같은 리터치 예정일에는 문구가 중복 생성되지 않습니다.</p>
+          </div>
+          <button type="button" data-action="run-cron" class="accent-btn shrink-0 text-xs md:text-sm font-semibold px-4 py-2 rounded-xl inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="play" class="w-4 h-4"></i>오늘 알림톡 문구 만들기
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#e6e1db] overflow-hidden">
+          <div class="divide-y divide-[#f2ede7]">
+            ${logs.length ? logs.map(n => {
+              const c = getCustomer(n.customerId);
+              return `
+                <div class="p-4 md:px-5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">알림톡 문구</span>
+                      <span class="text-xs font-bold text-[#1f2428]">${escapeHtml(NTF_TYPE_META[n.type] || n.type)}</span>
+                      <span class="text-xs text-[#66707a]">→ ${escapeHtml(c ? c.name : '')} (${escapeHtml(n.recipientPhone)})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] text-[#7a736b]">${escapeHtml(n.sentAt)} · <strong class="text-emerald-700">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</strong></span>
+                      <button type="button" data-action="copy-ntf" data-id="${escapeHtml(n.id)}" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-[#e6e1db] hover:bg-[#f9eeec] hover:text-[#b86254] hover:border-[#b86254]/40 transition">문구 복사</button>
+                    </div>
+                  </div>
+                  <div class="text-xs md:text-sm bg-[#fffbeb] border border-[#f5e6a8] text-[#3a331c] rounded-xl px-3.5 py-2.5 leading-relaxed">${escapeHtml(n.messageBody)}</div>
+                  <div class="text-[10px] text-[#8a8279]">중복 생성 방지 키: ${escapeHtml(n.idempotencyKey)} · 이 브라우저에만 저장 (외부 발송 없음)</div>
+                </div>
+              `;
+            }).join('') : `<div class="p-10 text-center text-sm text-[#7a736b]">아직 만든 알림톡 문구가 없습니다. 위 <strong>오늘 알림톡 문구 만들기</strong> 버튼을 눌러 보세요.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 탭 6: 시술 메뉴·매장 설정
+    // =========================================================================
+    function renderSettings() {
+      const shop = currentShop();
+      const svcs = shopServices();
+      return `
+        <section class="bg-white rounded-2xl border border-[#e6e1db] p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="font-bold text-base text-[#1f2428]">시술 메뉴 및 기본 리터치 주기</h2>
+              <p class="text-xs text-[#66707a]">시술 완료 처리 시 여기 설정된 <strong>리터치 주기(일)</strong>로 다음 예정일이 자동 계산됩니다.</p>
+            </div>
+            <button type="button" id="btnNewService" class="accent-btn text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>시술 메뉴 추가
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse min-w-[560px]">
+              <thead>
+                <tr class="border-b border-[#e6e1db] text-xs text-[#66707a]">
+                  <th class="py-2.5 font-medium">시술명</th>
+                  <th class="py-2.5 font-medium">소요 시간</th>
+                  <th class="py-2.5 font-medium">기본 가격</th>
+                  <th class="py-2.5 font-medium">예약금</th>
+                  <th class="py-2.5 font-medium">리터치 주기</th>
+                  <th class="py-2.5 font-medium text-right">관리</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#f2ede7]">
+                ${svcs.map(s => `
+                  <tr>
+                    <td class="py-3 font-semibold text-[#1f2428]">${escapeHtml(s.name)}</td>
+                    <td class="py-3 text-[#4a525a]">${s.durationMinutes}분</td>
+                    <td class="py-3 text-[#4a525a]">${formatKRW(s.price)}</td>
+                    <td class="py-3 text-[#4a525a]">${formatKRW(s.depositAmount)}</td>
+                    <td class="py-3">${s.defaultRetouchDays ? `<span class="text-xs px-2 py-0.5 rounded-full bg-[#f9eeec] text-[#b86254] font-medium">${s.defaultRetouchDays}일 후</span>` : '<span class="text-xs text-[#8a8279]">없음</span>'}</td>
+                    <td class="py-3 text-right">
+                      <button type="button" data-action="delete-service" data-id="${escapeHtml(s.id)}" class="text-xs text-rose-600 hover:underline">삭제</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-5 space-y-3">
+            <h2 class="font-bold text-base text-[#1f2428]">예약금·취소·환불 규정 안내 문구</h2>
+            <p class="text-xs text-[#66707a]">예약 등록 시 고객에게 안내할 문구입니다. 매장 상황에 맞게 고쳐 저장하세요.</p>
+            <textarea id="policyTextarea" rows="4" class="w-full text-sm border border-[#e6e1db] rounded-xl p-3 bg-[#f7f5f2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b86254]/30">${escapeHtml(shop.depositPolicyText)}</textarea>
+            <button type="button" id="btnSavePolicy" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#1f2428] text-white hover:bg-[#323940]">안내 문구 저장</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#e6e1db] p-5 space-y-3">
+            <h2 class="font-bold text-base text-[#1f2428]">100% 무료 · 데이터는 이 브라우저에만</h2>
+            <div class="p-4 rounded-xl bg-[#eef7f1] border border-[#d5ecd9] space-y-1">
+              <div class="text-xs font-semibold text-[#1f6b45]">요금 없음 · 회원가입 없음 · 서버 전송 없음</div>
+              <div class="text-sm font-bold text-[#1f2428]">예약·고객·시술 기록은 이 브라우저(localStorage)에만 저장됩니다</div>
+              <div class="text-[11px] text-[#4a6b58] leading-relaxed">다른 기기나 다른 브라우저에서는 내용이 보이지 않으며, 브라우저 데이터를 지우면 함께 사라집니다. 아래 버튼으로 백업 파일(JSON)을 저장해 두고, 새 기기에서 불러올 수 있어요.</div>
+            </div>
+            <div class="flex gap-2 flex-wrap items-center">
+              <button type="button" id="btnExportBackup" class="text-xs px-3 py-1.5 rounded-lg border border-[#e6e1db] font-medium text-[#4a525a] hover:bg-[#f7f5f2]">백업 파일 저장</button>
+              <label class="text-xs px-3 py-1.5 rounded-lg border border-[#e6e1db] font-medium text-[#4a525a] hover:bg-[#f7f5f2] cursor-pointer">
+                백업 파일 불러오기
+                <input type="file" id="backupFileInput" accept="application/json,.json" class="sr-only" />
+              </label>
+              <button type="button" id="btnAddShopFromSettings" class="text-xs px-3 py-1.5 rounded-lg border border-[#e6e1db] font-medium text-[#4a525a] hover:bg-[#f7f5f2]">+ 새 매장 추가</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 모달: 새 예약 등록
+    // =========================================================================
+    function openNewBookingModal(preselectedCustomerId = '') {
+      const custs = shopCustomers();
+      const svcs = shopServices();
+      if (!custs.length || !svcs.length) {
+        showToast('고객과 시술 메뉴를 먼저 등록해 주세요.', 'warning');
+        return;
+      }
+      const shop = currentShop();
+      const defaultSvc = svcs[0];
+      const body = `
+        <form id="newBookingForm" class="space-y-3.5 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">고객 선택</label>
+            <select name="customerId" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]">
+              ${custs.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === preselectedCustomerId ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.phone)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">시술 메뉴</label>
+            <select name="serviceId" id="bookingServiceSelect" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]">
+              ${svcs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.durationMinutes}분 · 예약금 ${formatKRW(s.depositAmount)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">예약 날짜</label>
+              <input type="date" name="date" value="${todayISO()}" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">시작 시간</label>
+              <input type="time" name="startTime" value="16:00" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">담당자</label>
+              <input type="text" name="staffName" value="원장" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">예약금 상태</label>
+              <select name="depositStatus" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]">
+                <option value="unpaid">미입금 (예약금대기)</option>
+                <option value="paid">입금확인 (즉시 예약확정)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">메모</label>
+            <input type="text" name="memo" placeholder="요청 스타일, 특이사항 등" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+          </div>
+          <div class="p-3 rounded-xl bg-[#faf8f5] border border-[#e6e1db] text-xs space-y-2">
+            <div class="text-[#66707a] leading-relaxed">${escapeHtml(shop.depositPolicyText)}</div>
+            <label class="flex items-center gap-2 font-medium text-[#1f2428] cursor-pointer">
+              <input type="checkbox" name="depositPolicyAgreed" required class="w-4 h-4 accent-[#b86254]" />
+              <span>[필수] 고객에게 예약금·취소·환불 규정을 안내하고 동의를 받았습니다.</span>
+            </label>
+          </div>
+          <div id="bookingOverlapWarning" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl border border-[#e6e1db] text-xs font-medium text-[#4a525a]">취소</button>
+            <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-semibold">예약 등록</button>
+          </div>
+        </form>
+      `;
+
+      openModal('새 예약 등록', body, () => {
+        document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+        document.getElementById('newBookingForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const svc = getService(fd.get('serviceId')) || defaultSvc;
+          const date = String(fd.get('date'));
+          const startTime = String(fd.get('startTime'));
+          const endTime = minutesToTime(timeToMinutes(startTime) + svc.durationMinutes);
+
+          if (hasOverlappingAppointment(date, startTime, endTime)) {
+            const warn = document.getElementById('bookingOverlapWarning');
+            warn.textContent = `선택하신 시간(${date} ${startTime}~${endTime})에 이미 다른 예약이 있습니다. 시간을 변경해 주세요.`;
+            warn.classList.remove('hidden');
+            return;
+          }
+
+          const depositStatus = String(fd.get('depositStatus'));
+          const status = depositStatus === 'paid' ? 'confirmed' : 'deposit_pending';
+          const apt = {
+            id: uid('apt'),
+            shopId: state.currentShopId,
+            customerId: String(fd.get('customerId')),
+            serviceId: svc.id,
+            staffName: String(fd.get('staffName') || '원장'),
+            date,
+            startTime,
+            endTime,
+            status,
+            depositAmount: svc.depositAmount,
+            depositStatus,
+            depositPolicyAgreed: Boolean(fd.get('depositPolicyAgreed')),
+            depositPolicyAgreedAt: nowDateTimeLabel(),
+            memo: String(fd.get('memo') || '')
+          };
+          state.appointments.push(apt);
+
+          if (status === 'confirmed') {
+            const c = getCustomer(apt.customerId);
+            createNotificationPreview({
+              customerId: apt.customerId,
+              appointmentId: apt.id,
+              type: 'appointment_confirmed',
+              idempotencyKey: `${apt.id}:appointment_confirmed`,
+              messageBody: `[${shop.name}] ${c ? c.name : ''}님, ${date} ${startTime} '${svc.name}' 예약이 확정되었습니다.`
+            });
+          }
+
+          saveState();
+          closeModal();
+          render();
+          showToast(status === 'confirmed' ? '예약 확정 · 알림톡 문구 생성 완료' : '예약이 등록되었습니다 (예약금 입금 대기)');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 모달: 고객 등록/수정
+    // =========================================================================
+    function openCustomerModal(customerId = null) {
+      const existing = customerId ? getCustomer(customerId) : null;
+      const body = `
+        <form id="customerForm" class="space-y-3.5 text-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">이름 *</label>
+              <input type="text" name="name" value="${escapeHtml(existing?.name || '')}" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">연락처 *</label>
+              <input type="text" name="phone" value="${escapeHtml(existing?.phone || '')}" placeholder="010-0000-0000" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">방문 경로</label>
+            <input type="text" name="visitSource" value="${escapeHtml(existing?.visitSource || '')}" placeholder="네이버 플레이스, 인스타, 지인 소개" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">고객 메모 (피부타입, 선호 스타일 등)</label>
+            <textarea name="memo" rows="2" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]">${escapeHtml(existing?.memo || '')}</textarea>
+          </div>
+          <div class="p-3 rounded-xl bg-[#faf8f5] border border-[#e6e1db] space-y-2 text-xs">
+            <div class="font-semibold text-[#1f2428]">개인정보 및 수신 동의 기록</div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="privacyAgreed" ${existing?.privacyAgreed ? 'checked' : ''} required class="w-4 h-4 accent-[#b86254]" />
+              <span>[필수] 개인정보 수집·이용 동의 ${existing?.privacyAgreedAt ? `(${escapeHtml(existing.privacyAgreedAt)})` : ''}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="marketingAgreed" ${existing?.marketingAgreed ? 'checked' : ''} class="w-4 h-4 accent-[#b86254]" />
+              <span>[선택] 리터치·마케팅 알림톡 수신 동의 ${existing?.marketingAgreedAt ? `(${escapeHtml(existing.marketingAgreedAt)})` : ''}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="photoAgreed" ${existing?.photoAgreed ? 'checked' : ''} class="w-4 h-4 accent-[#b86254]" />
+              <span>[선택] 시술 전후 사진 촬영·보관 동의 ${existing?.photoAgreedAt ? `(${escapeHtml(existing.photoAgreedAt)})` : ''}</span>
+            </label>
+          </div>
+          <div id="custErr" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelCust" class="px-4 py-2 rounded-xl border border-[#e6e1db] text-xs font-medium text-[#4a525a]">닫기</button>
+            <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-semibold">${existing ? '수정 저장' : '고객 등록'}</button>
+          </div>
+        </form>
+      `;
+
+      openModal(existing ? '고객 정보·동의 내역' : '신규 고객 등록', body, () => {
+        document.getElementById('btnCancelCust').addEventListener('click', closeModal);
+        document.getElementById('customerForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const phone = String(fd.get('phone')).trim();
+          const dup = shopCustomers().some(c => c.phone === phone && (!existing || c.id !== existing.id));
+          if (dup) {
+            const err = document.getElementById('custErr');
+            err.textContent = '이 매장에 이미 등록된 연락처입니다.';
+            err.classList.remove('hidden');
+            return;
+          }
+          const nowStr = nowDateTimeLabel();
+          const pAgreed = Boolean(fd.get('privacyAgreed'));
+          const mAgreed = Boolean(fd.get('marketingAgreed'));
+          const phAgreed = Boolean(fd.get('photoAgreed'));
+
+          if (existing) {
+            existing.name = String(fd.get('name')).trim();
+            existing.phone = phone;
+            existing.visitSource = String(fd.get('visitSource') || '').trim();
+            existing.memo = String(fd.get('memo') || '').trim();
+            existing.privacyAgreed = pAgreed;
+            existing.privacyAgreedAt = pAgreed ? (existing.privacyAgreedAt || nowStr) : null;
+            existing.marketingAgreed = mAgreed;
+            existing.marketingAgreedAt = mAgreed ? (existing.marketingAgreedAt || nowStr) : null;
+            existing.photoAgreed = phAgreed;
+            existing.photoAgreedAt = phAgreed ? (existing.photoAgreedAt || nowStr) : null;
+          } else {
+            state.customers.unshift({
+              id: uid('cust'),
+              shopId: state.currentShopId,
+              name: String(fd.get('name')).trim(),
+              phone,
+              visitSource: String(fd.get('visitSource') || '').trim(),
+              memo: String(fd.get('memo') || '').trim(),
+              privacyAgreed: pAgreed,
+              privacyAgreedAt: pAgreed ? nowStr : null,
+              marketingAgreed: mAgreed,
+              marketingAgreedAt: mAgreed ? nowStr : null,
+              photoAgreed: phAgreed,
+              photoAgreedAt: phAgreed ? nowStr : null
+            });
+          }
+          saveState();
+          closeModal();
+          render();
+          showToast(existing ? '고객 정보가 수정되었습니다.' : '신규 고객이 등록되었습니다.');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 모달: 시술 메뉴 추가
+    // =========================================================================
+    function openNewServiceModal() {
+      const body = `
+        <form id="serviceForm" class="space-y-3.5 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">시술명 *</label>
+            <input type="text" name="name" placeholder="예: 자연눈썹 (신규)" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">소요 시간(분)</label>
+              <input type="number" name="durationMinutes" value="60" min="10" max="480" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">기본 가격(원)</label>
+              <input type="number" name="price" value="100000" min="0" step="1000" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">예약금(원)</label>
+              <input type="number" name="depositAmount" value="20000" min="0" step="1000" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">기본 리터치 주기(일, 선택)</label>
+              <input type="number" name="defaultRetouchDays" placeholder="예: 30" min="1" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelSvc" class="px-4 py-2 rounded-xl border border-[#e6e1db] text-xs font-medium">취소</button>
+            <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-semibold">추가</button>
+          </div>
+        </form>
+      `;
+      openModal('시술 메뉴 추가', body, () => {
+        document.getElementById('btnCancelSvc').addEventListener('click', closeModal);
+        document.getElementById('serviceForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const rd = String(fd.get('defaultRetouchDays') || '').trim();
+          state.services.push({
+            id: uid('svc'),
+            shopId: state.currentShopId,
+            name: String(fd.get('name')).trim(),
+            durationMinutes: Number(fd.get('durationMinutes') || 60),
+            price: Number(fd.get('price') || 0),
+            depositAmount: Number(fd.get('depositAmount') || 0),
+            defaultRetouchDays: rd ? Number(rd) : null
+          });
+          saveState();
+          closeModal();
+          render();
+          showToast('시술 메뉴가 추가되었습니다.');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 메인 렌더 및 이벤트 위임
+    // =========================================================================
+
+    // =========================================================================
+    // 모달: 새 매장 추가 (무료 · 이 브라우저에만 저장)
+    // =========================================================================
+    function openAddShopModal() {
+      const body = `
+        <form id="addShopForm" class="space-y-3.5 text-sm">
+          <div class="p-3 rounded-xl bg-[#eef7f1] border border-[#d5ecd9] text-xs text-[#1f6b45] leading-relaxed">
+            100% 무료입니다. 새 매장은 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다.
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">매장명 *</label>
+            <input type="text" name="name" placeholder="예: 라벨르 브로우" required class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">업종</label>
+              <select name="businessType" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]">
+                <option value="눈썹문신·반영구">눈썹문신·반영구</option>
+                <option value="미용실·헤어">미용실·헤어</option>
+                <option value="속눈썹·네일">속눈썹·네일</option>
+                <option value="피부·에스테틱">피부·에스테틱</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#4a525a] mb-1">매장 연락처 (선택)</label>
+              <input type="text" name="phone" placeholder="010-0000-0000" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#4a525a] mb-1">지역/주소 (선택)</label>
+            <input type="text" name="address" placeholder="예: 서울 강남구" class="w-full border border-[#e6e1db] rounded-xl px-3 py-2 bg-[#f7f5f2]" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelAddShop" class="px-4 py-2 rounded-xl border border-[#e6e1db] text-xs font-medium text-[#4a525a]">취소</button>
+            <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-bold">매장 추가</button>
+          </div>
+        </form>
+      `;
+
+      openModal('새 매장 추가 (무료)', body, () => {
+        document.getElementById('btnCancelAddShop').addEventListener('click', closeModal);
+        document.getElementById('addShopForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const shopId = uid('shop');
+          const bType = String(fd.get('businessType'));
+          const newShop = {
+            id: shopId,
+            name: String(fd.get('name')).trim(),
+            businessType: bType,
+            phone: String(fd.get('phone') || '').trim(),
+            address: String(fd.get('address') || '').trim(),
+            depositPolicyText: '예약금 입금 확인 시 예약이 확정됩니다. 방문 24시간 전까지 무료 변경/환불 가능하며, 당일 취소·노쇼 시 예약금은 반환되지 않습니다. (참고용 초안)'
+          };
+          state.shops.unshift(newShop);
+
+          // 업종별 기본 시술 메뉴 자동 세팅
+          if (bType.includes('미용실')) {
+            state.services.push(
+              { id: uid('svc'), shopId, name: '여성 커트', durationMinutes: 45, price: 35000, depositAmount: 0, defaultRetouchDays: 45 },
+              { id: uid('svc'), shopId, name: '뿌리 염색', durationMinutes: 90, price: 75000, depositAmount: 10000, defaultRetouchDays: 35 }
+            );
+          } else {
+            state.services.push(
+              { id: uid('svc'), shopId, name: '자연눈썹 (신규)', durationMinutes: 90, price: 180000, depositAmount: 30000, defaultRetouchDays: 30 },
+              { id: uid('svc'), shopId, name: '눈썹 리터치', durationMinutes: 60, price: 50000, depositAmount: 20000, defaultRetouchDays: null }
+            );
+          }
+
+          state.currentShopId = shopId;
+          state.activeTab = 'dashboard';
+          saveState();
+          closeModal();
+          render();
+          showToast(`'${newShop.name}' 매장이 추가되었습니다. 고객과 시술 메뉴를 등록해 보세요.`);
+        });
+      });
+    }
+
+    function render() {
+      renderChrome();
+      const main = document.getElementById('mainContent');
+      switch (state.activeTab) {
+        case 'appointments': main.innerHTML = renderAppointments(); break;
+        case 'retouches': main.innerHTML = renderRetouches(); break;
+        case 'customers': main.innerHTML = renderCustomers(); break;
+        case 'notifications': main.innerHTML = renderNotifications(); break;
+        case 'settings': main.innerHTML = renderSettings(); break;
+        default: main.innerHTML = renderDashboard(); break;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // 사이드바/모바일 탭 이동
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+      });
+    });
+
+    // 매장 전환
+    function handleShopSwitch(e) {
+      state.currentShopId = e.target.value;
+      saveState();
+      render();
+      showToast(`'${currentShop().name}' 매장으로 전환했습니다.`);
+    }
+    document.getElementById('shopSwitcher').addEventListener('change', handleShopSwitch);
+    document.getElementById('shopSwitcherMobile').addEventListener('change', handleShopSwitch);
+    document.getElementById('btnAddShop').addEventListener('click', openAddShopModal);
+
+    // 빠른 새 예약 버튼
+    document.getElementById('btnQuickNewBooking').addEventListener('click', () => openNewBookingModal());
+
+    // 샘플 데이터 초기화
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      state = createInitialState();
+      saveState();
+      render();
+      showToast('샘플 데이터가 초기 상태로 복원되었습니다.');
+    });
+
+    // 본문 클릭 이벤트 위임
+    document.getElementById('mainContent').addEventListener('click', (e) => {
+      const target = e.target.closest('button');
+      if (!target) return;
+
+      if (target.dataset.gotoTab) {
+        state.activeTab = target.dataset.gotoTab;
+        saveState();
+        render();
+        return;
+      }
+      if (target.dataset.aptStatus) {
+        state.appointmentFilterStatus = target.dataset.aptStatus;
+        render();
+        return;
+      }
+      if (target.id === 'btnClearAptDate') {
+        state.appointmentFilterDate = '';
+        render();
+        return;
+      }
+      if (target.dataset.retouchFilter) {
+        state.retouchFilter = target.dataset.retouchFilter;
+        render();
+        return;
+      }
+      if (target.id === 'btnNewCustomer') {
+        openCustomerModal();
+        return;
+      }
+      if (target.id === 'btnNewService') {
+        openNewServiceModal();
+        return;
+      }
+      if (target.id === 'btnExportBackup') {
+        exportBackup();
+        return;
+      }
+      if (target.id === 'btnAddShopFromSettings') {
+        openAddShopModal();
+        return;
+      }
+      if (target.id === 'btnSavePolicy') {
+        currentShop().depositPolicyText = document.getElementById('policyTextarea').value.trim();
+        saveState();
+        showToast('예약금·환불 규정 안내 문구가 저장되었습니다.');
+        return;
+      }
+
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+
+      if (action === 'run-cron') {
+        runDailyNotificationCron();
+      } else if (action === 'confirm-deposit') {
+        const apt = state.appointments.find(a => a.id === id && a.shopId === state.currentShopId);
+        if (!apt) return;
+        apt.depositStatus = 'paid';
+        apt.status = 'confirmed';
+        const c = getCustomer(apt.customerId);
+        const s = getService(apt.serviceId);
+        createNotificationPreview({
+          customerId: apt.customerId,
+          appointmentId: apt.id,
+          type: 'appointment_confirmed',
+          idempotencyKey: `${apt.id}:appointment_confirmed`,
+          messageBody: `[${currentShop().name}] ${c ? c.name : ''}님, 예약금 입금이 확인되어 ${apt.date} ${apt.startTime} '${s ? s.name : ''}' 예약이 확정되었습니다.`
+        });
+        saveState();
+        render();
+        showToast('입금 확인 및 예약 확정 완료 · 알림톡 문구가 생성되었습니다');
+      } else if (action === 'complete-apt') {
+        const apt = state.appointments.find(a => a.id === id && a.shopId === state.currentShopId);
+        if (!apt) return;
+        apt.status = 'completed';
+        const s = getService(apt.serviceId);
+        const retouchDue = s && s.defaultRetouchDays ? addDaysISO(apt.date, s.defaultRetouchDays) : null;
+        state.treatmentLogs.unshift({
+          id: uid('log'),
+          shopId: state.currentShopId,
+          customerId: apt.customerId,
+          serviceId: apt.serviceId,
+          treatedAt: apt.date,
+          staffName: apt.staffName,
+          pigmentMemo: apt.memo || '시술 완료 (메모 수정 가능)',
+          retouchDueDate: retouchDue,
+          retouchCompletedAt: null
+        });
+        saveState();
+        render();
+        showToast(retouchDue ? `시술 완료! 리터치 예정일(${retouchDue}) 자동 등록됨` : '시술이 완료 처리되었습니다.');
+      } else if (action === 'mark-noshow') {
+        const apt = state.appointments.find(a => a.id === id && a.shopId === state.currentShopId);
+        if (!apt) return;
+        apt.status = 'noshow';
+        saveState();
+        render();
+        showToast('노쇼 처리되었습니다.', 'warning');
+      } else if (action === 'cancel-apt') {
+        const apt = state.appointments.find(a => a.id === id && a.shopId === state.currentShopId);
+        if (!apt) return;
+        apt.status = 'canceled';
+        if (apt.depositStatus === 'paid') apt.depositStatus = 'refund_pending';
+        saveState();
+        render();
+        showToast(apt.depositStatus === 'refund_pending' ? '예약 취소 (환불 대기 상태로 변경)' : '예약이 취소되었습니다.');
+      } else if (action === 'complete-refund') {
+        const apt = state.appointments.find(a => a.id === id && a.shopId === state.currentShopId);
+        if (!apt) return;
+        apt.depositStatus = 'refunded';
+        saveState();
+        render();
+        showToast('환불 완료 처리되었습니다.');
+      } else if (action === 'send-retouch-ntf') {
+        const log = state.treatmentLogs.find(t => t.id === id && t.shopId === state.currentShopId);
+        if (!log) return;
+        const c = getCustomer(log.customerId);
+        const s = getService(log.serviceId);
+        if (!c) return;
+        if (!c.marketingAgreed) {
+          showToast('마케팅·알림톡 수신 미동의 고객입니다. (고객 관리에서 동의 여부 확인)', 'warning');
+          return;
+        }
+        const res = createNotificationPreview({
+          customerId: c.id,
+          treatmentLogId: log.id,
+          type: 'retouch_due',
+          idempotencyKey: `${log.id}:retouch_due:${log.retouchDueDate}`,
+          messageBody: `[${currentShop().name}] ${c.name}님, '${s ? s.name : '시술'}' 리터치 권장 시기(${log.retouchDueDate}) 안내드립니다. 원하시는 날짜를 회신해 주세요!`
+        });
+        render();
+        showToast(res.status === 'sent' ? `${c.name}님 리터치 알림톡 문구를 만들었습니다. [알림톡 문구] 탭에서 복사하세요.` : '이미 같은 리터치 예정일로 만든 문구가 있습니다.', res.status === 'sent' ? 'success' : 'warning');
+      } else if (action === 'book-retouch') {
+        openNewBookingModal(target.dataset.customerId || '');
+      } else if (action === 'complete-retouch') {
+        const log = state.treatmentLogs.find(t => t.id === id && t.shopId === state.currentShopId);
+        if (!log) return;
+        log.retouchCompletedAt = todayISO();
+        saveState();
+        render();
+        showToast('리터치 완료 처리되었습니다.');
+      } else if (action === 'edit-customer') {
+        openCustomerModal(id);
+      } else if (action === 'delete-service') {
+        const used = shopAppointments().some(a => a.serviceId === id);
+        if (used) {
+          showToast('예약 이력이 있는 시술 메뉴는 삭제할 수 없습니다.', 'warning');
+          return;
+        }
+        state.services = state.services.filter(s => !(s.id === id && s.shopId === state.currentShopId));
+        saveState();
+        render();
+        showToast('시술 메뉴가 삭제되었습니다.');
+      } else if (action === 'copy-ntf') {
+        const ntf = state.notificationLogs.find(n => n.id === id && n.shopId === state.currentShopId);
+        if (!ntf) return;
+        copyToClipboard(ntf.messageBody);
+      }
+    });
+
+    // 입력·변경 이벤트 위임
+    document.getElementById('mainContent').addEventListener('change', (e) => {
+      if (e.target.id === 'backupFileInput') {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.shops) || !parsed.shops.length) throw new Error('형식 오류');
+            state = parsed;
+            if (!state.activeTab) state.activeTab = 'dashboard';
+            if (!state.shops.some(s => s.id === state.currentShopId)) state.currentShopId = state.shops[0].id;
+            saveState();
+            render();
+            showToast('백업 파일을 불러왔습니다.');
+          } catch (err) {
+            showToast('백업 파일을 읽을 수 없습니다. 뷰티노트에서 내보낸 JSON 파일을 선택해 주세요.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      } else if (e.target.id === 'aptFilterDate') {
+        state.appointmentFilterDate = e.target.value;
+        render();
+      } else if (e.target.dataset.action === 'edit-retouch-date') {
+        const log = state.treatmentLogs.find(t => t.id === e.target.dataset.id && t.shopId === state.currentShopId);
+        if (log) {
+          log.retouchDueDate = e.target.value;
+          saveState();
+          render();
+          showToast('리터치 예정일이 수정되었습니다.');
+        }
+      }
+    });
+
+    document.getElementById('mainContent').addEventListener('input', (e) => {
+      if (e.target.id === 'customerSearchInput') {
+        state.customerSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const nextInput = document.getElementById('customerSearchInput');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      }
+    });
+
+
+    // 초기 실행
+    render();
+  </script>
+</body>
+</html>
