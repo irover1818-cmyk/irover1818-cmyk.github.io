@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상가 폐업·원상복구·전기증설 비용 계산기 (2026) — 철거비·희망리턴패키지 자부담·한전 표준시설부담금</title>
+<meta name="description" content="상가 폐업 철거·원상복구 비용과 희망리턴패키지 점포철거비 지원금(600만/400만 한도·3.3㎡당 20만원·부가세 제외), 한전 전기증설 표준시설부담금(별표4 현행 단가·거리 초과분·월 기본요금 증가), 실측 추가 항목까지 한 번에 계산하는 무료 계산기. 결과를 카카오톡으로 복사해 업체 견적과 비교하세요.">
+<meta name="keywords" content="상가 철거비 계산기, 원상복구 비용 계산기, 희망리턴패키지 점포철거비, 점포철거비 지원금 계산, 2026 점포철거비, 한전 전기증설 비용, 표준시설부담금 계산기, 한전 불입금 계산, 계약전력 증설 비용, 상가 폐업 비용">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://irover1818-cmyk.github.io/store-closure-calc/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://irover1818-cmyk.github.io/store-closure-calc/">
+<meta property="og:title" content="상가 폐업·원상복구·전기증설 비용 계산기 (2026)">
+<meta property="og:description" content="철거비·희망리턴패키지 지원금·한전 표준시설부담금·실측 추가비를 한 번에 계산하고 카톡으로 복사하세요.">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1810620329316445" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "상가 폐업·원상복구·전기증설 비용 계산기",
+  "url": "https://irover1818-cmyk.github.io/store-closure-calc/",
+  "description": "상가 철거·원상복구 비용과 희망리턴패키지 점포철거비 지원금 자부담, 한전 전기증설 표준시설부담금, 실측 추가 항목을 계산하는 무료 도구",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "희망리턴패키지 점포철거비는 얼마나 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "철거비 공급가액, 전용면적을 올림한 평수 × 20만원(3.3㎡당), 폐업 시기별 한도(2025년 7월 11일 이후 폐업 600만원, 2023년 1월 1일~2025년 7월 10일 폐업 400만원) 중 가장 작은 금액입니다. 예를 들어 15평 가게의 철거비 공급가액이 300만원이면 15평 × 20만원 = 300만원 한도라 최대 300만원까지 지원됩니다. 부가세는 지원 대상에서 제외됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "점포철거비 지원금에 부가세도 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 전자세금계산서상 공급가액만 지원하며 부가세는 본인이 부담합니다. 계산기의 실제 내 부담금은 공급가액에서 지원금을 뺀 금액에 부가세 10%를 더해 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "자가 건물이나 무상 임차도 점포철거비를 지원받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 유상 임대차계약서를 제출할 수 있어야 하므로 자가 건물이나 무상 임차는 지원금이 0원입니다. 자력철거, 현금거래, 동일 장소 3년 내 재창업도 지원 불가 사유입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "한전 전기증설 표준시설부담금은 어떻게 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "저압 공중공급은 5kW까지 306,000원, 5kW 초과분은 1kW당 121,000원(지중은 588,000원, 1kW당 141,000원), 고압·특고압은 1kW당 공중 24,000원·지중 50,000원(부가세 별도)입니다. 증설은 증설 후 계약전력 기준 금액에서 현재 계약전력 기준 금액을 뺀 금액입니다. 예를 들어 저압 공중 10kW에서 20kW로 증설하면 10kW × 121,000원 = 1,210,000원(부가세 별도)입니다. 기본거리(공중 200m·지중 50m)를 넘는 선로는 1m당 거리시설부담금이 추가됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전기증설을 하면 월 전기요금도 오르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 일반용(갑)Ⅰ 저압 기준 1kW당 6,160원(부가세·전력산업기반기금 별도)이 월 기본요금에 더해집니다. 10kW 증설이면 월 약 61,600원이 늘어납니다. 분전반·배선 등 내선공사비는 한전 표준시설부담금과 별도로 전기공사업체에 지급합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "점포철거비 신청은 어디서 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "소상공인24(sbiz24.kr) 또는 희망리턴패키지 누리집에서 공고문을 확인한 뒤 온라인으로 신청합니다. 2026년 점포철거비 접수는 2026년 10월 21일 마감됐으며, 2027년 공고 조건·한도는 소상공인24에서 최종 확인하세요. 한전 요금·부담금은 한전(국번 없이 123)으로 문의하세요." }
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --fill: #f0f2f6; --text: #111827; --muted: #5b6472;
+  --line: #e5e8ef; --accent: #1d4ed8; --accent-soft: #eff6ff; --green: #0f766e; --red: #dc2626;
+  --amber: #b45309; --amber-soft: #fffbeb; --green-soft: #ecfdf5;
+  --hero-bg: #1d4ed8; --hero-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #181b22; --fill: #232732; --text: #f3f4f6; --muted: #a1a8b5;
+    --line: #2a2f3b; --accent: #60a5fa; --accent-soft: rgba(96,165,250,.14); --green: #2dd4bf;
+    --red: #f87171; --amber: #fbbf24; --amber-soft: rgba(251,191,36,.12); --green-soft: rgba(45,212,191,.12);
+    --hero-bg: #2563eb; --hero-fg: #ffffff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Pretendard, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+header { text-align: center; margin-bottom: 14px; }
+.top-links { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.top-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; color: var(--muted); }
+.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+.jump a { font-size: 12px; font-weight: 700; color: var(--text); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.jump a:hover { border-color: var(--accent); color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sec-head .step { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.input, select { width: 100%; appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; outline: none; }
+.input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.area-row { display: flex; gap: 6px; }
+.area-row .input { flex: 1; min-width: 0; }
+.seg { display: flex; gap: 4px; flex: none; }
+.seg button { appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 10px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.seg button.active { background: var(--text); color: var(--card); border-color: var(--text); }
+.chk { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.chk small { font-weight: 600; color: var(--muted); }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.hero-result { margin-top: 8px; background: var(--hero-bg); color: var(--hero-fg); border-radius: 18px; padding: 18px 16px; }
+.hero-result .lbl { font-size: 13px; font-weight: 600; opacity: .88; }
+.hero-result .big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0; line-height: 1.25; }
+.hero-result .sub { font-size: 12px; opacity: .88; }
+.result-box { margin-top: 12px; background: var(--accent-soft); border-radius: 16px; padding: 14px 16px; }
+.res-rows { display: flex; flex-direction: column; gap: 6px; }
+.res-row { display: flex; justify-content: space-between; font-size: 14px; gap: 12px; }
+.res-row span { color: var(--muted); }
+.res-row strong { font-weight: 700; text-align: right; }
+.warn-box { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.warn-item { font-size: 13px; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 8px 12px; line-height: 1.45; }
+.warn-ok { font-size: 13px; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 8px 12px; line-height: 1.45; }
+.extra-head, .extra-row { display: grid; grid-template-columns: 1fr 78px 78px; gap: 8px; align-items: center; }
+.extra-head { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 10px 4px; }
+.extra-head span:not(:first-child) { text-align: right; }
+.extras { display: flex; flex-direction: column; gap: 6px; }
+.extra-row { background: var(--fill); border-radius: 12px; padding: 8px 10px; transition: opacity 120ms ease; }
+.extra-row.unchecked { opacity: .58; }
+.ex-check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.ex-check input { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 2px; flex: none; }
+.ex-check small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.extra-row .input { min-height: 38px; font-size: 13.5px; padding: 0 8px; text-align: right; background: var(--card); }
+@media (max-width: 560px) {
+  .extra-head, .extra-row { grid-template-columns: 1fr 62px 62px; gap: 5px; }
+  .extra-row { padding: 8px; }
+}
+.sum-box { margin-top: 16px; background: var(--card); border: 2px solid var(--accent); border-radius: 18px; padding: 16px; }
+.sum-lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sum-big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); margin: 2px 0 10px; line-height: 1.25; }
+.sum-box .res-rows { border-top: 1px solid var(--line); padding-top: 10px; }
+.btn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 12px; min-height: 46px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn:active { transform: scale(.99); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.info h2 { font-size: 17px; margin: 0 0 10px; }
+.info h3 { font-size: 15px; margin: 16px 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.info ul { padding-left: 18px; margin: 4px 0 10px; }
+.info strong { color: var(--text); }
+table.plain { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+table.plain th { font-weight: 700; color: var(--text); }
+.notice { background: var(--amber-soft); border-radius: 14px; padding: 12px 14px; margin: 14px 0 4px; }
+.notice p { color: var(--amber); font-size: 13px; margin: 0 0 6px; }
+.notice p:last-child { margin-bottom: 0; }
+.notice strong { color: var(--amber); }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; z-index: 50; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+footer a { color: var(--accent); text-decoration: none; }
+.tool-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 10px; }
+.tool-nav a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.tool-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tool-nav a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="top-links"><a href="/tools/">← 전체 무료 도구</a> · <a href="/privacy.html">개인정보처리방침</a></div>
+    <h1>상가 폐업·원상복구<br>전기증설 비용 계산기</h1>
+    <p class="lead">철거비 · 희망리턴패키지 지원금 · 한전 표준시설부담금 · 실측 추가비를 한 번에</p>
+    <div class="badge-row">
+      <span class="pill">2026 기준</span>
+      <span class="pill">부가세 자동 구분</span>
+      <span class="pill">카톡 복사 · 무료</span>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="계산기 바로가기">
+    <a href="#sec-closure">① 철거·지원금</a>
+    <a href="#sec-elec">② 전기증설</a>
+    <a href="#sec-extra">③ 추가 체크·총합계</a>
+  </nav>
+
+  <!-- ① 상가 철거·원상복구 & 희망리턴패키지 자부담 -->
+  <section class="card" id="sec-closure">
+    <div class="sec-head"><span class="step">①</span><h2>상가 철거·원상복구 &amp; 희망리턴패키지 자부담</h2></div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="area">전용면적</label>
+        <div class="area-row">
+          <input class="input" id="area" type="number" value="15" min="0" step="0.5" inputmode="decimal">
+          <div class="seg" id="unitSeg" role="group" aria-label="면적 단위">
+            <button type="button" data-unit="pyeong" class="active">평</button>
+            <button type="button" data-unit="m2">㎡</button>
+          </div>
+        </div>
+        <p class="hint" id="areaHint">15평 = 49.5㎡ · 지원금 면적 기준 올림 15평</p>
+      </div>
+      <div class="field">
+        <label for="scope">철거 범위 (평당 단가)</label>
+        <select id="scope">
+          <option value="full">설비 포함 전체 철거 (평당 15~25만원)</option>
+          <option value="partial">마감재 부분 철거 (평당 8~15만원)</option>
+          <option value="deco">바닥재·데코타일만 (평당 1.8~3만원)</option>
+          <option value="tile">바닥 타일만 (평당 4~8만원)</option>
+          <option value="custom">직접 입력 (평당 단가 입력)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="customRateRow" style="display:none">
+      <div class="field">
+        <label for="customLow">평당 단가 하한 (만원)</label>
+        <input class="input" id="customLow" type="number" value="15" min="0" step="0.5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="customHigh">평당 단가 상한 (만원)</label>
+        <input class="input" id="customHigh" type="number" value="25" min="0" step="0.5" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="closedAt">폐업 시기</label>
+        <select id="closedAt">
+          <option value="after">2025.7.11 이후 폐업 (최대 600만원)</option>
+          <option value="mid">2023.1.1 ~ 2025.7.10 폐업 (최대 400만원)</option>
+          <option value="before">2023.1.1 이전 폐업 (지원 없음)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>임차 조건</label>
+        <label class="chk"><input type="checkbox" id="notPaidRent"><span>자가 건물이거나 무상 임차 <small>(지원금 0원)</small></span></label>
+      </div>
+    </div>
+
+    <div id="closureResult"></div>
+  </section>
+
+  <!-- ② 한전 전기증설 표준시설부담금 -->
+  <section class="card" id="sec-elec">
+    <div class="sec-head"><span class="step">②</span><h2>한전 전기증설 표준시설부담금</h2></div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="elecKind">구분</label>
+        <select id="elecKind">
+          <option value="add">증설 (기존 계약전력 있음)</option>
+          <option value="new">신설 (전기 새로 신청)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="elecVolt">전압</label>
+        <select id="elecVolt">
+          <option value="low">저압</option>
+          <option value="high">고압·특고압</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="elecSupply">공급방식</label>
+        <select id="elecSupply">
+          <option value="over">공중 (전신주·가공선)</option>
+          <option value="under">지중 (지하 매설)</option>
+        </select>
+      </div>
+      <div class="field" id="phaseField">
+        <label for="elecPhase">저압 공중 전원 방식</label>
+        <select id="elecPhase">
+          <option value="single">단상</option>
+          <option value="three">삼상</option>
+        </select>
+      </div>
+      <div class="field" id="currentField">
+        <label for="elecCurrent">현재 계약전력 (kW)</label>
+        <input class="input" id="elecCurrent" type="number" value="10" min="0" step="1" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="elecTarget">목표 계약전력 (kW)</label>
+        <input class="input" id="elecTarget" type="number" value="20" min="0" step="1" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="elecDist">신설 선로 거리 (m)</label>
+        <input class="input" id="elecDist" type="number" value="0" min="0" step="1" inputmode="numeric">
+        <p class="hint" id="distHint">기본거리 공중 200m / 지중 50m 이내면 0원 — 초과분만 1m당 부과 (1m 미만 절사)</p>
+      </div>
+    </div>
+
+    <div id="elecResult"></div>
+  </section>
+
+  <!-- ③ 실측 추가 체크리스트 & 총합계 -->
+  <section class="card" id="sec-extra">
+    <div class="sec-head"><span class="step">③</span><h2>실측 때 추가되는 항목 체크 &amp; 총 자부담</h2></div>
+    <p class="hint" style="margin:0 0 10px">철거·전기 외에 현장 실측에서 자주 붙는 항목입니다. 해당되면 체크하고, 견적에 맞게 금액(만원)을 고쳐 보세요. 체크한 항목만 총 자부담에 더해집니다.</p>
+
+    <div class="extra-head"><span>항목 (참고치)</span><span>하한 (만원)</span><span>상한 (만원)</span></div>
+    <div class="extras" id="extras"></div>
+
+    <div class="sum-box" id="summaryBox"></div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="copyBtn" type="button">결과 복사 (카톡 견적 비교용)</button>
+    </div>
+    <p class="hint">복사한 내용을 철거·전기 업체 견적서와 나란히 비교해 보세요. 모든 계산은 이 브라우저 안에서만 실행되며 입력값은 어디에도 저장되지 않습니다.</p>
+  </section>
+
+  <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--muted);" aria-hidden="true">광고 영역</div>
+
+  <!-- SEO 해설 -->
+  <section class="card info">
+    <h2>희망리턴패키지 점포철거비 — 필수 서류 체크리스트</h2>
+    <table class="plain">
+      <thead><tr><th>서류</th><th>확인 포인트</th></tr></thead>
+      <tbody>
+        <tr><td>임대차계약서</td><td>유상 임차 · 전용면적(㎡)이 적힌 계약서. 3.3㎡당 20만원 면적 한도의 기준</td></tr>
+        <tr><td>건축물대장</td><td>상업용 건축물 확인 (주거용도 건축물은 제외)</td></tr>
+        <tr><td>공사내역서</td><td>철거·원상복구 항목과 금액이 적힌 내역서 (업체 직인)</td></tr>
+        <tr><td>전자세금계산서 / 카드전표</td><td>국세청에 사업자등록된 업체가 발행한 것. 공급가액만 지원(부가세 제외)</td></tr>
+        <tr><td>이체확인증</td><td>철거업체 계좌로 부가세 포함 전액을 이체한 내역, 또는 본인 명의 카드 결제 내역</td></tr>
+        <tr><td>철거 전·후 사진</td><td>같은 각도에서 찍은 철거 전·후 사진</td></tr>
+        <tr><td>폐업사실증명원</td><td>폐업일 확인 (2025.7.11 이후 600만원 / 2023.1.1~2025.7.10 400만원)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>지원금을 못 받는 대표 사유</h3>
+    <ul>
+      <li><strong>자가 건물 · 무상 임차</strong> — 유상 임대차계약서를 제출할 수 있어야 신청 가능</li>
+      <li><strong>자력 철거</strong> — 국세청에 사업자등록된 업체를 통해 철거해야 함</li>
+      <li><strong>현금거래</strong> — 세금계산서·카드전표 등 결제 증빙이 있는 비용만 인정</li>
+      <li><strong>동일 장소에서 3년 내 재창업</strong> — 같은 자리에서 다시 사업을 시작하면 지원 대상에서 제외</li>
+      <li><strong>기 수혜(생애 1회) · 주거용도 건축물 · 제외업종 · 사업장 이전</strong> 등 공고상 참여제한</li>
+    </ul>
+
+    <h3>한전 전기증설 비용 — 무엇이 붙나</h3>
+    <p>한전에 내는 <strong>표준시설부담금(불입금)</strong>은 ① 계약전력에 따른 기본시설부담금 + ② 기본거리(공중 200m · 지중 50m)를 넘는 선로의 거리시설부담금으로 구성됩니다. 부가세는 별도입니다.</p>
+    <table class="plain">
+      <thead><tr><th>구분</th><th>공중공급</th><th>지중공급</th></tr></thead>
+      <tbody>
+        <tr><td>저압 5kW까지 (계약당)</td><td>306,000원</td><td>588,000원</td></tr>
+        <tr><td>저압 5kW 초과 1kW당</td><td>121,000원</td><td>141,000원</td></tr>
+        <tr><td>고압·특고압 1kW당 (신·증설)</td><td>24,000원</td><td>50,000원</td></tr>
+        <tr><td>거리 초과 1m당 (신설거리)</td><td>저압 단상 48,000 · 삼상 53,000 · 고압 53,000원</td><td>저압 75,000 · 고압 137,000원</td></tr>
+      </tbody>
+    </table>
+    <p>이 밖에 <strong>내선공사</strong>(분전반·배선·차단기 교체)는 한전 시설부담금과 별도로 전기공사업체에 지급합니다. 증설하면 월 기본요금도 늘어납니다(일반용(갑)Ⅰ 저압 1kW당 6,160원, 부가세·전력산업기반기금 별도).</p>
+
+    <div class="notice">
+      <p><strong>시점 안내:</strong> 2026년 점포철거비 접수는 2026년 10월 21일 마감됐으며, 2027년 공고 조건·한도는 소상공인24(sbiz24.kr)에서 최종 확인하세요.</p>
+      <p><strong>단가 안내:</strong> 한전 단가는 기본공급약관 별표4(2023.7.1 이후 현행) 참고값이며 내선공사비·설계조정분은 별도, 실제 청구액은 한전(123) 기준입니다.</p>
+    </div>
+
+    <h2 style="margin-top:22px">자주 묻는 질문 (FAQ)</h2>
+    <h3>Q. 희망리턴패키지 점포철거비는 얼마나 받을 수 있나요?</h3>
+    <p>철거비 공급가액, 전용면적을 올림한 평수 × 20만원(3.3㎡당), 폐업 시기별 한도(2025년 7월 11일 이후 폐업 600만원, 2023년 1월 1일~2025년 7월 10일 폐업 400만원) 중 가장 작은 금액입니다. 예를 들어 15평 가게의 철거비 공급가액이 300만원이면 15평 × 20만원 = 300만원 한도라 최대 300만원까지 지원됩니다. 부가세는 지원 대상에서 제외됩니다.</p>
+    <h3>Q. 점포철거비 지원금에 부가세도 포함되나요?</h3>
+    <p>아니요. 전자세금계산서상 공급가액만 지원하며 부가세는 본인이 부담합니다. 계산기의 "실제 내 부담금"은 공급가액에서 지원금을 뺀 금액에 부가세 10%를 더해 계산합니다.</p>
+    <h3>Q. 자가 건물이나 무상 임차도 점포철거비를 지원받을 수 있나요?</h3>
+    <p>아니요. 유상 임대차계약서를 제출할 수 있어야 하므로 자가 건물이나 무상 임차는 지원금이 0원입니다. 자력철거, 현금거래, 동일 장소 3년 내 재창업도 지원 불가 사유입니다.</p>
+    <h3>Q. 한전 전기증설 표준시설부담금은 어떻게 계산되나요?</h3>
+    <p>저압 공중공급은 5kW까지 306,000원, 5kW 초과분은 1kW당 121,000원(지중은 588,000원, 1kW당 141,000원), 고압·특고압은 1kW당 공중 24,000원·지중 50,000원(부가세 별도)입니다. 증설은 증설 후 계약전력 기준 금액에서 현재 계약전력 기준 금액을 뺀 금액입니다. 예를 들어 저압 공중 10kW에서 20kW로 증설하면 10kW × 121,000원 = 1,210,000원(부가세 별도)입니다. 기본거리(공중 200m·지중 50m)를 넘는 선로는 1m당 거리시설부담금이 추가됩니다.</p>
+    <h3>Q. 전기증설을 하면 월 전기요금도 오르나요?</h3>
+    <p>네. 일반용(갑)Ⅰ 저압 기준 1kW당 6,160원(부가세·전력산업기반기금 별도)이 월 기본요금에 더해집니다. 10kW 증설이면 월 약 61,600원이 늘어납니다. 분전반·배선 등 내선공사비는 한전 표준시설부담금과 별도로 전기공사업체에 지급합니다.</p>
+    <h3>Q. 점포철거비 신청은 어디서 하나요?</h3>
+    <p>소상공인24(sbiz24.kr) 또는 희망리턴패키지 누리집에서 공고문을 확인한 뒤 온라인으로 신청합니다. 2026년 점포철거비 접수는 2026년 10월 21일 마감됐으며, 2027년 공고 조건·한도는 소상공인24에서 최종 확인하세요. 한전 요금·부담금은 한전(국번 없이 123)으로 문의하세요.</p>
+  </section>
+
+  <nav class="tool-nav" aria-label="무료 도구 모음">
+    <a href="/">이미지 리사이즈·프레임</a>
+    <a href="/real-estate-calc/">부동산 계산기</a>
+    <a href="/auto-insurance-calc/">자동차 보험 손익분기</a>
+    <a href="/baby-benefit-calc/">출산·육아 지원금</a>
+    <a href="/interior-moving-check/">인테리어·이사 견적</a>
+    <a href="/overseas-tax-calc/">해외직구 관세</a>
+    <a href="/store-closure-calc/" aria-current="page">상가 폐업·전기증설</a>
+    <a href="/beauty-note/">뷰티샵 예약 노트</a>
+    <a href="/tools/">전체 도구</a>
+  </nav>
+
+  <footer>
+    함께 보면 좋은 도구: <a href="/interior-moving-check/">인테리어·이사 견적 비교</a> · <a href="/tools/">전체 무료 도구</a> · <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; };
+  var fmtNum = function (v) { return (Math.round(v * 100) / 100).toLocaleString('ko-KR'); };
+  var rateTxt = function (v) { return fmtNum(v) + '만원'; };
+  var rangeTxt = function (a, b) { return Math.abs(a - b) < 1 ? won(a) : won(a) + ' ~ ' + won(b); };
+
+  var DEMO = {
+    full: { name: '설비 포함 전체 철거', low: 15, high: 25 },
+    partial: { name: '마감재 부분 철거', low: 8, high: 15 },
+    deco: { name: '바닥재·데코타일만', low: 1.8, high: 3 },
+    tile: { name: '바닥 타일만', low: 4, high: 8 },
+    custom: { name: '직접 입력', low: 0, high: 0 }
+  };
+  var PERIOD = {
+    after: { cap: 6000000, name: '2025.7.11 이후' },
+    mid: { cap: 4000000, name: '2023.1.1~2025.7.10' },
+    before: { cap: 0, name: '2023.1.1 이전' }
+  };
+  var EXTRAS = [
+    { id: 'prev', label: '앞 가게 설비·덕트 철거', note: '앞 임차인이 두고 간 설비·덕트 철거', low: 30, high: 80 },
+    { id: 'inner', label: '전기 내선공사 (분전반·배선)', note: '한전 시설부담금과 별도. 분전반·배선 교체', low: 50, high: 150 },
+    { id: 'lift', label: '사다리차·양중', note: '자재·폐기물 양중 (참고 10~25만)', low: 10, high: 25 },
+    { id: 'leak', label: '누수·숨은 하자', note: '철거 후 드러나는 배관·방수 문제 (참고 20~50만)', low: 20, high: 50 },
+    { id: 'ceil', label: '층고·천장 속', note: '천장 속 덕트·배관·단열 철거, 높은 층고 작업', low: 20, high: 60 },
+    { id: 'plumb', label: '급배수·소방', note: '수도·배수·소방 설비 철거와 원상복구', low: 30, high: 70 }
+  ];
+  var VAT_RATE = 0.1;
+  var AREA_PER_PYEONG = 3.3; // 공고·한전 기준 1평 = 3.3㎡
+  var MONTHLY_PER_KW = 6160; // 일반용(갑)Ⅰ 저압
+
+  var unit = 'pyeong';
+  var closure = null;
+  var elec = null;
+  var extrasSum = { low: 0, high: 0, count: 0, picked: [] };
+  var lastSummary = '';
+
+  // ---------- ③ 체크리스트 행 생성 ----------
+  function buildExtras() {
+    var html = EXTRAS.map(function (it) {
+      return '<div class="extra-row unchecked" id="row_' + it.id + '">' +
+        '<label class="ex-check"><input type="checkbox" id="ex_' + it.id + '">' +
+        '<span>' + it.label + '<small>' + it.note + '</small></span></label>' +
+        '<input class="input" id="ex_' + it.id + '_low" type="number" min="0" step="1" value="' + it.low + '" aria-label="' + it.label + ' 하한 만원">' +
+        '<input class="input" id="ex_' + it.id + '_high" type="number" min="0" step="1" value="' + it.high + '" aria-label="' + it.label + ' 상한 만원">' +
+        '</div>';
+    }).join('');
+    $('#extras').innerHTML = html;
+  }
+
+  // ---------- ① 상가 철거·원상복구 ----------
+  function renderClosure() {
+    var areaVal = num($('#area').value);
+    var pyeongExact = unit === 'pyeong' ? areaVal : areaVal / AREA_PER_PYEONG;
+    var m2 = pyeongExact * AREA_PER_PYEONG;
+    var pyeongCeil = Math.ceil(pyeongExact - 1e-9);
+    $('#areaHint').textContent = pyeongExact > 0
+      ? (unit === 'pyeong'
+        ? '= ' + (Math.round(m2 * 10) / 10) + '㎡ · 지원금 면적 기준 올림 ' + pyeongCeil + '평'
+        : '= ' + (Math.round(pyeongExact * 10) / 10) + '평 · 지원금 면적 기준 올림 ' + pyeongCeil + '평 (1평 = 3.3㎡)')
+      : '전용면적을 입력하세요 (1평 = 3.3㎡)';
+
+    var scope = $('#scope').value;
+    $('#customRateRow').style.display = scope === 'custom' ? '' : 'none';
+    var lowRate, highRate, scopeName;
+    if (scope === 'custom') {
+      lowRate = num($('#customLow').value);
+      highRate = num($('#customHigh').value);
+      if (highRate < lowRate) { var t = lowRate; lowRate = highRate; highRate = t; }
+      scopeName = '직접 입력';
+    } else {
+      lowRate = DEMO[scope].low; highRate = DEMO[scope].high; scopeName = DEMO[scope].name;
+    }
+
+    var supplyLow = pyeongExact * lowRate * 10000;
+    var supplyHigh = pyeongExact * highRate * 10000;
+    var vatLow = supplyLow * VAT_RATE, vatHigh = supplyHigh * VAT_RATE;
+    var grossLow = supplyLow + vatLow, grossHigh = supplyHigh + vatHigh;
+
+    var period = PERIOD[$('#closedAt').value];
+    var selfOwned = $('#notPaidRent').checked;
+    var excluded = selfOwned || period.cap === 0;
+    var areaLimit = pyeongCeil * 200000;
+    var supportCap = Math.min(areaLimit, period.cap);
+    var supLow = excluded ? 0 : Math.min(supplyLow, supportCap);
+    var supHigh = excluded ? 0 : Math.min(supplyHigh, supportCap);
+    var selfLow = Math.max(0, supplyLow - supLow) + vatLow;
+    var selfHigh = Math.max(0, supplyHigh - supHigh) + vatHigh;
+
+    closure = {
+      pyeongExact: pyeongExact, pyeongCeil: pyeongCeil, m2: m2, scopeName: scopeName,
+      lowRate: lowRate, highRate: highRate, supplyLow: supplyLow, supplyHigh: supplyHigh,
+      vatLow: vatLow, vatHigh: vatHigh, grossLow: grossLow, grossHigh: grossHigh,
+      supLow: supLow, supHigh: supHigh, selfLow: selfLow, selfHigh: selfHigh,
+      excluded: excluded, areaLimit: areaLimit, periodCap: period.cap, supportCap: supportCap,
+      periodName: period.name, selfOwned: selfOwned, periodKey: $('#closedAt').value
+    };
+
+    var pyeongTxt = (Math.round(pyeongExact * 10) / 10).toLocaleString('ko-KR');
+
+    var h = '<div class="hero-result">' +
+      '<div class="lbl">실제 내 부담금 (예상 범위)</div>' +
+      '<div class="big" id="closureSelfPay">' + rangeTxt(selfLow, selfHigh) + '</div>' +
+      '<div class="sub">' + pyeongTxt + '평 · ' + scopeName + ' · 평당 ' + rateTxt(lowRate) + '~' + rateTxt(highRate) + '</div>' +
+      '</div>';
+
+    if (pyeongExact <= 0) {
+      h += '<div class="result-box"><div class="res-row"><span>전용면적을 입력하면 계산됩니다</span><strong>—</strong></div></div>';
+      $('#closureResult').innerHTML = h;
+      return;
+    }
+
+    h += '<div class="result-box"><div class="res-rows">' +
+      '<div class="res-row"><span>예상 철거비 (공급가액)</span><strong>' + rangeTxt(supplyLow, supplyHigh) + '</strong></div>' +
+      '<div class="res-row"><span>부가세 10% (본인 부담)</span><strong>' + rangeTxt(vatLow, vatHigh) + '</strong></div>' +
+      '<div class="res-row"><span>철거비 총액 (부가세 포함)</span><strong>' + rangeTxt(grossLow, grossHigh) + '</strong></div>' +
+      '<div class="res-row"><span>예상 지원금</span><strong>' + (excluded ? '0원' : rangeTxt(supLow, supHigh)) + '</strong></div>' +
+      '<div class="res-row"><span>예상 지원금 한도 (면적 ' + pyeongCeil + '평 × 20만 · ' + period.name + ')</span><strong>' + won(supportCap) + '</strong></div>' +
+      '</div>' +
+      '<p class="hint">지원금 = min(공급가액, 올림 평수 ' + pyeongCeil + '평 × 200,000원 = ' + won(areaLimit) + ', 폐업 시기 한도 ' + won(period.cap) + '). 부가세는 지원 제외라 본인이 냅니다.</p>' +
+      '</div>';
+
+    if (selfOwned) {
+      h += '<div class="warn-box"><div class="warn-item">자가 건물·무상 임차는 희망리턴패키지 점포철거비 지원 대상이 아닙니다. 지원금 0원 — 철거비 전액(부가세 포함)을 본인이 부담합니다.</div></div>';
+    } else if (period.cap === 0) {
+      h += '<div class="warn-box"><div class="warn-item">2023.1.1 이전 폐업은 점포철거비 지원 대상이 아닙니다. 지원금 0원으로 계산했습니다.</div></div>';
+    } else if (pyeongCeil * 200000 < period.cap) {
+      h += '<div class="warn-box"><div class="warn-ok">면적 한도(' + won(areaLimit) + ')가 폐업 시기 한도(' + won(period.cap) + ')보다 작아 면적 한도가 지원금 상한입니다.</div></div>';
+    }
+
+    $('#closureResult').innerHTML = h;
+  }
+
+  // ---------- ② 한전 전기증설 ----------
+  function renderElec() {
+    var kind = $('#elecKind').value;
+    var volt = $('#elecVolt').value;
+    var supply = $('#elecSupply').value;
+    var phase = $('#elecPhase').value;
+    var target = num($('#elecTarget').value);
+    var current = kind === 'add' ? num($('#elecCurrent').value) : 0;
+    var dist = num($('#elecDist').value);
+
+    $('#currentField').style.display = kind === 'add' ? '' : 'none';
+    $('#phaseField').style.display = (volt === 'low' && supply === 'over') ? '' : 'none';
+
+    var free = supply === 'over' ? 200 : 50;
+    $('#distHint').textContent = '기본거리 ' + (supply === 'over' ? '공중 200m' : '지중 50m') + ' 이내면 0원 — 초과분만 1m당 부과 (1m 미만 절사)';
+
+    var supplyName = supply === 'over' ? '공중' : '지중';
+    var voltName = volt === 'low' ? '저압' : '고압·특고압';
+
+    var basic = 0, basicDesc = '';
+    if (volt === 'low') {
+      var flat = supply === 'over' ? 306000 : 588000;
+      var perKw = supply === 'over' ? 121000 : 141000;
+      var F = function (k) { return k <= 0 ? 0 : flat + Math.max(0, k - 5) * perKw; };
+      if (kind === 'new') {
+        basic = F(target);
+        basicDesc = flat.toLocaleString('ko-KR') + '원 + 초과 ' + fmtNum(Math.max(0, target - 5)) + 'kW × ' + perKw.toLocaleString('ko-KR') + '원';
+      } else {
+        basic = Math.max(0, F(target) - F(current));
+        basicDesc = 'F(' + fmtNum(target) + 'kW) ' + won(F(target)) + ' − F(' + fmtNum(current) + 'kW) ' + won(F(current));
+      }
+    } else {
+      var hPerKw = supply === 'over' ? 24000 : 50000;
+      if (kind === 'new') {
+        basic = target * hPerKw;
+        basicDesc = fmtNum(target) + 'kW × ' + hPerKw.toLocaleString('ko-KR') + '원';
+      } else {
+        basic = Math.max(0, target - current) * hPerKw;
+        basicDesc = '증설 ' + fmtNum(Math.max(0, target - current)) + 'kW × ' + hPerKw.toLocaleString('ko-KR') + '원';
+      }
+    }
+
+    var excess = Math.max(0, Math.floor(dist + 1e-9) - free);
+    var distRate, distDesc;
+    if (volt === 'low') {
+      if (supply === 'over') { distRate = phase === 'three' ? 53000 : 48000; distDesc = '저압 공중 ' + (phase === 'three' ? '삼상' : '단상'); }
+      else { distRate = 75000; distDesc = '저압 지중'; }
+    } else {
+      distRate = supply === 'over' ? 53000 : 137000;
+      distDesc = supply === 'over' ? '고압 공중' : '고압 지중';
+    }
+    var distCharge = excess * distRate;
+
+    var facility = basic + distCharge;
+    var vat = facility * VAT_RATE;
+    var gross = facility + vat;
+    var addedKw = kind === 'add' ? Math.max(0, target - current) : 0;
+    var monthlyKw = volt === 'low' ? (kind === 'add' ? addedKw : target) : 0;
+    var monthly = monthlyKw > 0 ? monthlyKw * MONTHLY_PER_KW : null;
+
+    elec = {
+      kind: kind, volt: volt, supply: supply, voltName: voltName, supplyName: supplyName,
+      target: target, current: current, basic: basic, basicDesc: basicDesc,
+      distCharge: distCharge, excess: excess, distRate: distRate, distDesc: distDesc,
+      facility: facility, vat: vat, gross: gross, addedKw: addedKw, monthly: monthly
+    };
+
+    var h = '<div class="hero-result">' +
+      '<div class="lbl">한전 표준시설부담금 (부가세 별도)</div>' +
+      '<div class="big" id="elecFacility">' + won(facility) + '</div>' +
+      '<div class="sub">부가세 포함 예상 납부액 ' + won(gross) + ' · ' + voltName + ' ' + supplyName + ' · ' + (kind === 'add' ? '증설 ' + fmtNum(current) + '→' + fmtNum(target) + 'kW' : '신설 ' + fmtNum(target) + 'kW') + '</div>' +
+      '</div>';
+
+    var rows = [
+      ['기본시설부담금 (' + basicDesc + ')', won(basic)],
+      ['거리시설부담금 (' + (excess > 0 ? '초과 ' + excess + 'm × ' + distRate.toLocaleString('ko-KR') + '원/m · ' + distDesc : '기본거리 이내 0m') + ')', won(distCharge)],
+      ['부가세 10%', won(vat)],
+      ['부가세 포함 총 납부 예상', won(gross)]
+    ];
+    if (monthly !== null) {
+      rows.push([kind === 'add' ? '월 기본요금 증가 예상 (일반용(갑)Ⅰ 저압 6,160원/kW)' : '월 기본요금 예상 (일반용(갑)Ⅰ 저압 6,160원/kW)', (kind === 'add' ? '+' : '') + won(monthly) + ' /월']);
+    } else if (volt === 'high' && kind === 'add' && addedKw > 0) {
+      rows.push(['월 기본요금', '계약종별에 따라 다름 — 한전 확인']);
+    }
+
+    h += '<div class="result-box"><div class="res-rows">' + rows.map(function (r) {
+      return '<div class="res-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+    }).join('') + '</div>' +
+      '<p class="hint">' + (volt === 'low' ? '증설은 증설 후 계약전력 기준 금액 − 현재 계약전력 기준 금액. ' : '') +
+      '거리시설부담금은 신설 선로·선로 연장 시에만 해당합니다(연장이 없으면 0m로 두세요). 단가: 기본공급약관 별표4(2023.7.1 이후 현행), 부가세 별도.</p></div>';
+
+    var warns = [];
+    if (kind === 'add' && volt === 'low' && current < 5) {
+      warns.push('현재 계약전력이 5kW 미만인 저압 증설입니다. 5kW 정액 구간(공중 306,000원 / 지중 588,000원) 적용 여부는 한전(123) 확인이 필요합니다.');
+    }
+    if (kind === 'add' && target <= current) {
+      warns.push('목표 계약전력이 현재와 같거나 작아 증설분이 0kW입니다. 목표 계약전력을 더 크게 입력하세요.');
+    }
+    if (target <= 0) {
+      warns.push('목표 계약전력을 입력하세요.');
+    }
+    if (warns.length) {
+      h += '<div class="warn-box">' + warns.map(function (w) { return '<div class="warn-item">' + w + '</div>'; }).join('') + '</div>';
+    }
+
+    $('#elecResult').innerHTML = h;
+  }
+
+  // ---------- ③ 총 자부담 & 복사문 ----------
+  function renderSummary() {
+    if (!closure || !elec) return;
+    var low = 0, high = 0, picked = [];
+    EXTRAS.forEach(function (it) {
+      var on = $('#ex_' + it.id).checked;
+      $('#row_' + it.id).classList.toggle('unchecked', !on);
+      if (on) {
+        var a = num($('#ex_' + it.id + '_low').value) * 10000;
+        var b = num($('#ex_' + it.id + '_high').value) * 10000;
+        var lo = Math.min(a, b), hi = Math.max(a, b);
+        low += lo; high += hi;
+        picked.push({ label: it.label, low: lo, high: hi });
+      }
+    });
+    extrasSum = { low: low, high: high, count: picked.length, picked: picked };
+
+    var totalLow = closure.selfLow + elec.gross + low;
+    var totalHigh = closure.selfHigh + elec.gross + high;
+    var pyeongTxt = (Math.round(closure.pyeongExact * 10) / 10).toLocaleString('ko-KR');
+
+    var h = '<div class="sum-lbl">총 예상 자부담 (참고)</div>' +
+      '<div class="sum-big" id="grandTotal">' + rangeTxt(totalLow, totalHigh) + '</div>' +
+      '<div class="res-rows">' +
+      '<div class="res-row"><span>① 상가 철거·원상복구 자부담</span><strong>' + rangeTxt(closure.selfLow, closure.selfHigh) + '</strong></div>' +
+      '<div class="res-row"><span>② 한전 표준시설부담금 (부가세 포함)</span><strong>' + won(elec.gross) + '</strong></div>' +
+      '<div class="res-row"><span>③ 실측 추가 항목 참고치 (' + picked.length + '개)</span><strong>' + rangeTxt(low, high) + '</strong></div>' +
+      '</div>' +
+      '<p class="hint">' + (elec.monthly !== null
+        ? (elec.kind === 'add' ? '전기 증설 시 월 기본요금 +' + won(elec.monthly) + '/월 별도(부가세·전력산업기반기금 별도). ' : '전기 신설 시 월 기본요금 ' + won(elec.monthly) + '/월 별도(부가세·전력산업기반기금 별도). ')
+        : '') +
+      '③은 입력한 항목의 하한~상한 참고치(부가세 포함 가정)를 단순 합산한 값입니다. 출처: 희망리턴패키지 2026 공고 · 한전 기본공급약관 별표4.</p>';
+
+    $('#summaryBox').innerHTML = h;
+
+    // 복사용 텍스트
+    var lines = [];
+    lines.push('[상가 폐업·원상복구·전기증설 비용 요약]');
+    lines.push('■ ① 상가 철거 (' + pyeongTxt + '평 · ' + closure.scopeName + ' · 평당 ' + rateTxt(closure.lowRate) + '~' + rateTxt(closure.highRate) + ')');
+    lines.push('- 철거비 공급가액: ' + rangeTxt(closure.supplyLow, closure.supplyHigh));
+    lines.push('- 부가세 10%: ' + rangeTxt(closure.vatLow, closure.vatHigh));
+    lines.push('- 부가세 포함 총액: ' + rangeTxt(closure.grossLow, closure.grossHigh));
+    lines.push('- 희망리턴패키지 예상 지원금: ' + (closure.excluded ? '0원 (지원 대상 아님)' : rangeTxt(closure.supLow, closure.supHigh)) + ' (지원금 한도 ' + won(closure.supportCap) + ')');
+    lines.push('- 철거 자부담: ' + rangeTxt(closure.selfLow, closure.selfHigh));
+    lines.push('■ ② 한전 전기 ' + (elec.kind === 'add' ? '증설 ' + fmtNum(elec.current) + '→' + fmtNum(elec.target) + 'kW' : '신설 ' + fmtNum(elec.target) + 'kW') + ' (' + elec.voltName + ' ' + elec.supplyName + ')');
+    lines.push('- 표준시설부담금(부가세 별도): ' + won(elec.facility) + ' (기본 ' + won(elec.basic) + ' + 거리 ' + won(elec.distCharge) + ')');
+    lines.push('- 부가세 10%: ' + won(elec.vat) + ' → 부가세 포함 ' + won(elec.gross));
+    if (elec.monthly !== null) lines.push('- 월 기본요금 ' + (elec.kind === 'add' ? '증가' : '예상') + ': ' + (elec.kind === 'add' ? '+' : '') + won(elec.monthly) + '/월 (일반용(갑)Ⅰ 저압, 부가세·기금 별도)');
+    lines.push('■ ③ 실측 추가 항목: ' + (picked.length ? picked.map(function (p) { return p.label + ' ' + rangeTxt(p.low, p.high); }).join(' / ') : '없음'));
+    lines.push('■ 총 예상 자부담(참고): ' + rangeTxt(totalLow, totalHigh));
+    lines.push('※ 참고용 계산입니다. 2026년 점포철거비 접수는 2026.10.21 마감, 2027년 조건은 소상공인24(sbiz24.kr) 확인. 한전 단가는 별표4(2023.7.1 이후) 기준, 실제 청구액은 한전(123) 기준.');
+    lines.push('- 출처: https://irover1818-cmyk.github.io/store-closure-calc/');
+    lastSummary = lines.join('\n');
+  }
+
+  function renderAll() {
+    renderClosure();
+    renderElec();
+    renderSummary();
+  }
+
+  // ---------- 복사 & 토스트 ----------
+  function showToast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    showToast(ok ? '결과가 복사되었습니다. 카카오톡에 붙여넣으세요!' : '복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+  }
+  function copyText(text) {
+    if (!text) { showToast('먼저 금액을 입력하세요.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('결과가 복사되었습니다. 카카오톡에 붙여넣으세요!');
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  // ---------- 이벤트 ----------
+  $$('#unitSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.unit === unit) return;
+      var v = num($('#area').value);
+      unit = btn.dataset.unit;
+      $$('#unitSeg button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var conv = unit === 'm2' ? Math.round(v * AREA_PER_PYEONG * 10) / 10 : Math.round(v / AREA_PER_PYEONG * 10) / 10;
+      $('#area').value = conv;
+      renderAll();
+    });
+  });
+
+  document.addEventListener('input', renderAll);
+  document.addEventListener('change', renderAll);
+  $('#copyBtn').addEventListener('click', function () { copyText(lastSummary); });
+
+  buildExtras();
+  renderAll();
+})();
+</script>
+</body>
+</html>
