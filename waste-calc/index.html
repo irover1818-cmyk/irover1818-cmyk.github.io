@@ -686,6 +686,7 @@ footer a { color: var(--accent); text-decoration: none; }
   }
 
   function renderAll() {
+    $('#bizFields').style.display = $('#disposeType').value === 'business' ? '' : 'none';
     var c = compute();
     renderCost(c);
     renderSavings(c);
